@@ -4,7 +4,7 @@
   "type": "article",
   "title": "Negotiations Closed, States Phi Labs Director Following Disaster Scale Earthquake",
   "profileId": "article",
-  "subtitle": "The Director of Phi Labs Research gave a statement out side their offices Saturday morning.",
+  "subtitle": "The Director of Phi Labs Research gave a statement outside their studio offices Saturday morning.",
   "doi": "",
   "summary": "A 5.2 earthquake occurred 10 miles West-Southwest of Manhattan Beach, California.\n\nAt the ensuing press announcement, Phi Labs' Director released a statement.\n\n\"To question earthquakes is to misunderstand the nature of the premise entirely,\" said the Director, who declined to elaborate further.\n\nWhen asked about the economic implications, he replied:\n\n\"There will be no further negotiations.\"\n\nThe Legacy Index fell 36 points in the remaining aftermath of the earthquake.",
   "author": "Phi Labs Staff",
@@ -81,9 +81,7 @@
     {
       "name": "negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake-5.pdf",
       "path": "https://github.com/substr8games/measure/releases/download/measure-pdf-negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake/negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake-07866e8983f95cf8.pdf",
-      "mimeType": "application/pdf",
-      "releaseAssetId": 805785617,
-      "releaseTag": "measure-pdf-negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake"
+      "mimeType": "application/pdf"
     }
   ],
   "style": {
@@ -106,5 +104,5 @@
     "titleAlign": "left",
     "customCss": ""
   },
-  "updatedAt": "2026-11-28T19:46:10.126Z"
+  "updatedAt": "2026-11-28T21:40:03.130Z"
 }
