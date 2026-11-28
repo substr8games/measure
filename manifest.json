@@ -1,8 +1,50 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-11-27T02:46:43.915Z",
+  "updatedAt": "2026-11-28T19:46:18.927Z",
   "items": [
+    {
+      "id": "negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake",
+      "type": "article",
+      "title": "Negotiations Closed, States Phi Labs Director Following Disaster Scale Earthquake",
+      "subtitle": "The Director of Phi Labs Research gave a statement out side their offices Saturday morning.",
+      "summary": "A 5.2 earthquake occurred 10 miles West-Southwest of Manhattan Beach, California.\n\nAt the ensuing press announcement, Phi Labs' Director released a statement.\n\n\"To question earthquakes is to misunderstand the nature of the premise entirely,\" said the Director, who declined to elaborate further.\n\nWhen asked about the economic implications, he replied:\n\n\"There will be no further negotiations.\"\n\nThe Legacy Index fell 36 points in the remaining aftermath of the earthquake.",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "public-discourse"
+      ],
+      "tags": [
+        "seriously",
+        "legacy",
+        "institutions",
+        "obsolete",
+        "non-sequitur"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-11-28",
+      "date": "2026-11-28",
+      "updatedAt": "2026-11-28T19:46:10.126Z",
+      "readingMinutes": 1,
+      "classification": "copy",
+      "content": "articles/negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake.json",
+      "url": "#/article/negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake",
+      "pdf": "https://github.com/substr8games/measure/releases/download/measure-pdf-negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake/negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake-07866e8983f95cf8.pdf",
+      "attachments": [
+        {
+          "name": "negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake-5.pdf",
+          "path": "https://github.com/substr8games/measure/releases/download/measure-pdf-negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake/negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake-07866e8983f95cf8.pdf",
+          "mimeType": "application/pdf",
+          "releaseAssetId": 805785617,
+          "releaseTag": "measure-pdf-negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake"
+        }
+      ],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake/lincoln-no-further-negotions-d843af29-.png"
+      }
+    },
     {
       "schema": "phi-labs.media.v1",
       "id": "legacy-hexagon-go-brr-1fa1a314",

@@ -1,0 +1,110 @@
+{
+  "schema": "phi-labs.article.v1",
+  "id": "negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake",
+  "type": "article",
+  "title": "Negotiations Closed, States Phi Labs Director Following Disaster Scale Earthquake",
+  "profileId": "article",
+  "subtitle": "The Director of Phi Labs Research gave a statement out side their offices Saturday morning.",
+  "doi": "",
+  "summary": "A 5.2 earthquake occurred 10 miles West-Southwest of Manhattan Beach, California.\n\nAt the ensuing press announcement, Phi Labs' Director released a statement.\n\n\"To question earthquakes is to misunderstand the nature of the premise entirely,\" said the Director, who declined to elaborate further.\n\nWhen asked about the economic implications, he replied:\n\n\"There will be no further negotiations.\"\n\nThe Legacy Index fell 36 points in the remaining aftermath of the earthquake.",
+  "author": "Phi Labs Staff",
+  "date": "2026-11-28",
+  "published": "2026-11-28",
+  "section": "humanities",
+  "sections": [
+    "humanities",
+    "public-discourse"
+  ],
+  "tags": [
+    "seriously",
+    "legacy",
+    "institutions",
+    "obsolete",
+    "non-sequitur"
+  ],
+  "showToc": false,
+  "classification": "copy",
+  "markdown": "![Lincoln Statue outside of Phi Labs Research in Redondo Beach, CA](images/articles/negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake/lincoln-no-further-negotions-d843af29-.png)\n\n**MANHATTAN BEACH, Calif. — Nov. 28, 2026** | *The Measure — Institutional Wire*\n\nA 5.2 earthquake occurred 10 miles West-Southwest of Manhattan Beach, California.\n\nAt the ensuing press announcement, Phi Labs' Director released a statement.\n\n\"To question earthquakes is to misunderstand the nature of the premise entirely,\" said the Director, who declined to elaborate further.\n\nWhen asked about the economic implications, he replied:\n\n\"There will be no further negotiations.\"\n\nThe Legacy Index fell 36 points in the remaining aftermath of the earthquake.\n\n---\n\n**THE MEASURE** · *Phi Labs Office of Institutional Communications*  \n*Telemetry Reference: M5.2 — 10 mi WSW of Manhattan Beach, CA | Docket Status: Closed*  \n*All inquiries regarding prior or pending negotiations are void upon receipt.*",
+  "blocks": [
+    {
+      "type": "image",
+      "alt": "Lincoln Statue outside of Phi Labs Research in Redondo Beach, CA",
+      "src": "images/articles/negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake/lincoln-no-further-negotions-d843af29-.png"
+    },
+    {
+      "type": "paragraph",
+      "text": "MANHATTAN BEACH, Calif. — Nov. 28, 2026 | The Measure — Institutional Wire"
+    },
+    {
+      "type": "paragraph",
+      "text": "A 5.2 earthquake occurred 10 miles West-Southwest of Manhattan Beach, California."
+    },
+    {
+      "type": "paragraph",
+      "text": "At the ensuing press announcement, Phi Labs' Director released a statement."
+    },
+    {
+      "type": "paragraph",
+      "text": "\"To question earthquakes is to misunderstand the nature of the premise entirely,\" said the Director, who declined to elaborate further."
+    },
+    {
+      "type": "paragraph",
+      "text": "When asked about the economic implications, he replied:"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"There will be no further negotiations.\""
+    },
+    {
+      "type": "paragraph",
+      "text": "The Legacy Index fell 36 points in the remaining aftermath of the earthquake."
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "paragraph",
+      "text": "THE MEASURE · Phi Labs Office of Institutional Communications  \nTelemetry Reference: M5.2 — 10 mi WSW of Manhattan Beach, CA | Docket Status: Closed  \nAll inquiries regarding prior or pending negotiations are void upon receipt."
+    }
+  ],
+  "interactiveMedia": [],
+  "readingMinutes": 1,
+  "heroImage": "images/articles/negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake/lincoln-no-further-negotions-d843af29-.png",
+  "images": [
+    {
+      "originalFilename": "lincoln-no-further-negotions.png",
+      "filename": "lincoln-no-further-negotions-d843af29-.png",
+      "path": "images/articles/negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake/lincoln-no-further-negotions-d843af29-.png"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake-5.pdf",
+      "path": "https://github.com/substr8games/measure/releases/download/measure-pdf-negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake/negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake-07866e8983f95cf8.pdf",
+      "mimeType": "application/pdf",
+      "releaseAssetId": 805785617,
+      "releaseTag": "measure-pdf-negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake"
+    }
+  ],
+  "style": {
+    "background": "#e9e4d9",
+    "surface": "#f8f5ee",
+    "text": "#252729",
+    "muted": "#6c6d6f",
+    "accent": "#b5481d",
+    "border": "#d1c8b8",
+    "codeBackground": "#171a1d",
+    "codeText": "#f2f4f5",
+    "bodyFont": "editorial",
+    "headingFont": "system",
+    "codeFont": "mono",
+    "fontSize": 19,
+    "lineHeight": 1.72,
+    "titleSize": 68,
+    "width": 780,
+    "radius": 2,
+    "titleAlign": "left",
+    "customCss": ""
+  },
+  "updatedAt": "2026-11-28T19:46:10.126Z"
+}
