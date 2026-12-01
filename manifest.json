@@ -1,8 +1,41 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-01T22:47:07.785Z",
+  "updatedAt": "2026-12-01T23:18:40.710Z",
   "items": [
+    {
+      "id": "just-not-that-into-you-phi-labs-issues-statement-crediting-2006-high-school-girl",
+      "type": "article",
+      "title": "\"Just Not That Into You\": Phi Labs Issues Statement Crediting 2006 High School Girlfriend With Attack; \"Please Stop Pinging Us\"",
+      "subtitle": "Following an exhaustive forensic attribution audit of Tuesday's multi-vector cyber-offensive, Phi Labs Research has formally revised its threat intelligence assessment. While the Department of Narrative Affairs initially credited the terminally incompetent Neo-Legacy with the disruption of a popular AI chatbox, localized packet loss, and a secondary laptop briefly forgetting how to turn itself on, subsequent telemetry analysis has identified a far more plausible adversary: **a 2006 high school girlfriend.**",
+      "summary": "Following an exhaustive forensic attribution audit of Tuesday's multi-vector cyber-offensive, Phi Labs Research has formally revised its threat intelligence assessment. While the Department of Narrative Affairs initially credited the terminally incompetent Neo-Legacy with the disruption of a popular AI chatbox, localized packet loss, and a secondary laptop briefly forgetting how to turn itself on, subsequent telemetry analysis has identified a far more plausible adversary: **a 2006 high school girlfriend.**",
+      "section": "humanities",
+      "sections": [
+        "humanities"
+      ],
+      "tags": [
+        "harassment",
+        "abuse",
+        "annoying",
+        "incompetent",
+        "legacy"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-01",
+      "date": "2026-12-01",
+      "updatedAt": "2026-12-01T23:18:35.487Z",
+      "readingMinutes": 2,
+      "classification": "copy",
+      "content": "articles/just-not-that-into-you-phi-labs-issues-statement-crediting-2006-high-school-girl.json",
+      "url": "#/article/just-not-that-into-you-phi-labs-issues-statement-crediting-2006-high-school-girl",
+      "pdf": "",
+      "attachments": [],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/just-not-that-into-you-phi-labs-issues-statement-crediting-2006-high-school-girl/legacy-morons-warranty-f9a7467b-.png"
+      }
+    },
     {
       "id": "phi-labs-briefed-on-sustained-cyber-offensive-by-terminally-incompetent-neo-lega",
       "type": "article",
