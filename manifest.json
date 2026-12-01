@@ -1,8 +1,52 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-01T15:10:48.607Z",
+  "updatedAt": "2026-12-01T22:47:07.785Z",
   "items": [
+    {
+      "id": "phi-labs-briefed-on-sustained-cyber-offensive-by-terminally-incompetent-neo-lega",
+      "type": "article",
+      "title": "Phi Labs Briefed on Sustained Cyber-Offensive by Terminally Incompetent Neo-Legacy; Net Computing Capacity Increases",
+      "subtitle": "Phi Labs Research sustained a multi-vector series of technological indignities Tuesday morning while preparing its forthcoming publication, The Architecture of Denial.",
+      "summary": "Phi Labs Research sustained a multi-vector series of technological indignities Tuesday morning while preparing its forthcoming publication, The Architecture of Denial.",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "technology",
+        "internal",
+        "public-discourse"
+      ],
+      "tags": [
+        "humor",
+        "annoying",
+        "legacy",
+        "institutions",
+        "incompetent"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-01",
+      "date": "2026-12-01",
+      "updatedAt": "2026-12-01T22:46:56.492Z",
+      "readingMinutes": 3,
+      "classification": "copy",
+      "content": "articles/phi-labs-briefed-on-sustained-cyber-offensive-by-terminally-incompetent-neo-lega.json",
+      "url": "#/article/phi-labs-briefed-on-sustained-cyber-offensive-by-terminally-incompetent-neo-lega",
+      "pdf": "https://github.com/substr8games/measure/releases/download/measure-pdf-phi-labs-briefed-on-sustained-cyber-offensive-by-terminally-incompetent-neo-lega/phi-labs-briefed-on-sustained-cyber-offensive-by-terminally-incompetent-neo-lega-df97dc18ced1e7f4.pdf",
+      "attachments": [
+        {
+          "name": "phi-labs-briefed-on-sustained-cyber-offensive-by-terminally-incompetent-neo-lega.pdf",
+          "path": "https://github.com/substr8games/measure/releases/download/measure-pdf-phi-labs-briefed-on-sustained-cyber-offensive-by-terminally-incompetent-neo-lega/phi-labs-briefed-on-sustained-cyber-offensive-by-terminally-incompetent-neo-lega-df97dc18ced1e7f4.pdf",
+          "mimeType": "application/pdf",
+          "releaseAssetId": 819579940,
+          "releaseTag": "measure-pdf-phi-labs-briefed-on-sustained-cyber-offensive-by-terminally-incompetent-neo-lega"
+        }
+      ],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/phi-labs-briefed-on-sustained-cyber-offensive-by-terminally-incompetent-neo-lega/alien-goo-covered-cockpit-hexad-1x-2-d6114a23-.png"
+      }
+    },
     {
       "id": "phi-labs-director-catastrophically-unwilling-and-incapable-of-being-supreme-lead",
       "type": "article",
