@@ -1,8 +1,43 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-11-28T21:40:05.485Z",
+  "updatedAt": "2026-12-01T15:10:48.607Z",
   "items": [
+    {
+      "id": "phi-labs-director-catastrophically-unwilling-and-incapable-of-being-supreme-lead",
+      "type": "article",
+      "title": "PHI LABS DIRECTOR CATASTROPHICALLY UNWILLING AND INCAPABLE OF BEING SUPREME LEADER",
+      "subtitle": "Following the establishment of the Limited Cult of Personality earlier today, Phi Labs Research has conducted its first formal assessment of a prospective Supreme Leader.",
+      "summary": "Following the establishment of the Limited Cult of Personality earlier today, Phi Labs Research has conducted its first formal assessment of a prospective Supreme Leader.",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "internal",
+        "public-discourse"
+      ],
+      "tags": [
+        "leadership",
+        "status",
+        "cult",
+        "personality",
+        "strongman"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-01",
+      "date": "2026-12-01",
+      "updatedAt": "2026-12-01T15:10:44.214Z",
+      "readingMinutes": 6,
+      "classification": "copy",
+      "content": "articles/phi-labs-director-catastrophically-unwilling-and-incapable-of-being-supreme-lead.json",
+      "url": "#/article/phi-labs-director-catastrophically-unwilling-and-incapable-of-being-supreme-lead",
+      "pdf": "",
+      "attachments": [],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/phi-labs-director-catastrophically-unwilling-and-incapable-of-being-supreme-lead/phi-labs-director-go-away-1bcc7357-.png"
+      }
+    },
     {
       "id": "negotiations-closed-states-phi-labs-director-following-disaster-scale-earthquake",
       "type": "article",
