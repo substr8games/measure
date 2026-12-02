@@ -1,7 +1,7 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-02T01:19:51.804Z",
+  "updatedAt": "2026-12-02T06:48:34.557Z",
   "items": [
     {
       "id": "epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le",
@@ -156,6 +156,52 @@
       "directory": {
         "style": "thumbnail",
         "image": "images/articles/phi-labs-director-catastrophically-unwilling-and-incapable-of-being-supreme-lead/phi-labs-director-go-away-1bcc7357-.png"
+      }
+    },
+    {
+      "id": "the-architecture-of-power-vol-ii-the-architecture-of-denial",
+      "type": "article",
+      "title": "The Architecture of Power Vol.II: The Architecture of Denial",
+      "subtitle": "How legacy power brokers used semantics to convince the public to give up their autonomy, fight to defend their captors, and ultimately gave rise to the technocratic Neo-Legacy. And what you can do to protect your sanity in the 21st century.",
+      "summary": "How legacy power brokers used semantics to convince the public to give up their autonomy, fight to defend their captors, and ultimately gave rise to the technocratic Neo-Legacy. And what you can do to protect your sanity in the 21st century.",
+      "section": "public-discourse",
+      "sections": [
+        "public-discourse",
+        "technology",
+        "humanities",
+        "special-reports"
+      ],
+      "tags": [
+        "architecture",
+        "power",
+        "control",
+        "denial",
+        "semantics",
+        "warfare",
+        "information"
+      ],
+      "doi": "https://doi.org/10.5281/zenodo.24735810",
+      "author": "Phi Labs Research",
+      "published": "2026-12-01",
+      "date": "2026-12-01",
+      "updatedAt": "2026-12-02T06:48:25.632Z",
+      "readingMinutes": 2,
+      "classification": "copy",
+      "content": "articles/the-architecture-of-power-vol-ii-the-architecture-of-denial.json",
+      "url": "#/article/the-architecture-of-power-vol-ii-the-architecture-of-denial",
+      "pdf": "https://github.com/substr8games/measure/releases/download/measure-pdf-the-architecture-of-power-vol-ii-the-architecture-of-denial/the-architecture-of-power-vol-ii-the-architecture-of-denial-b1b98e5905d5e441.pdf",
+      "attachments": [
+        {
+          "name": "The-Architecture-of-Denial-AOP-Volume-II.pdf",
+          "path": "https://github.com/substr8games/measure/releases/download/measure-pdf-the-architecture-of-power-vol-ii-the-architecture-of-denial/the-architecture-of-power-vol-ii-the-architecture-of-denial-b1b98e5905d5e441.pdf",
+          "mimeType": "application/pdf",
+          "releaseAssetId": 821003823,
+          "releaseTag": "measure-pdf-the-architecture-of-power-vol-ii-the-architecture-of-denial"
+        }
+      ],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/the-architecture-of-power-vol-ii-the-architecture-of-denial/aod-cover-sm-7be19544-.png"
       }
     },
     {
