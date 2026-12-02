@@ -1,8 +1,51 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-01T23:18:40.710Z",
+  "updatedAt": "2026-12-02T01:19:51.804Z",
   "items": [
+    {
+      "id": "epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le",
+      "type": "article",
+      "title": "Epistemic Standard Removed, Hacker News Formally Deprecated; Compromised by Neo-Legacy Morons",
+      "subtitle": "Phi Labs Research submitted a link to its newly released epistemic authority model on Hacker News. At the time of submission, the Director recorded the surrounding headlines because of their thematic juxtaposition.",
+      "summary": "Phi Labs Research submitted a link to its newly released epistemic authority model on Hacker News. At the time of submission, the Director recorded the surrounding headlines because of their thematic juxtaposition.",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "technology",
+        "public-discourse"
+      ],
+      "tags": [
+        "censorship",
+        "capture",
+        "compromise",
+        "corrupt",
+        "enclosed"
+      ],
+      "doi": "10.5281/zenodo.24734569",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-01",
+      "date": "2026-12-01",
+      "updatedAt": "2026-12-02T01:19:37.951Z",
+      "readingMinutes": 2,
+      "classification": "copy",
+      "content": "articles/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le.json",
+      "url": "#/article/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le",
+      "pdf": "https://github.com/substr8games/measure/releases/download/measure-pdf-epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le-472b06b628cf306d.pdf",
+      "attachments": [
+        {
+          "name": "epistemic-standard-removed-hacker-news-with-doi.pdf",
+          "path": "https://github.com/substr8games/measure/releases/download/measure-pdf-epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le-472b06b628cf306d.pdf",
+          "mimeType": "application/pdf",
+          "releaseAssetId": 820051488,
+          "releaseTag": "measure-pdf-epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le"
+        }
+      ],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/sending-them-all-to-hell-hex-1x-c07f1d81-.png"
+      }
+    },
     {
       "id": "just-not-that-into-you-phi-labs-issues-statement-crediting-2006-high-school-girl",
       "type": "article",

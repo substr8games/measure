@@ -1,0 +1,173 @@
+{
+  "schema": "phi-labs.article.v1",
+  "id": "epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le",
+  "type": "article",
+  "title": "Epistemic Standard Removed, Hacker News Formally Deprecated; Compromised by Neo-Legacy Morons",
+  "profileId": "article",
+  "subtitle": "Phi Labs Research submitted a link to its newly released epistemic authority model on Hacker News. At the time of submission, the Director recorded the surrounding headlines because of their thematic juxtaposition.",
+  "doi": "10.5281/zenodo.24734569",
+  "summary": "Phi Labs Research submitted a link to its newly released epistemic authority model on Hacker News. At the time of submission, the Director recorded the surrounding headlines because of their thematic juxtaposition.",
+  "author": "Phi Labs Staff",
+  "date": "2026-12-01",
+  "published": "2026-12-01",
+  "section": "humanities",
+  "sections": [
+    "humanities",
+    "technology",
+    "public-discourse"
+  ],
+  "tags": [
+    "censorship",
+    "capture",
+    "compromise",
+    "corrupt",
+    "enclosed"
+  ],
+  "showToc": true,
+  "classification": "copy",
+  "markdown": "![sending them all to hell hexad 1x](images/articles/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/sending-them-all-to-hell-hex-1x-c07f1d81-.png)\n\n> **1.** Phi Labs Research: New Epistemic Authority Model Released\n>\n> **3.** Authoritarian and Democratic Structures Emerge\n\n![hackernews is legacy](images/articles/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/hackernews-is-legacy-0fa96e67-.png)\n\nPhi Labs Research submitted a link to its newly released epistemic authority model on Hacker News. At the time of submission, the Director recorded the surrounding headlines because of their thematic juxtaposition. Hacker News is a slightly less revolting but entirely too pedantic and annoying aggregator similar to **reddit**, which Phi Labs formally deprecated a week ago.\n\nHacker News is a part of Y Combinator and owned by its founders Paul Graham, Jessica Livingston, Robert Tappan Morris, and Trevor Blackwell, and is currently operated by Garry Tan. It definitely has nothing to do with compromising the future public availability or success of emerging technology or ruining the careers of young developers and creators that we know of.\n\nBoth entries displayed an age of zero minutes when captured. The juxtaposition is preserved as part of the contemporaneous publication record.\n\nThe submission was subsequently reported absent from the listing. An exact-title web search on 1 December did not return the submission; attempts to retrieve the search API did not succeed. The reason for the change in visibility has not been independently established.\n\n## The response\n\n![hackernews sorry](images/articles/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/hackernews-sorry-ae4577a8-.png)\n\n**Exhibit B.** Hacker News message screen supplied by Phi Labs Research. Browser address and transient URL parameters omitted. The displayed message is preserved.\n\nThe supplied screen contains a single word: “Sorry.” It furnishes no explanation of the condition that produced the message, nor does the screenshot identify its underlying cause.\n\n## The published architecture\n\nHacker News's own FAQ identifies flags, anti-abuse software, automated discussion demotion, account and site weighting, and moderator decisions as factors influencing visibility. It also explains that posts marked dead may be suppressed by default and describes a community vouching process.[1]\n\nThose disclosures establish the platform's available moderation mechanisms. They do not identify which, if any, operated in this particular instance.\n\n## Formal disposition\n\n### Distribution channel deprecated\n\nPhi Labs Research withdraws Hacker News from its preferred research distribution channels. This is an editorial decision concerning the suitability of the distribution interface.\n\nIndependent publication remains available through Phi Labs Research's own distribution infrastructure.\n\n**Unsubscribe.**\n\n## Source\n\n[1] Hacker News, *FAQ*, sections concerning ranking and dead posts. Accessed 1 December 2026. <https://news.ycombinator.com/newsfaq.html>.\n",
+  "blocks": [
+    {
+      "type": "image",
+      "alt": "sending them all to hell hexad 1x",
+      "src": "images/articles/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/sending-them-all-to-hell-hex-1x-c07f1d81-.png"
+    },
+    {
+      "type": "quote",
+      "text": "1. Phi Labs Research: New Epistemic Authority Model Released  3. Authoritarian and Democratic Structures Emerge"
+    },
+    {
+      "type": "image",
+      "alt": "hackernews is legacy",
+      "src": "images/articles/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/hackernews-is-legacy-0fa96e67-.png"
+    },
+    {
+      "type": "paragraph",
+      "text": "Phi Labs Research submitted a link to its newly released epistemic authority model on Hacker News. At the time of submission, the Director recorded the surrounding headlines because of their thematic juxtaposition. Hacker News is a slightly less revolting but entirely too pedantic and annoying aggregator similar to reddit, which Phi Labs formally deprecated a week ago."
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News is a part of Y Combinator and owned by its founders Paul Graham, Jessica Livingston, Robert Tappan Morris, and Trevor Blackwell, and is currently operated by Garry Tan. It definitely has nothing to do with compromising the future public availability or success of emerging technology or ruining the careers of young developers and creators that we know of."
+    },
+    {
+      "type": "paragraph",
+      "text": "Both entries displayed an age of zero minutes when captured. The juxtaposition is preserved as part of the contemporaneous publication record."
+    },
+    {
+      "type": "paragraph",
+      "text": "The submission was subsequently reported absent from the listing. An exact-title web search on 1 December did not return the submission; attempts to retrieve the search API did not succeed. The reason for the change in visibility has not been independently established."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The response"
+    },
+    {
+      "type": "image",
+      "alt": "hackernews sorry",
+      "src": "images/articles/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/hackernews-sorry-ae4577a8-.png"
+    },
+    {
+      "type": "paragraph",
+      "text": "Exhibit B. Hacker News message screen supplied by Phi Labs Research. Browser address and transient URL parameters omitted. The displayed message is preserved."
+    },
+    {
+      "type": "paragraph",
+      "text": "The supplied screen contains a single word: “Sorry.” It furnishes no explanation of the condition that produced the message, nor does the screenshot identify its underlying cause."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The published architecture"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News's own FAQ identifies flags, anti-abuse software, automated discussion demotion, account and site weighting, and moderator decisions as factors influencing visibility. It also explains that posts marked dead may be suppressed by default and describes a community vouching process.[1]"
+    },
+    {
+      "type": "paragraph",
+      "text": "Those disclosures establish the platform's available moderation mechanisms. They do not identify which, if any, operated in this particular instance."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Formal disposition"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Distribution channel deprecated"
+    },
+    {
+      "type": "paragraph",
+      "text": "Phi Labs Research withdraws Hacker News from its preferred research distribution channels. This is an editorial decision concerning the suitability of the distribution interface."
+    },
+    {
+      "type": "paragraph",
+      "text": "Independent publication remains available through Phi Labs Research's own distribution infrastructure."
+    },
+    {
+      "type": "paragraph",
+      "text": "Unsubscribe."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Source"
+    },
+    {
+      "type": "paragraph",
+      "text": "[1] Hacker News, FAQ, sections concerning ranking and dead posts. Accessed 1 December 2026. <https://news.ycombinator.com/newsfaq.html>."
+    }
+  ],
+  "interactiveMedia": [],
+  "readingMinutes": 2,
+  "heroImage": "images/articles/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/sending-them-all-to-hell-hex-1x-c07f1d81-.png",
+  "images": [
+    {
+      "originalFilename": "hackernews-sorry.png",
+      "filename": "hackernews-sorry-ae4577a8-.png",
+      "path": "images/articles/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/hackernews-sorry-ae4577a8-.png"
+    },
+    {
+      "originalFilename": "hackernews-is-legacy.png",
+      "filename": "hackernews-is-legacy-0fa96e67-.png",
+      "path": "images/articles/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/hackernews-is-legacy-0fa96e67-.png"
+    },
+    {
+      "originalFilename": "sending-them-all-to-hell_hex_1x.png",
+      "filename": "sending-them-all-to-hell-hex-1x-c07f1d81-.png",
+      "path": "images/articles/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/sending-them-all-to-hell-hex-1x-c07f1d81-.png"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "epistemic-standard-removed-hacker-news-with-doi.pdf",
+      "path": "https://github.com/substr8games/measure/releases/download/measure-pdf-epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le/epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le-472b06b628cf306d.pdf",
+      "mimeType": "application/pdf",
+      "releaseAssetId": 820051488,
+      "releaseTag": "measure-pdf-epistemic-standard-removed-hacker-news-formally-deprecated-compromised-by-neo-le"
+    }
+  ],
+  "style": {
+    "background": "#e9e4d9",
+    "surface": "#f8f5ee",
+    "text": "#252729",
+    "muted": "#6c6d6f",
+    "accent": "#b5481d",
+    "border": "#d1c8b8",
+    "codeBackground": "#171a1d",
+    "codeText": "#f2f4f5",
+    "bodyFont": "editorial",
+    "headingFont": "system",
+    "codeFont": "mono",
+    "fontSize": 19,
+    "lineHeight": 1.72,
+    "titleSize": 68,
+    "width": 780,
+    "radius": 2,
+    "titleAlign": "left",
+    "customCss": ""
+  },
+  "updatedAt": "2026-12-02T01:19:37.951Z"
+}
