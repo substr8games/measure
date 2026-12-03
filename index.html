@@ -1300,6 +1300,10 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
 .left-rail-info {display:none;grid-column:1;grid-row:3;align-self:start;justify-self:start;position:sticky;top:24px;width:min(150px,calc(100% - var(--tm-publication-frame-edge) - 12px));margin:16px 0 0 var(--tm-publication-frame-edge);max-height:calc(100vh - 48px);overflow:auto;min-width:0;scrollbar-width:thin;}
 .left-rail-info .info-slot {border-top:1px solid var(--gold-subtle);padding:12px 0;overflow-wrap:anywhere;}
 .left-rail-info .info-slot h2 {font-size:12px;line-height:1.4;color:var(--white);margin:0 0 6px;}
+.left-rail-info .canon-links {list-style:none;margin:0;padding:0;font-size:11px;line-height:1.45;}
+.left-rail-info .canon-links li {margin:0 0 8px;}
+.left-rail-info .canon-links a {color:var(--white);text-decoration:underline;text-underline-offset:2px;}
+.left-rail-info .canon-links span {color:var(--subdued);}
 .left-rail-info .info-slot p {font-size:10px;line-height:1.55;color:var(--subdued);margin:0;}
 @media(min-width:1200px){.left-rail-info {display:block}.article-toc:not([hidden]) + .left-rail-info {display:none}}
 .reading-column, .article-list, .article-row, .row-copy, .special-grid > div, .series-card > div, .series-installment > div {min-width:0;}
@@ -1412,12 +1416,13 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
       <nav aria-label="Article sections"><ol class="article-toc-list" id="article-toc-list"></ol></nav>
     </aside>
 
-    <aside class="left-rail-info" id="left-rail-info" aria-label="Pinned informational material">
+    <aside class="left-rail-info" id="left-rail-info" aria-label="Phi Labs canon">
       <div class="rail-topline"><span class="small-gold-square" aria-hidden="true"></span> REFERENCE</div>
-      <div class="directory-subline">PINNED INFORMATION</div>
-      <section class="info-slot"><h2>Structuralism</h2><p>Reserved for foundational material.</p></section>
-      <section class="info-slot"><h2>The Baseline</h2><p>Reserved for reference material.</p></section>
-      <section class="info-slot"><h2>Institutional information</h2><p>Reserved for pinned notices.</p></section>
+      <div class="directory-subline">THE CANON</div>
+      <section class="info-slot"><h2>Foundations</h2><ul class="canon-links"><li><a href="https://doi.org/10.5281/zenodo.24708446">The Baseline</a></li><li><a href="#/article/structuralist-methodology-foundations-for-actionable-discourse-in-contemporary-p">Structuralist Methodology</a></li><li><span>Standing and Recourse <small>— pending link</small></span></li></ul></section>
+      <section class="info-slot"><h2>Structural Diagnosis</h2><ul class="canon-links"><li><a href="https://doi.org/10.5281/zenodo.24061671">The Architecture of Control</a></li><li><a href="#/article/the-architecture-of-power-vol-ii-the-architecture-of-denial">The Architecture of Denial</a></li></ul></section>
+      <section class="info-slot"><h2>Counterarchitecture</h2><ul class="canon-links"><li><a href="#/article/first-strike-denied-the-epistemic-vaccine">The Vaccine</a></li><li><span>ORDNANCE <small>— pending link</small></span></li></ul></section>
+      <section class="info-slot"><h2>Reconstruction</h2><ul class="canon-links"><li><span>Policy <small>— pending link</small></span></li><li><span>Specifications <small>— pending link</small></span></li></ul></section>
     </aside>
 
     <div class="tm-hive-workspace" id="tm-hive-workspace">
