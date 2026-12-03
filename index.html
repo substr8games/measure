@@ -1263,6 +1263,9 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
 .recourse-card [hidden]{display:none!important}
 .recourse-card [role=status]{color:var(--gold);min-height:1.6em;font-size:12px}
 .recourse-home-entry{margin:12px 0 24px}
+.recourse-office{border-top:1px solid var(--gold-soft);padding:12px 0;overflow-wrap:anywhere}
+.recourse-card [data-recourse-zip]{max-width:12em}
+.recourse-directory-note{font-size:12px}
 
 /* REV48 / Publication-width masthead artwork.
    The masthead and section bar already share the 1240px publication frame.
@@ -2075,7 +2078,7 @@ function recourseWorkspace(record, expanded=false, publicationCard=false){
     '<label for="recourse-message">Message</label><textarea id="recourse-message" data-recourse-message rows="9" autocomplete="off">'+escapeHTML(message)+'</textarea>'+
     '<div class="recourse-actions"><button type="button" data-recourse-copy="subject">Copy subject</button><button type="button" data-recourse-copy="message">Copy message</button><button type="button" data-recourse-copy="both">Copy both</button><button type="button" data-recourse-copy="both">Copy email draft to clipboard</button></div><p>No email address is requested. Copy your draft and submit it through your own email client or the congressional contact form.</p>'+
     '<p role="status" aria-live="polite" data-recourse-status></p>'+
-    '<h3>Choose your contact channel</h3><p>Congressional offices operate their own contact forms. Enter any required constituent information there, not here. Links open in this tab.</p>'+
+    '<h3>Find your congressional offices</h3><p>Enter your ZIP code to identify potential representatives and senators. The lookup runs entirely on this device; your ZIP code is neither transmitted nor retained.</p><label for="recourse-zip">ZIP code</label><div class="recourse-actions"><input id="recourse-zip" data-recourse-zip type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="Five digits"><button type="button" data-recourse-find>Find my representatives</button></div><div data-recourse-results aria-live="polite"></div><p class="recourse-directory-note">119th Congress · ZIP-area crosswalk and member directory from <a href="https://github.com/OpenSourceActivismTech/us-zipcodes-congress" rel="noreferrer">OpenSourceActivismTech</a> and <a href="https://github.com/unitedstates/congress-legislators" rel="noreferrer">the United States project</a>. ZIP areas can overlap districts. Office contact details may change. Copy your draft before opening a contact channel in this tab.</p><h3>Official lookup / fallback</h3>'+ 
     '<div class="recourse-actions"><a href="https://www.house.gov/representatives/find-your-representative" rel="noreferrer">Find your House representative ↗</a><a href="https://www.senate.gov/senators/senators-contact.htm" rel="noreferrer">Find your senators ↗</a></div>'+
     '<div class="recourse-privacy"><h3>Privacy by architecture</h3><p>This instrument does not collect, transmit or retain your correspondence or personal information. Preparation takes place within this page; no registration, tracking, cookies, local storage or submission records are used by this instrument. We have no separate privacy policy for this instrument because it maintains no user-information repository.</p><p>Ordinary hosting request logs may exist. External contact websites operate independently and have their own policies. The browser or operating system may retain clipboard content. Copy your draft before leaving the page.</p></div>'+
     '<div class="recourse-actions"><button type="button" data-recourse-close>Close correspondence workspace</button></div></section></div>';
@@ -2084,8 +2087,62 @@ function recoursePage(){
   return edition()+'<header class="page-head"><span class="eyebrow">THE MEASURE / PUBLIC RECOURSE</span><h1>Forward to Congress<span class="accent-word">.</span></h1><p>Bring a matter of public concern to the attention of your elected representatives. Prepare your own correspondence and submit it through their contact channels.</p></header>'+
     recourseWorkspace(RECOURSE_FEATURE,false,true)+'<div class="article-end"><a class="recourse-home-link" href="#/front-page">Continue to The Measure '+arrow+'</a></div>';
 }
+
+let recourseDirectoryPromise;
+function getRecourseDirectory(){
+  if(!recourseDirectoryPromise)recourseDirectoryPromise=fetch('recourse-directory.json',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error('Directory unavailable');return r.json();}).then(d=>{if(d.schema!=='phi-labs.recourse-directory.v1'||!d.zip||!Array.isArray(d.members))throw Error('Invalid directory');return d;}).catch(e=>{recourseDirectoryPromise=null;throw e;});
+  return recourseDirectoryPromise;
+}
+function recourseMatch(d,zip,at=Date.now()){
+  if(at>=Date.parse(d.expires))return {expired:true,keys:[],members:[]};
+  if(!/^\d{5}$/.test(zip))return {keys:[],members:[]};
+  const keys=(Object.prototype.hasOwnProperty.call(d.zip,zip)?d.zip[zip]:'').split(',').filter(Boolean);
+  const states=new Set(keys.map(k=>k.slice(0,2)));
+  const day=new Date(at).toISOString().slice(0,10);
+  const members=d.members.filter(m=>m.start<=day&&m.end>=day&&(m.type==='sen'?states.has(m.state):keys.includes(m.state+'-'+m.district)));
+  return {keys,members:members.sort((a,b)=>a.state.localeCompare(b.state)||a.type.localeCompare(b.type)||a.name.localeCompare(b.name))};
+}
+function recourseOfficeUrl(x){return typeof x==='string'&&/^https:\/\/(?:[a-z0-9-]+\.)*(?:house|senate)\.gov(?:[/:?#]|$)/i.test(x)&&!/[<>"'\s\\]/.test(x)?x:'';}
+function mountRecourseLookup(card){
+  const input=card.querySelector('[data-recourse-zip]'),output=card.querySelector('[data-recourse-results]'),button=card.querySelector('[data-recourse-find]');
+  if(!input||!output||!button)return;
+  let version=0;
+  async function find(){
+    const zip=input.value.trim(),run=++version;
+    output.replaceChildren();
+    if(!/^\d{5}$/.test(zip)){output.textContent='Enter a five-digit ZIP code.';return;}
+    output.textContent='Loading public directory…';
+    try{
+      const d=await getRecourseDirectory();if(run!==version||!card.isConnected)return;
+      const result=recourseMatch(d,zip);
+      if(result.expired){output.textContent='This congressional directory has expired. Use the official lookup links below.';return;}
+      if(!result.keys.length){output.textContent='No matching ZIP area in this directory. Use the official lookup links below.';return;}
+      output.replaceChildren();
+      const note=document.createElement('p');
+      note.textContent=result.keys.length>1?'This ZIP area overlaps multiple House districts ('+result.keys.join(', ')+'). Confirm your district before contacting a House office.':'ZIP-area match: '+result.keys.join(', ')+'. Confirm your district if needed.';
+      output.append(note);
+      for(const member of result.members){
+        const office=document.createElement('div');office.className='recourse-office';
+        const name=document.createElement('strong');name.textContent=member.name+' — '+(member.type==='sen'?'Senate / '+member.state:'House / '+member.state+'-'+member.district);office.append(name);
+        const actions=document.createElement('div');actions.className='recourse-actions';
+        const url=recourseOfficeUrl(member.contact)||recourseOfficeUrl(member.site);
+        if(url){const a=document.createElement('a');a.href=url;a.rel='noreferrer';a.textContent=recourseOfficeUrl(member.contact)?'Open contact form':'Open individual office website';actions.append(a);}
+        if(/^\d{3}-\d{3}-\d{4}$/.test(member.phone||'')){const p=document.createElement('a');p.href='tel:'+member.phone;p.textContent=member.phone;actions.append(p);}
+        if(!actions.children.length)actions.textContent='No contact channel listed. Use the official lookup below.';
+        office.append(actions);output.append(office);
+      }
+      const missing=result.keys.filter(k=>!result.members.some(m=>m.type==='rep'&&m.state+'-'+m.district===k));
+      if(missing.length){const p=document.createElement('p');p.textContent='No current House member listed for '+missing.join(', ')+'. Check the official directory below.';output.append(p);}
+    }catch(e){if(run===version)output.textContent='The local directory could not load. Use the official lookup links below.';}
+  }
+  button.addEventListener('click',find);
+  input.addEventListener('input',()=>{version++;output.replaceChildren();});
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();find();}});
+}
+
 function mountRecourse(){
   const card=main.querySelector('[data-recourse]');if(!card)return;
+  mountRecourseLookup(card);
   const toggle=card.querySelector('[data-recourse-toggle]'),panel=card.querySelector('[data-recourse-workspace]');
   const subject=card.querySelector('[data-recourse-subject]'),message=card.querySelector('[data-recourse-message]'),status=card.querySelector('[data-recourse-status]');
   let readingPosition=null;
