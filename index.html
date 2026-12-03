@@ -1232,6 +1232,23 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
 .article-share :is(a,button){display:inline-flex;align-items:center;min-height:32px;padding:5px 9px;border:1px solid var(--gold-soft);background:transparent;color:var(--paper);font:inherit;font-size:10px;letter-spacing:.06em;text-decoration:none;cursor:pointer}
 .article-share :is(a,button):hover{color:var(--gold);border-color:var(--gold)}
 .article-share [hidden]{display:none!important}
+
+/* Public Recourse: a local correspondence workspace, not a submission service. */
+.recourse-card{border:1px solid var(--gold-soft);padding:clamp(14px,3vw,26px);margin:20px 0 30px;min-width:0}
+.recourse-card h2,.recourse-card h3{color:var(--gold);margin:0 0 12px}
+.recourse-card p{line-height:1.7;margin:10px 0;overflow-wrap:anywhere}
+.recourse-card label{display:block;color:var(--muted);margin:16px 0 6px;font-size:12px}
+.recourse-card :is(input,textarea){box-sizing:border-box;width:100%;max-width:100%;font:inherit;font-size:14px;line-height:1.6;color:var(--white);background:rgba(0,0,0,.19);border:1px solid var(--gold-soft);padding:10px;resize:vertical}
+.recourse-card textarea{min-height:180px}
+.recourse-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.recourse-actions :is(a,button),.recourse-toggle,.recourse-home-link{display:inline-block;max-width:100%;box-sizing:border-box;border:1px solid var(--gold-soft);background:transparent;color:var(--gold);padding:9px 12px;font:inherit;font-size:12px;text-decoration:none;cursor:pointer;overflow-wrap:anywhere}
+.recourse-actions :is(a,button):hover,.recourse-toggle:hover,.recourse-home-link:hover{border-color:var(--gold);color:var(--white)}
+.recourse-card :focus-visible,.recourse-toggle:focus-visible,.recourse-home-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.recourse-privacy{margin-top:22px;border-top:1px solid var(--gold-soft);padding-top:15px;font-size:12px;color:var(--muted)}
+.recourse-card [hidden]{display:none!important}
+.recourse-card [role=status]{color:var(--gold);min-height:1.6em;font-size:12px}
+.recourse-home-entry{margin:12px 0 24px}
+
 /* REV48 / Publication-width masthead artwork.
    The masthead and section bar already share the 1240px publication frame.
    The old 1040px width and 230px height caps reduced the actual artwork to
@@ -2015,6 +2032,61 @@ function articleShareUrl(a) {
     return new URL('read/'+encodeURIComponent(id)+'/',document.baseURI).href;
   return new URL(articleUrl(a),document.baseURI).href;
 }
+
+/* Public Recourse: campaign prominence expires, instrument remains available. */
+const RECOURSE_START = Date.parse('2026-12-03T18:13:01Z');
+const RECOURSE_END = RECOURSE_START + 14 * 86400000;
+const RECOURSE_FEATURE = Object.freeze({title:'Open letter on AI accountability',url:'https://doi.org/10.5281/zenodo.24741187',doi:'10.5281/zenodo.24741187'});
+function recourseCampaignActive(at = Date.now()){return at >= RECOURSE_START && at < RECOURSE_END;}
+function recourseDoi(value){
+  const d=String(value||'').trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'');
+  return /^10\.\d{4,9}\/[^\s<>]+$/i.test(d)?d:'';
+}
+function recourseWorkspace(record, expanded=false){
+  const title=String(record.title||'The Measure');
+  const doi=recourseDoi(record.doi);
+  const subject='For your consideration: '+title;
+  const message='I am forwarding the following publication for your consideration.\n\n'+title+'\n'+record.url+(doi&&record.url!=='https://doi.org/'+doi?'\nDOI: https://doi.org/'+doi:'')+'\n\nThank you for your attention.';
+  return '<div class="recourse-card" data-recourse>'+
+    '<button type="button" class="recourse-toggle" data-recourse-toggle aria-expanded="'+expanded+'" aria-controls="recourse-workspace">FORWARD TO CONGRESS '+(expanded?'−':'+')+'</button>'+
+    '<section id="recourse-workspace" data-recourse-workspace '+(expanded?'':'hidden')+' aria-label="Correspondence workspace">'+
+    '<h2 tabindex="-1" data-recourse-heading>Prepare your correspondence</h2>'+
+    '<p>Review and edit the message below. Copy it, then use the appropriate congressional contact form. Nothing is sent automatically.</p>'+
+    '<label for="recourse-subject">Subject</label><input id="recourse-subject" data-recourse-subject type="text" autocomplete="off" value="'+escapeHTML(subject)+'">'+
+    '<label for="recourse-message">Message</label><textarea id="recourse-message" data-recourse-message rows="9" autocomplete="off">'+escapeHTML(message)+'</textarea>'+
+    '<div class="recourse-actions"><button type="button" data-recourse-copy="subject">Copy subject</button><button type="button" data-recourse-copy="message">Copy message</button><button type="button" data-recourse-copy="both">Copy both</button></div>'+
+    '<p role="status" aria-live="polite" data-recourse-status></p>'+
+    '<h3>Choose your contact channel</h3><p>Congressional offices operate their own contact forms. Enter any required constituent information there, not here. Links open in this tab.</p>'+
+    '<div class="recourse-actions"><a href="https://www.house.gov/representatives/find-your-representative" rel="noreferrer">Find your House representative ↗</a><a href="https://www.senate.gov/senators/senators-contact.htm" rel="noreferrer">Find your senators ↗</a></div>'+
+    '<div class="recourse-privacy"><h3>Privacy by architecture</h3><p>This instrument does not collect, transmit or retain your correspondence or personal information. Preparation takes place within this page; no registration, tracking, cookies, local storage or submission records are used by this instrument. We have no separate privacy policy for this instrument because it maintains no user-information repository.</p><p>Ordinary hosting request logs may exist. External contact websites operate independently and have their own policies. The browser or operating system may retain clipboard content. Copy your draft before leaving the page.</p></div>'+
+    '<div class="recourse-actions"><button type="button" data-recourse-close>Close correspondence workspace</button></div></section></div>';
+}
+function recoursePage(){
+  return edition()+'<header class="page-head"><span class="eyebrow">THE MEASURE / PUBLIC RECOURSE</span><h1>Forward to Congress<span class="accent-word">.</span></h1><p>Bring a matter of public concern to the attention of your elected representatives. Prepare your own correspondence and submit it through their contact channels.</p></header>'+
+    '<section aria-label="Featured publication"><div class="special-feature"><div class="tag">FEATURED PUBLICATION</div><h3>'+escapeHTML(RECOURSE_FEATURE.title)+'</h3><p>Phi Labs Research · Open letter</p><div class="report-links"><a href="'+RECOURSE_FEATURE.url+'" rel="noreferrer">Read the open letter '+arrow+'</a></div></div></section>'+
+    recourseWorkspace(RECOURSE_FEATURE)+'<div class="article-end"><a class="recourse-home-link" href="#/front-page">Continue to The Measure '+arrow+'</a></div>';
+}
+function mountRecourse(){
+  const card=main.querySelector('[data-recourse]');if(!card)return;
+  const toggle=card.querySelector('[data-recourse-toggle]'),panel=card.querySelector('[data-recourse-workspace]');
+  const subject=card.querySelector('[data-recourse-subject]'),message=card.querySelector('[data-recourse-message]'),status=card.querySelector('[data-recourse-status]');
+  let readingPosition=null;
+  function setOpen(open){
+    if(open&&panel.hidden)readingPosition=window.scrollY;
+    panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.textContent='FORWARD TO CONGRESS '+(open?'−':'+');
+    if(open)card.querySelector('[data-recourse-heading]').focus({preventScroll:true});
+    else {toggle.focus({preventScroll:true});if(readingPosition!==null)window.scrollTo({top:readingPosition,behavior:'instant'});}
+  }
+  toggle.addEventListener('click',()=>setOpen(panel.hidden));
+  card.querySelector('[data-recourse-close]').addEventListener('click',()=>setOpen(false));
+  card.querySelectorAll('[data-recourse-copy]').forEach(button=>button.addEventListener('click',async()=>{
+    const kind=button.dataset.recourseCopy;
+    const value=kind==='subject'?subject.value:kind==='message'?message.value:subject.value+'\n\n'+message.value;
+    try{await navigator.clipboard.writeText(value);status.textContent='Copied. Review the correspondence before submitting.';}
+    catch{const field=kind==='subject'?subject:message;field.focus();field.select();status.textContent=kind==='both'?'Clipboard unavailable. Copy the subject and message separately.':'Clipboard unavailable. Copy the selected text manually.';}
+  }));
+}
+
 function articleShareBar(a) {
   const url=articleShareUrl(a),title=String(a?.title||'The Measure');
   const composed=title+' — The Measure\n'+url;
@@ -2025,7 +2097,7 @@ function articleShareBar(a) {
     <a href="https://bsky.app/intent/compose?text=${encodeURIComponent(composed)}" target="_blank" rel="noopener noreferrer">BLUESKY ↗</a>
     <a href="https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}" target="_blank" rel="noopener noreferrer">REDDIT ↗</a>
     <a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title+' — The Measure')}" target="_blank" rel="noopener noreferrer">X ↗</a>
-  </nav>`;
+  </nav>` + recourseWorkspace({title,url,doi:a?.doi});
 }
 function singleArticle(a) {
   const special = isSpecial(a), pdf = pdfLink(a), primary = articleSections(a)[0] || 'humanities';
@@ -2069,7 +2141,9 @@ function route() {
   if (path === '/specials') return { type: 'section', id: 'special-reports' };
   if (path === '/articles' || path === '/archive') return { type: 'archive' };
   if (path === '/about') return { type: 'about' };
-  if (path === '/') return { type: 'home' };
+  if (path === '/recourse') return {type:'recourse'};
+  if (path === '/front-page') return {type:'home'};
+  if (path === '/') return {type:recourseCampaignActive()?'recourse':'home'};
   return { type: 'missing' };
 }
 function routeDirectory(r) {
@@ -2238,7 +2312,8 @@ async function render(preserveScroll = false) {
     if (renderId !== currentRender) return;
   }
   updateNavigation(r);
-  if (r.type === 'home') main.innerHTML = frontPage();
+  if (r.type === 'home') main.innerHTML = '<div class="recourse-home-entry"><a class="recourse-home-link" href="#/recourse">PUBLIC RECOURSE / FORWARD TO CONGRESS</a></div>' + frontPage();
+  else if (r.type === 'recourse') main.innerHTML = recoursePage();
   else if (r.type === 'section') main.innerHTML = sectionListing(r.id);
   else if (r.type === 'classified') main.innerHTML = classifiedPage(r.id);
   else if (r.type === 'gallery') main.innerHTML = galleryPage(galleryRecords.get(r.id));
@@ -2255,6 +2330,7 @@ async function render(preserveScroll = false) {
     }
   } else main.innerHTML = notFound();
   renderDirectory(r);
+  mountRecourse();
   if (r.type === 'article') {
     const entry=content.articles.find(a=>a.id===r.id);
     MeasureInteractiveMedia.mount(main.querySelector('.article-content'),entry?.interactiveMedia);
@@ -2266,7 +2342,7 @@ async function render(preserveScroll = false) {
   const a = r.type === 'article' ? content.articles.find(x => x.id === r.id) : null;
   const gallery = r.type === 'gallery' ? galleryRecords.get(r.id) : null;
   const record = r.type === 'series' ? seriesRecords.get(r.id) : null;
-  document.title = `${a ? a.title : gallery ? gallery.title : record ? record.title : r.type === 'section' ? section(r.id)?.name || 'Not found' : {home:'Front page',archive:'Archive',about:'About','series-index':'Series',classified:'Classifieds'}[r.type] || 'The Measure'} — The Measure`;
+  document.title = `${a ? a.title : gallery ? gallery.title : record ? record.title : r.type === 'section' ? section(r.id)?.name || 'Not found' : {home:'Front page',recourse:'Public Recourse',archive:'Archive',about:'About','series-index':'Series',classified:'Classifieds'}[r.type] || 'The Measure'} — The Measure`;
   const share = document.getElementById('copy-article-link');
   if (share) share.addEventListener('click', async () => {
     const original = share.textContent;
