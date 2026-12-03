@@ -323,6 +323,8 @@ button { cursor: pointer; }
   content: ''; position: absolute; height: 2px;
   left: 4px; right: 4px; bottom: -1px; background: var(--gold);
 }
+.section-bar a.nav-hivemind { color: #b39ae8; }
+.section-bar a.nav-hivemind:hover { color: #e1d5ff; }
 .section-bar a.nav-special { color: var(--report-red); }
 .section-bar a.nav-special:hover { color: #ffd5d0; }
 .section-bar a.nav-special[aria-current="page"]::after { background: var(--report-red); }
@@ -2128,6 +2130,7 @@ function mountSectionNav() {
   links.push('<a href="#/" class="nav-wire" data-open-wire aria-haspopup="dialog">THE WIRE</a>');
   links.push(`<a href="#/classifieds" data-nav="classifieds">Classifieds</a>`);
   links.push(...specials.map(s => `<a href="${sectionUrl(s.id)}" data-nav="${escapeHTML(s.id)}" class="nav-special">${escapeHTML(s.name)}</a>`));
+  links.push('<a href="hivemind/index.html" class="nav-hivemind" title="The Hivemind — layout preview">The Hivemind</a>');
   nav.innerHTML = links.join('');
 }
 function updateNavigation(r) {
