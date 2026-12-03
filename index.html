@@ -1379,6 +1379,12 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 @media(max-width:760px){.tm-hive-open .tm-hive-workspace{height:auto;grid-template-columns:minmax(0,1fr);gap:10px}.tm-hive-open .reading-column{grid-row:1;height:clamp(250px,42dvh,550px)}.tm-hive-panel{grid-row:2;height:clamp(390px,63dvh,720px)}.tm-hive-index th,.tm-hive-index td{padding:8px 5px;font-size:10px}.tm-hive-index td:first-child{width:58%}}
 
 /* Modeless reader workspace; the live reader node is never cloned. */
+.tm-hive-open .tm-reader-drag{display:flex;align-items:center;justify-content:center;flex:0 0 44px;min-height:44px;font-size:26px;color:var(--gold);background:var(--background-raised);border:1px solid var(--gold-soft);cursor:grab;touch-action:none;user-select:none}
+.tm-hive-open .tm-reader-bar{touch-action:none;user-select:none}
+.tm-hive-open [data-reader-mode="float"] .tm-reader-grip{width:44px;height:44px;z-index:2;background:linear-gradient(135deg,transparent 55%,var(--background-raised) 55%);touch-action:none}
+.tm-hive-open [data-reader-mode="float"] .tm-reader-frame .reading-column{padding-bottom:48px}
+@media(pointer:coarse){.tm-hive-open .tm-reader-bar{gap:6px}.tm-hive-open .tm-reader-bar button{min-height:36px}.tm-hive-open .tm-reader-drag{flex-basis:48px;min-height:48px}.tm-hive-open .tm-reader-split{position:relative}.tm-hive-open .tm-reader-split::after{content:"";position:absolute;inset:-8px;touch-action:none}}
+
 .tm-reader-frame{display:contents}
 .tm-reader-bar,.tm-reader-split,.tm-reader-grip,.tm-reader-preview{display:none}
 .tm-hive-open .tm-hive-workspace{--reader-share:50%;grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr);grid-template-areas:"reader split hive";gap:0}
@@ -1454,7 +1460,7 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
     </aside>
 
     <div class="tm-hive-workspace" id="tm-hive-workspace">
-    <div class="tm-reader-frame" id="tm-reader-frame"><div class="tm-reader-bar" id="tm-reader-bar"><strong>READER</strong><button type="button" class="tm-hive-control" data-reader="float">POP OUT</button><button type="button" class="tm-hive-control" data-reader="left">LEFT</button><button type="button" class="tm-hive-control" data-reader="right">RIGHT</button><button type="button" class="tm-hive-control" data-reader="bottom">BOTTOM</button><button type="button" class="tm-hive-control" data-reader="max">MAX</button><button type="button" class="tm-hive-control" data-reader="restore">RESTORE</button></div><main class="reading-column" id="main" tabindex="-1">
+    <div class="tm-reader-frame" id="tm-reader-frame"><div class="tm-reader-bar" id="tm-reader-bar"><span class="tm-reader-drag" role="img" aria-label="Drag reader window" title="Drag reader window">⠿</span><strong>READER</strong><button type="button" class="tm-hive-control" data-reader="float">POP OUT</button><button type="button" class="tm-hive-control" data-reader="left">LEFT</button><button type="button" class="tm-hive-control" data-reader="right">RIGHT</button><button type="button" class="tm-hive-control" data-reader="bottom">BOTTOM</button><button type="button" class="tm-hive-control" data-reader="max">MAX</button><button type="button" class="tm-hive-control" data-reader="restore">RESTORE</button></div><main class="reading-column" id="main" tabindex="-1">
       <noscript><section class="noscript-notice"><h1>The Measure publication record</h1><p>Our complete articles are available as ordinary HTML. <a href="read/">Read the article archive</a>.</p></section></noscript>
       <div class="initial-loading" aria-live="polite">LOADING THE RECORD<span class="loading-dots">…</span></div>
     </main><div class="tm-reader-grip" id="tm-reader-grip" aria-hidden="true"></div></div><button type="button" class="tm-reader-split" id="tm-reader-split" aria-label="Resize reader split"></button><div class="tm-reader-preview" id="tm-reader-preview" aria-hidden="true"></div>
@@ -2700,7 +2706,7 @@ readerBar.addEventListener('click',e=>{const b=e.target.closest('[data-reader]')
 readerBar.addEventListener('dblclick',e=>{if(!e.target.closest('button'))readerMode('restore')});
 function readerPointer(el,start,move,end){
   el.addEventListener('pointerdown',e=>{
-    if(e.button!==0||!tmHiveOpen||tmHiveSliding||e.target.closest('[data-reader]'))return;
+    if((e.pointerType==='mouse'&&e.button!==0)||!e.isPrimary||!tmHiveOpen||tmHiveSliding||e.target.closest('[data-reader]'))return;
     const initial=start(e);if(!initial)return;
     e.preventDefault();el.setPointerCapture(e.pointerId);
     const update=ev=>{if(ev.pointerId===e.pointerId)move(ev,initial)};
