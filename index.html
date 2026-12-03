@@ -1377,6 +1377,34 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 .tm-hive-index a:hover,.tm-hive-index a[aria-current=page]{color:var(--gold)}
 @keyframes tm-hive-appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(max-width:760px){.tm-hive-open .tm-hive-workspace{height:auto;grid-template-columns:minmax(0,1fr);gap:10px}.tm-hive-open .reading-column{grid-row:1;height:clamp(250px,42dvh,550px)}.tm-hive-panel{grid-row:2;height:clamp(390px,63dvh,720px)}.tm-hive-index th,.tm-hive-index td{padding:8px 5px;font-size:10px}.tm-hive-index td:first-child{width:58%}}
+
+/* Modeless reader workspace; the live reader node is never cloned. */
+.tm-reader-frame{display:contents}
+.tm-reader-bar,.tm-reader-split,.tm-reader-grip,.tm-reader-preview{display:none}
+.tm-hive-open .tm-hive-workspace{--reader-share:50%;grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr);grid-template-areas:"reader split hive";gap:0}
+.tm-hive-open .tm-reader-frame{display:flex;flex-direction:column;grid-area:reader;min-width:0;min-height:0;border:1px solid var(--gold-soft);background:var(--background);position:relative}
+.tm-hive-open .tm-reader-frame .reading-column{flex:1 1 0;height:auto;min-height:0;border:0}
+.tm-hive-open .tm-reader-bar{display:flex;align-items:center;gap:4px;padding:5px;border-bottom:1px solid var(--gold-subtle);cursor:grab;touch-action:none;flex-wrap:wrap}
+.tm-reader-bar strong{flex:1;color:var(--gold);font-size:10px;letter-spacing:.08em}
+.tm-reader-bar button{padding:4px 6px}
+.tm-hive-open .tm-hive-panel{grid-area:hive}
+.tm-hive-open .tm-reader-split{display:block;grid-area:split;cursor:col-resize;touch-action:none;background:transparent;border:0;padding:0}
+.tm-reader-split:hover,.tm-reader-split:focus-visible{background:var(--gold-soft)}
+.tm-hive-open .tm-hive-workspace[data-reader-mode="left"]{grid-template-columns:minmax(0,var(--reader-share)) 8px minmax(0,1fr)}
+.tm-hive-open .tm-hive-workspace[data-reader-mode="right"]{grid-template-columns:minmax(0,1fr) 8px minmax(0,var(--reader-share));grid-template-areas:"hive split reader"}
+.tm-hive-open .tm-hive-workspace[data-reader-mode="bottom"]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 8px minmax(0,var(--reader-share));grid-template-areas:"hive" "split" "reader"}
+.tm-hive-open [data-reader-mode="bottom"] .tm-reader-split{cursor:row-resize}
+.tm-hive-open .tm-hive-workspace:is([data-reader-mode="float"],[data-reader-mode="max"]){grid-template-columns:minmax(0,1fr);grid-template-areas:"hive"}
+.tm-hive-open [data-reader-mode="float"] .tm-reader-frame,.tm-hive-open [data-reader-mode="max"] .tm-reader-frame{position:fixed;z-index:90;box-shadow:0 12px 42px #0008}
+.tm-hive-open [data-reader-mode="max"] .tm-reader-frame{inset:8px;width:auto!important;height:auto!important;left:8px!important;top:8px!important}
+.tm-hive-open [data-reader-mode="float"] .tm-reader-grip{display:block;position:absolute;right:0;bottom:0;width:20px;height:20px;cursor:nwse-resize;touch-action:none;border-right:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.tm-hive-open [data-reader-mode="float"] .tm-reader-split,.tm-hive-open [data-reader-mode="max"] .tm-reader-split{display:none}
+.tm-reader-preview[data-edge]{display:block;position:fixed;z-index:89;pointer-events:none;border:2px solid var(--gold);background:#b49b4522;inset:8px 50% 8px 8px}
+.tm-reader-preview[data-edge="right"]{inset:8px 8px 8px 50%}
+.tm-reader-preview[data-edge="bottom"]{inset:50% 8px 8px}
+@media(max-width:760px){.tm-hive-open .tm-hive-workspace:is([data-reader-mode="left"],[data-reader-mode="right"],[data-reader-mode="bottom"]){height:clamp(650px,105dvh,1100px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,var(--reader-share)) 8px minmax(0,1fr);grid-template-areas:"reader" "split" "hive"}.tm-hive-open .tm-hive-workspace[data-reader-mode="bottom"]{grid-template-rows:minmax(0,1fr) 8px minmax(0,var(--reader-share));grid-template-areas:"hive" "split" "reader"}.tm-hive-open .tm-reader-split{cursor:row-resize}.tm-hive-open .tm-hive-panel{height:auto}.tm-hive-open .tm-hive-workspace:is([data-reader-mode="float"],[data-reader-mode="max"]){height:70dvh}}
+@media print{.tm-reader-frame{display:contents!important;position:static!important}.tm-reader-bar,.tm-reader-split,.tm-reader-grip,.tm-reader-preview{display:none!important}}
+
 @media(prefers-reduced-motion:reduce){.tm-hive-workspace,.tm-hive-index-body,.tm-hive-module,.tm-hive-control,.tm-hive-index tr{animation:none!important;transition:none!important}}
 @media print{.tm-hive-open .tm-hive-workspace{display:block;height:auto;width:100%;max-width:none}.tm-hive-open .reading-column{height:auto;overflow:visible;border:0;padding:0}.tm-hive-panel,.tm-hive-index{display:none!important}}
   </style>
@@ -1426,10 +1454,10 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
     </aside>
 
     <div class="tm-hive-workspace" id="tm-hive-workspace">
-    <main class="reading-column" id="main" tabindex="-1">
+    <div class="tm-reader-frame" id="tm-reader-frame"><div class="tm-reader-bar" id="tm-reader-bar"><strong>READER</strong><button type="button" class="tm-hive-control" data-reader="float">POP OUT</button><button type="button" class="tm-hive-control" data-reader="left">LEFT</button><button type="button" class="tm-hive-control" data-reader="right">RIGHT</button><button type="button" class="tm-hive-control" data-reader="bottom">BOTTOM</button><button type="button" class="tm-hive-control" data-reader="max">MAX</button><button type="button" class="tm-hive-control" data-reader="restore">RESTORE</button></div><main class="reading-column" id="main" tabindex="-1">
       <noscript><section class="noscript-notice"><h1>The Measure publication record</h1><p>Our complete articles are available as ordinary HTML. <a href="read/">Read the article archive</a>.</p></section></noscript>
       <div class="initial-loading" aria-live="polite">LOADING THE RECORD<span class="loading-dots">…</span></div>
-    </main>
+    </main><div class="tm-reader-grip" id="tm-reader-grip" aria-hidden="true"></div></div><button type="button" class="tm-reader-split" id="tm-reader-split" aria-label="Resize reader split"></button><div class="tm-reader-preview" id="tm-reader-preview" aria-hidden="true"></div>
 
     <section class="tm-hive-panel" id="tm-hive-panel" aria-labelledby="tm-hive-title" hidden>
       <header class="tm-hive-head">
@@ -2621,6 +2649,7 @@ async function tmHiveToggle(open){
     tmHiveOpen=open;tmHiveShell.classList.toggle('tm-hive-open',open);tmHivePanel.hidden=!open;tmHiveIndex.hidden=!open;
     toggle?.setAttribute('aria-expanded',String(open));
     if(open){
+      readerApply(false);
       if(!tmHiveArticle){const current=tmHiveCurrentArticle();if(current)tmHiveArticle=current.id}
       tmHiveSyncContext();tmHiveBuildIndex();
       const navTop=window.scrollY+nav.getBoundingClientRect().top;
@@ -2643,6 +2672,60 @@ async function tmHiveToggle(open){
     tmHiveSliding=false;
   }
 }
+
+const readerWorkspace=document.getElementById('tm-hive-workspace'),readerFrame=document.getElementById('tm-reader-frame'),readerBar=document.getElementById('tm-reader-bar'),readerSplit=document.getElementById('tm-reader-split'),readerGrip=document.getElementById('tm-reader-grip'),readerPreview=document.getElementById('tm-reader-preview');
+const readerClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let readerState={mode:'left',share:50,x:80,y:80,w:640,h:560},readerPrevious='left';
+try{const v=JSON.parse(localStorage.getItem('tm-reader-layout-v1')||'null');if(v&&['left','right','bottom','float','max'].includes(v.mode)){for(const k of ['share','x','y','w','h'])if(Number.isFinite(v[k]))readerState[k]=v[k];readerState.mode=v.mode}}catch{}
+function readerApply(save=true){
+  const scroll=main.scrollTop;
+  readerState.share=readerClamp(readerState.share,20,75);
+  readerState.w=readerClamp(readerState.w,Math.min(300,innerWidth-16),innerWidth-16);
+  readerState.h=readerClamp(readerState.h,Math.min(220,innerHeight-16),innerHeight-16);
+  readerState.x=readerClamp(readerState.x,8,innerWidth-readerState.w-8);
+  readerState.y=readerClamp(readerState.y,8,innerHeight-readerState.h-8);
+  readerWorkspace.dataset.readerMode=readerState.mode;
+  readerWorkspace.style.setProperty('--reader-share',readerState.share+'%');
+  for(const [k,v] of Object.entries({left:readerState.x,top:readerState.y,width:readerState.w,height:readerState.h}))readerFrame.style[k]=readerState.mode==='float'||readerState.mode==='max'?v+'px':'';
+  readerBar.querySelectorAll('[data-reader]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.reader===readerState.mode)));
+  main.scrollTop=scroll;
+  if(save)try{localStorage.setItem('tm-reader-layout-v1',JSON.stringify(readerState))}catch{}
+}
+function readerMode(mode){
+  if(mode==='restore'){mode=readerState.mode==='max'?readerPrevious:'left';if(mode==='left')readerState.share=50}
+  if(mode==='max'&&readerState.mode!=='max')readerPrevious=readerState.mode;
+  readerState.mode=mode;readerApply();
+}
+readerBar.addEventListener('click',e=>{const b=e.target.closest('[data-reader]');if(b)readerMode(b.dataset.reader)});
+readerBar.addEventListener('dblclick',e=>{if(!e.target.closest('button'))readerMode('restore')});
+function readerPointer(el,start,move,end){
+  el.addEventListener('pointerdown',e=>{
+    if(e.button!==0||!tmHiveOpen||tmHiveSliding||e.target.closest('[data-reader]'))return;
+    const initial=start(e);if(!initial)return;
+    e.preventDefault();el.setPointerCapture(e.pointerId);
+    const update=ev=>{if(ev.pointerId===e.pointerId)move(ev,initial)};
+    const finish=ev=>{if(ev.pointerId!==e.pointerId)return;el.removeEventListener('pointermove',update);el.removeEventListener('pointerup',finish);el.removeEventListener('pointercancel',finish);el.removeEventListener('lostpointercapture',finish);end(ev,initial)};
+    el.addEventListener('pointermove',update);el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);el.addEventListener('lostpointercapture',finish);
+  });
+}
+readerPointer(readerSplit,()=>readerWorkspace.getBoundingClientRect(),(e,r)=>{
+  const vertical=innerWidth<=760||readerState.mode==='bottom';
+  let fraction=vertical?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;
+  if(readerState.mode==='bottom'||(!vertical&&readerState.mode==='right'))fraction=1-fraction;
+  readerState.share=fraction*100;readerApply(false);
+},()=>readerApply());
+readerSplit.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();let d=['ArrowRight','ArrowDown'].includes(e.key)?2:-2;if(readerState.mode==='right'||readerState.mode==='bottom')d=-d;readerState.share+=d;readerApply()});
+readerPointer(readerBar,e=>({x:e.clientX,y:e.clientY,rect:readerFrame.getBoundingClientRect(),moved:false,edge:null}),(e,d)=>{
+  if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5)return;
+  if(!d.moved){d.moved=true;readerState.mode='float';readerState.w=d.rect.width;readerState.h=d.rect.height}
+  readerState.x=d.rect.left+e.clientX-d.x;readerState.y=d.rect.top+e.clientY-d.y;readerApply(false);
+  d.edge=e.clientY>innerHeight-48?'bottom':e.clientX<48?'left':e.clientX>innerWidth-48?'right':null;
+  if(d.edge)readerPreview.dataset.edge=d.edge;else delete readerPreview.dataset.edge;
+},(e,d)=>{delete readerPreview.dataset.edge;if(d.moved){if(e.type==='pointerup'&&d.edge)readerState.mode=d.edge;readerApply()}});
+readerPointer(readerGrip,e=>({x:e.clientX,y:e.clientY,w:readerState.w,h:readerState.h}),(e,d)=>{readerState.w=Math.min(innerWidth-readerState.x-8,d.w+e.clientX-d.x);readerState.h=Math.min(innerHeight-readerState.y-8,d.h+e.clientY-d.y);readerApply(false)},()=>readerApply());
+window.addEventListener('resize',()=>readerApply(false));
+readerApply(false);
+
 nav.addEventListener('click',event=>{if(event.target.closest('[data-tm-hive-toggle]')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();tmHiveToggle(!tmHiveOpen)}});
 document.getElementById('tm-hive-close').addEventListener('click',()=>tmHiveToggle(false));
 document.getElementById('tm-hive-publication').addEventListener('click',()=>{tmHiveRegister='publication';if(!tmHiveArticle)tmHiveArticle=tmHiveCurrentArticle()?.id||'';tmHiveSyncContext()});
