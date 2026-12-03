@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1490" viewBox="0 0 1280 1490" role="img" aria-labelledby="title desc">
+  
+  
+  <defs>
+    <linearGradient id="agreed" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#8c7443"/><stop offset="1" stop-color="#a58c55"/>
+    </linearGradient>
+    <linearGradient id="extra" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#cb733d"/><stop offset="1" stop-color="#e6a163"/>
+    </linearGradient>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V12" stroke="#ffdfb6" stroke-width="2" opacity=".22"/>
+    </pattern>
+    <style>
+      text{font-family:'DejaVu Sans',sans-serif;fill:#eee9de}
+      .kicker{font-size:14px;font-weight:700;letter-spacing:3px;fill:#cfb77d}
+      .heading{font-size:41px;font-weight:700;letter-spacing:-1px}
+      .sub{font-size:19px;fill:#c8c3b9}
+      .number{font-size:16px;font-weight:700;fill:#d4b877;letter-spacing:2px}
+      .stage{font-size:23px;font-weight:700}
+      .body{font-size:16px;fill:#d1ccc2}
+      .label{font-size:13px;font-weight:700;letter-spacing:1.1px}
+      .barlabel{font-size:16px;font-weight:600}
+      .small{font-size:13px;fill:#c8c3b9}
+      .gold{fill:#d4b877}
+      .orange{fill:#f3b481}
+      .muted{fill:#d1ccc2}
+    </style>
+  </defs>
+  <text x="54" y="45" class="kicker">THE MEASURE  /  WHAT IS A JOB?</text>
+  <text x="54" y="100" class="heading">Job Failure Modes</text>
+  <text x="54" y="134" class="sub">01  /  Scope expansion without mutual agreement.</text>
+  
+  <g transform="translate(54 161)">
+    <rect width="18" height="18" rx="3" fill="url(#agreed)" opacity=".85"/><text x="28" y="14" class="small">Agreed, compensated participation</text>
+    <rect x="350" width="18" height="18" rx="3" fill="url(#extra)" opacity=".85"/><rect x="350" width="18" height="18" rx="3" fill="url(#hatch)"/><text x="378" y="14" class="small">Additional, unagreed expectations</text>
+    <rect x="731" width="18" height="18" rx="3" fill="none" stroke="#756646"/><text x="759" y="14" class="small">Individual's own time and activities</text>
+  </g>
+  
+  <text x="412" y="220" class="label muted">ORIGINAL PAID SCOPE</text>
+  <text x="742" y="220" class="label muted">OUTSIDE THE AGREEMENT</text>
+  
+  <g>
+    <rect x="54" y="237" width="1172" height="153" rx="10" fill="none" stroke="#756646"/>
+    <rect x="64" y="248" width="332" height="131" rx="7" fill="#101820" stroke="#756646"/>
+    <text x="78" y="266" class="number">01</text>
+    <text x="78" y="299" class="stage">Explicit agreement</text>
+    <text x="78" y="328" class="body">Scope, hours and compensation</text>
+    <text x="78" y="351" class="body">are established by both parties.</text>
+    <rect x="412" y="266" width="788" height="48" rx="5" fill="#101820" stroke="#756646"/>
+    <rect x="412" y="266" width="300" height="48" rx="5" fill="url(#agreed)"/>
+    <text x="562" y="296" text-anchor="middle" class="barlabel">Agreed work</text>
+    <text x="956" y="296" text-anchor="middle" class="barlabel muted">Personal time / relationships</text>
+    <path d="M412 326v7h300v-7" stroke="#c9ad72" stroke-width="1.5" fill="none"/>
+    <text x="562" y="354" text-anchor="middle" class="small">Original compensation</text>
+  </g>
+  <g>
+    <rect x="54" y="412" width="1172" height="153" rx="10" fill="none" stroke="#756646"/>
+    <rect x="64" y="423" width="332" height="131" rx="7" fill="#101820" stroke="#756646"/>
+    <text x="78" y="441" class="number">02</text>
+    <text x="78" y="474" class="stage">Voluntary → expected</text>
+    <text x="78" y="503" class="body">Additional participation becomes</text>
+    <text x="78" y="526" class="body">customary, without renegotiation.</text>
+    <rect x="412" y="441" width="788" height="48" rx="5" fill="#101820" stroke="#756646"/>
+    <rect x="412" y="441" width="300" height="48" rx="5" fill="url(#agreed)"/>
+    <rect x="712" y="441" width="194" height="48" fill="url(#extra)"/><rect x="712" y="441" width="194" height="48" fill="url(#hatch)"/>
+    <text x="562" y="471" text-anchor="middle" class="barlabel">Agreed work</text>
+    <text x="809" y="471" text-anchor="middle" class="barlabel" fill="#15131a" style="fill:#19131b">Extra duties</text>
+    <text x="1053" y="471" text-anchor="middle" class="barlabel muted">Personal time</text>
+    <path d="M412 501v7h300v-7" stroke="#c9ad72" stroke-width="1.5" fill="none"/>
+    <text x="562" y="529" text-anchor="middle" class="small">Compensation unchanged</text>
+    <path d="M720 510h178" stroke="#efad76" stroke-width="1.4"/>
+    <text x="809" y="532" text-anchor="middle" class="small orange">No new agreement</text>
+  </g>
+  <g>
+    <rect x="54" y="587" width="1172" height="153" rx="10" fill="none" stroke="#b9784c" stroke-opacity=".8"/>
+    <rect x="64" y="598" width="332" height="131" rx="7" fill="#101820" stroke="#756646"/>
+    <text x="78" y="616" class="number">03</text>
+    <text x="78" y="649" class="stage">Expected → required</text>
+    <text x="78" y="678" class="body">Expectations become conditions</text>
+    <text x="78" y="701" class="body">of continued employment.</text>
+    <rect x="412" y="616" width="788" height="48" rx="5" fill="#101820" stroke="#756646"/>
+    <rect x="412" y="616" width="300" height="48" rx="5" fill="url(#agreed)"/>
+    <rect x="712" y="616" width="365" height="48" fill="url(#extra)"/><rect x="712" y="616" width="365" height="48" fill="url(#hatch)"/>
+    <text x="562" y="646" text-anchor="middle" class="barlabel">Agreed work</text>
+    <text x="894.5" y="646" text-anchor="middle" class="barlabel" style="fill:#19131b">Imposed expectations</text>
+    <text x="1138" y="646" text-anchor="middle" class="small">Own time</text>
+    <path d="M412 676v7h300v-7" stroke="#c9ad72" stroke-width="1.5" fill="none"/>
+    <text x="562" y="704" text-anchor="middle" class="small">Compensation unchanged</text>
+    <path d="M720 685h349" stroke="#efad76" stroke-width="1.4"/>
+    <text x="894" y="707" text-anchor="middle" class="small orange">No new agreement</text>
+  </g>
+  
+  <path d="M712 230V742" stroke="#f1dc9d" stroke-width="2.5" stroke-dasharray="7 6" opacity=".95"/>
+  <path d="M712 742v14" stroke="#f1dc9d" stroke-width="2"/>
+  <text x="712" y="773" text-anchor="middle" class="label gold">ORIGINAL CONTRACTUAL BOUNDARY — UNCHANGED</text>
+  
+  <text x="54" y="822" class="kicker">02  /  RIGHTS OBFUSCATION</text>
+  <text x="54" y="855" class="sub">Without a known reference for their rights, employees can misvalue the exchange.</text>
+  <g>
+    <rect x="54" y="880" width="1172" height="78" rx="8" fill="#101820" stroke="#b9784c"/>
+    <text x="640" y="911" text-anchor="middle" class="stage orange">Rights and social contract not disclosed</text>
+    <text x="640" y="938" text-anchor="middle" class="body">Employee lacks an explicit reference for distinguishing obligations from expectations.</text>
+    <path d="M640 958V979H335V998 M640 979H945V998" stroke="#b9784c" stroke-width="2" fill="none"/>
+    <path d="M329 992L335 1000L341 992 M939 992L945 1000L951 992" stroke="#b9784c" stroke-width="2" fill="none" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <rect x="54" y="1000" width="562" height="114" rx="8" fill="#101820" stroke="#756646"/>
+    <text x="76" y="1032" class="stage">Valuation of labor</text>
+    <text x="76" y="1060" class="body">Uncompensated time can be treated as obligatory.</text>
+    <text x="76" y="1085" class="body">Additional responsibilities may be accepted without</text>
+    <text x="76" y="1105" class="body">reevaluating the value of the employee's contribution.</text>
+    <rect x="664" y="1000" width="562" height="114" rx="8" fill="#101820" stroke="#756646"/>
+    <text x="686" y="1032" class="stage">Relationship with finances</text>
+    <text x="686" y="1060" class="body">Compensation may be treated as a discretionary reward</text>
+    <text x="686" y="1085" class="body">rather than the agreed price of participation.</text>
+    <text x="686" y="1105" class="body">Financial independence can recede as an objective.</text>
+    <path d="M335 1114V1134H640V1151 M945 1114V1134H640" stroke="#b9784c" stroke-width="2" fill="none"/>
+    <path d="M634 1145L640 1153L646 1145" stroke="#b9784c" stroke-width="2" fill="none" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <rect x="54" y="1153" width="1172" height="86" rx="8" fill="#101820" stroke="#b9784c"/>
+    <text x="640" y="1185" text-anchor="middle" class="stage orange">Exposure to manipulation and deception</text>
+    <text x="640" y="1212" text-anchor="middle" class="body">The party controlling compensation can exploit the disparity in knowledge to extend its authority.</text>
+  </g>
+  
+  <text x="54" y="1280" class="kicker">REQUIRED SAFEGUARD  /  AT CONTRACT SIGNING</text>
+  <rect x="54" y="1300" width="1172" height="130" rx="8" fill="#101820" stroke="#d4b877" stroke-width="1.8"/>
+  <rect x="54" y="1300" width="5" height="130" rx="2" fill="#d4b877"/>
+  <text x="78" y="1336" font-size="23" font-weight="700" class="gold">Disclosure of rights is a condition of contract validity.</text>
+  <text x="78" y="1368" class="body">The employee must receive a copy of their applicable rights at the time of signing.</text>
+  <text x="78" y="1395" class="body">Without disclosure, the agreement fails this requirement; the employee retains their rights.</text>
+  <text x="1226" y="1463" text-anchor="end" class="small" style="font-size:13px">Proposed employment model · Illustrative, not quantitative or a statement of existing law</text>
+</svg>

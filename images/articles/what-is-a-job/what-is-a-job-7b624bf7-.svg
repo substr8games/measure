@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980" role="img" aria-labelledby="title desc">
+
+
+<defs>
+ <style>
+ text{font-family:'DejaVu Sans',sans-serif;fill:#eee9de}
+ .panel{fill:#101820;stroke:#8c784f;stroke-width:1.5}
+ .cell{fill:#141e26;stroke:#756646;stroke-width:1.2}
+ .heading{font-size:34px;font-weight:700;letter-spacing:-.5px}
+ .kicker{font-size:13px;font-weight:700;letter-spacing:2.5px;fill:#c8ad72}
+ .h{font-size:21px;font-weight:700}
+ .sub{font-size:17px;fill:#cec9bd}
+ .body{font-size:16px;fill:#ded9ce}
+ .small{font-size:14px;fill:#c8c3b9}
+ .label{font-size:14px;font-weight:700;letter-spacing:.9px;fill:#d6b979}
+ .rule{fill:none;stroke:#b59a60;stroke-width:1.6}
+ .flow{fill:none;stroke:#cfac67;stroke-width:2;marker-end:url(#arrow)}
+ .both{fill:none;stroke:#cfac67;stroke-width:2;marker-start:url(#arrow);marker-end:url(#arrow)}
+ .orange{fill:#e6a069}
+ </style>
+ <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L7 4L0 8" stroke="#cfac67" stroke-width="1.5" stroke-linejoin="round" fill="none"/></marker>
+</defs>
+<text x="700" y="30" text-anchor="middle" class="kicker">THE MEASURE / WHAT IS A JOB?</text>
+<text x="700" y="70" text-anchor="middle" class="heading">An Employment Arrangement</text>
+<text x="700" y="99" text-anchor="middle" class="sub">Time and participation in exchange for compensation</text>
+
+<rect x="252" y="124" width="896" height="79" rx="8" class="panel"/>
+<text x="700" y="153" text-anchor="middle" class="h">SOCIAL CONTRACT</text>
+<text x="700" y="180" text-anchor="middle" class="body">Corporate and individual rights · Reciprocal obligations · Disclosure of rights</text>
+<path d="M700 203V222H190V244 M700 222H1210V244 M700 222V244" class="rule"/>
+
+<rect x="30" y="244" width="320" height="308" rx="10" class="panel"/>
+<text x="190" y="279" text-anchor="middle" class="h">EMPLOYER</text>
+<path d="M53 295H327" class="rule" opacity=".5"/>
+<text x="54" y="324" class="label">PROVIDES</text>
+<text x="54" y="352" class="body">Compensation</text><text x="54" y="380" class="body">Defined role and conditions</text><text x="54" y="408" class="body">Disclosure of terms and rights</text>
+<text x="54" y="454" class="label">CANNOT ASSUME</text>
+<text x="54" y="482" class="body">Uncompensated time</text><text x="54" y="510" class="body">Unagreed responsibilities</text>
+<rect x="1050" y="244" width="320" height="308" rx="10" class="panel"/>
+<text x="1210" y="279" text-anchor="middle" class="h">EMPLOYEE</text>
+<path d="M1073 295H1347" class="rule" opacity=".5"/>
+<text x="1074" y="324" class="label">PROVIDES</text>
+<text x="1074" y="352" class="body">Time and participation</text><text x="1074" y="380" class="body">Skills and experience</text><text x="1074" y="408" class="body">Agreed work</text>
+<text x="1074" y="454" class="label">RETAINS</text>
+<text x="1074" y="482" class="body">Individual rights</text><text x="1074" y="510" class="body">Private life and relationships</text>
+
+<rect x="414" y="244" width="572" height="308" rx="10" fill="none" stroke="#b59a60" stroke-width="1.6"/>
+<rect x="432" y="256" width="536" height="52" rx="6" class="panel"/>
+<text x="700" y="288" text-anchor="middle" class="h">EMPLOYMENT AGREEMENT</text>
+<g>
+<rect x="432" y="320" width="260" height="94" rx="6" class="cell"/><text x="452" y="349" class="label">SCOPE OF WORK</text><text x="452" y="376" class="body">Responsibilities</text><text x="452" y="398" class="small">Defined or explicitly open-ended</text>
+<rect x="708" y="320" width="260" height="94" rx="6" class="cell"/><text x="728" y="349" class="label">COMPENSATION</text><text x="728" y="376" class="body">Wage or salary</text><text x="728" y="398" class="small">Quantity and material value</text>
+<rect x="432" y="430" width="260" height="104" rx="6" class="cell"/><text x="452" y="459" class="label">TIME / CONDITIONS</text><text x="452" y="486" class="body">Compensated hours</text><text x="452" y="510" class="small">Conditions of participation</text>
+<rect x="708" y="430" width="260" height="104" rx="6" class="cell"/><text x="728" y="459" class="label">RIGHTS / LIMITS</text><text x="728" y="486" class="body">Explicit boundaries</text><text x="728" y="510" class="small">Rights disclosed at agreement</text>
+</g>
+<path d="M350 395H414 M986 395H1050" class="rule"/>
+
+<path d="M700 552V586" class="flow"/>
+<rect x="414" y="586" width="572" height="82" rx="8" class="panel"/>
+<text x="700" y="616" text-anchor="middle" class="h">NEW RESPONSIBILITIES</text>
+<text x="700" y="644" text-anchor="middle" class="body">Reevaluate scope, time, conditions and compensation.</text>
+<path d="M1210 552V586" class="rule" stroke-dasharray="5 5"/>
+<rect x="1050" y="586" width="320" height="203" rx="8" class="panel"/>
+<text x="1210" y="617" text-anchor="middle" class="h">OUTSIDE LIFE</text>
+<text x="1074" y="648" class="body">Family and relationships</text><text x="1074" y="675" class="body">Recreation and beliefs</text><text x="1074" y="702" class="body">Other viable ways of living</text>
+<path d="M1074 718H1346" class="rule" opacity=".5"/>
+<text x="1074" y="744" class="small">Outside the employer's authority</text><text x="1074" y="766" class="small">when unrelated to the agreed work.</text>
+<path d="M700 668V696H552V720" class="flow"/><path d="M700 696H846V720" class="flow"/>
+<rect x="414" y="720" width="276" height="100" rx="8" class="panel"/>
+<text x="552" y="749" text-anchor="middle" class="label">MUTUAL AGREEMENT</text><text x="552" y="777" text-anchor="middle" class="body">Revised terms become</text><text x="552" y="799" text-anchor="middle" class="body">operative.</text>
+<rect x="706" y="720" width="280" height="100" rx="8" class="panel"/>
+<text x="846" y="749" text-anchor="middle" class="label orange">NO AGREEMENT</text><text x="846" y="777" text-anchor="middle" class="body">No new work. Retain prior</text><text x="846" y="799" text-anchor="middle" class="body">terms or terminate properly.</text>
+<rect x="30" y="586" width="320" height="203" rx="8" class="panel"/>
+<text x="190" y="617" text-anchor="middle" class="h">FAILURE MODE</text>
+<text x="54" y="650" class="body">Obscured rights or boundaries</text><text x="54" y="675" class="body">permit expectations to expand</text><text x="54" y="700" class="body">without mutual renegotiation.</text>
+<path d="M54 718H326" class="rule" opacity=".5"/>
+<text x="54" y="744" class="small orange">Ambiguity favors the party</text><text x="54" y="766" class="small orange">with greater leverage.</text>
+<rect x="180" y="856" width="1040" height="89" rx="8" class="panel"/>
+<text x="700" y="888" text-anchor="middle" class="h">No work outside an agreement authorizing and compensating it.</text>
+<text x="700" y="918" text-anchor="middle" class="body">Faith, friendship and enthusiasm do not substitute for compensation.</text>
+<text x="1370" y="966" text-anchor="end" class="small">Proposed structural model · Not a statement of existing employment law</text>
+</svg>

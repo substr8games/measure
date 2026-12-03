@@ -1,7 +1,7 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-03T06:23:44.240Z",
+  "updatedAt": "2026-12-03T08:13:14.512Z",
   "items": [
     {
       "id": "the-architecture-of-water",
@@ -41,6 +41,50 @@
       "directory": {
         "style": "thumbnail",
         "image": "images/articles/the-architecture-of-water/serene-waterfall-2cdbd8cf-.png"
+      }
+    },
+    {
+      "id": "what-is-a-job",
+      "type": "article",
+      "title": "What Is a Job?",
+      "subtitle": "A job is an arrangement wherein an agent is compensated for their time and participation in an activity as defined by an employer. This property is structurally invariant to the job. The nature of the activity, the capabilities of the participant and the conditions under which the activity is performed can vary considerably. The economic character of the arrangement does not.",
+      "summary": "A job is an arrangement wherein an agent is compensated for their time and participation in an activity as defined by an employer. This property is structurally invariant to the job. The nature of the activity, the capabilities of the participant and the conditions under which the activity is performed can vary considerably. The economic character of the arrangement does not.",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "public-discourse"
+      ],
+      "tags": [
+        "labor",
+        "rights",
+        "movement",
+        "social",
+        "contract",
+        "economics",
+        "deal"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-02",
+      "date": "2026-12-02",
+      "updatedAt": "2026-12-03T08:13:03.640Z",
+      "readingMinutes": 8,
+      "classification": "deep-dive",
+      "content": "articles/what-is-a-job.json",
+      "url": "#/article/what-is-a-job",
+      "pdf": "https://github.com/substr8games/measure/releases/download/measure-pdf-what-is-a-job/what-is-a-job-8f8310016eeb0984.pdf",
+      "attachments": [
+        {
+          "name": "what-is-a-job.pdf",
+          "path": "https://github.com/substr8games/measure/releases/download/measure-pdf-what-is-a-job/what-is-a-job-8f8310016eeb0984.pdf",
+          "mimeType": "application/pdf",
+          "releaseAssetId": 826221079,
+          "releaseTag": "measure-pdf-what-is-a-job"
+        }
+      ],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/what-is-a-job/labor-wage-scales-0f28f6eb-.png"
       }
     },
     {

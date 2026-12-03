@@ -6,7 +6,17 @@
   <description>Science, technology, humanities, public discourse, INTERNAL, and Special Reports from Phi Labs.</description>
   <language>en-us</language>
   <atom:link href="https://philabsresearch.io/feed-heavy.xml" rel="self" type="application/rss+xml" />
-  <lastBuildDate>Thu, 03 Dec 2026 06:23:45 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 08:13:15 GMT</lastBuildDate>
+  <item>
+    <title>What Is a Job?</title>
+    <link>https://philabsresearch.io/read/what-is-a-job/</link>
+    <guid isPermaLink="true">https://philabsresearch.io/read/what-is-a-job/</guid>
+    <description>A job is an arrangement wherein an agent is compensated for their time and participation in an activity as defined by an employer. This property is structurally invariant to the job. The nature of the activity, the capabilities of the participant and the conditions under which the activity is performed can vary considerably. The economic character of the arrangement does not.</description>
+    <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+    <category>humanities</category>
+    <category>public-discourse</category>
+    <media:content url="https://philabsresearch.io/images/articles/what-is-a-job/labor-wage-scales-0f28f6eb-.png" medium="image" />
+  </item>
   <item>
     <title>The Architecture of Water</title>
     <link>https://philabsresearch.io/read/the-architecture-of-water/</link>
