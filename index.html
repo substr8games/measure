@@ -1312,6 +1312,64 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
 .dispatch-tile:not(.dispatch-tile--ad) .dispatch-thumb {align-self:flex-start;}
 .dispatch-ad-label {white-space:normal;overflow-wrap:anywhere;text-overflow:clip;}
 .bottom-ads {margin-top:8px;}
+
+/* Hivemind: reflow of the existing publication frame, not a second theme. */
+.tm-hive-workspace{display:contents}
+.site-shell.tm-hive-open{grid-template-rows:auto auto auto auto;min-height:0;align-content:start}
+.tm-hive-open .section-bar{position:sticky;top:5px;z-index:8;background:var(--background);overflow-x:auto}
+.tm-hive-open .section-bar .nav-hivemind{color:var(--white);border-bottom:2px solid var(--gold)}
+.tm-hive-open .right-rail,.tm-hive-open .left-rail-info,.tm-hive-open .article-toc{display:none!important}
+.tm-hive-open .tm-hive-workspace{display:grid;grid-column:1/-1;grid-row:3;justify-self:center;width:calc(100% - 38px);max-width:1240px;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;height:clamp(340px,70dvh,880px);margin:16px 0 12px;animation:tm-hive-appear .18s ease}
+.tm-hive-open .reading-column{grid-column:1;grid-row:1;width:100%;max-width:none;min-height:0;height:100%;margin:0;padding:16px 15px 35px;border:1px solid var(--gold-soft);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--gold-soft) transparent;overflow-wrap:anywhere}
+.tm-hive-open .reading-column .article-head h1,.tm-hive-open .reading-column .page-head h1,.tm-hive-open .reading-column .hero h1{font-size:clamp(22px,2.2vw,32px)}
+.tm-hive-open .reading-column .article-inline-toc{display:block}
+.tm-hive-open .reading-column .article-body img,.tm-hive-open .reading-column iframe,.tm-hive-open .reading-column video{max-width:100%}
+.tm-hive-open .reading-column .article-body pre,.tm-hive-open .reading-column .article-body table{max-width:100%;overflow-x:auto}
+.tm-hive-open .reading-column .article-row{grid-template-columns:minmax(0,1fr);gap:8px}
+.tm-hive-open .reading-column .row-trailing{align-items:flex-start;flex-direction:row;min-width:0}
+.tm-hive-open .reading-column .edition-marker{flex-wrap:wrap}
+.tm-hive-open .reading-column .article-body :is(h2,h3,h4){scroll-margin-top:12px}
+.tm-hive-panel{min-width:0;min-height:0;border:1px solid var(--gold-soft);display:flex;flex-direction:column;gap:10px;padding:12px;overflow:hidden}
+.tm-hive-module{border:1px solid var(--gold-subtle);min-width:0;background:transparent;transition:border-color .16s ease,background .16s ease}
+.tm-hive-module:focus-within{border-color:var(--gold-soft)}
+.tm-hive-head,.tm-hive-index-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.tm-hive-head{padding:10px 12px;border-bottom:1px solid var(--gold-subtle)}
+.tm-hive-head h2{margin:0;color:var(--white);font-size:13px;letter-spacing:.10em}
+.tm-hive-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tm-hive-control{font:inherit;font-size:10px;line-height:1.5;color:var(--muted);background:transparent;border:1px solid var(--gold-subtle);padding:7px 9px;cursor:pointer;text-decoration:none;transition:color .15s ease,border-color .16s ease,background .16s ease}
+.tm-hive-control:hover,.tm-hive-control[aria-pressed=true]{color:var(--white);border-color:var(--gold);background:var(--background-raised)}
+.tm-hive-control:disabled{opacity:.55;cursor:not-allowed}
+.tm-hive-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--gold-soft) transparent;display:flex;flex-direction:column;gap:10px}
+.tm-hive-context,.tm-hive-thread{padding:13px;overflow-wrap:anywhere}
+.tm-hive-context strong{display:block;color:var(--white);font-size:14px;line-height:1.5;margin:6px 0}
+.tm-hive-label{color:var(--gold);font-size:10px;letter-spacing:.10em;text-transform:uppercase}
+.tm-hive-note{color:var(--muted);font-size:11px;line-height:1.65;margin:7px 0}
+.tm-hive-composer{padding:10px 12px;display:grid;gap:7px;flex:none}
+.tm-hive-composer textarea,.tm-hive-index input,.tm-hive-index select{width:100%;min-width:0;background:var(--background-deep);color:var(--white);border:1px solid var(--gold-soft);font:inherit;font-size:12px;padding:9px;border-radius:0}
+.tm-hive-composer textarea{min-height:65px;height:clamp(65px,13dvh,150px);max-height:22dvh;resize:vertical}
+.tm-hive-index{grid-column:1/-1;grid-row:4;justify-self:center;width:calc(100% - 38px);max-width:1240px;margin:0 0 18px;border:1px solid var(--gold-soft)}
+.tm-hive-index summary{cursor:pointer;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:13px 15px;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.08em;transition:background .15s ease}
+.tm-hive-index summary:hover{background:var(--background-raised)}
+.tm-hive-index summary::after{content:'+';font-size:17px;line-height:1}
+.tm-hive-index[open] summary::after{content:'−'}
+.tm-hive-index summary span{margin-left:auto;font-weight:400;color:var(--muted);letter-spacing:0}
+.tm-hive-index-body{padding:12px 15px;border-top:1px solid var(--gold-subtle);animation:tm-hive-appear .18s ease}
+.tm-hive-index-tools{justify-content:flex-start;margin-bottom:12px}
+.tm-hive-index-tools input{flex:1 1 240px;width:auto}
+.tm-hive-index-tools select{width:auto}
+.tm-hive-index table{border-collapse:collapse;width:100%;table-layout:auto;text-align:left;font-size:12px}
+.tm-hive-index th,.tm-hive-index td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.tm-hive-index th{color:var(--gold);font-size:10px;letter-spacing:.08em}
+.tm-hive-index td:first-child{width:65%}
+.tm-hive-index td:last-child{white-space:normal;color:var(--muted)}
+.tm-hive-index a{color:var(--white);text-decoration:none;line-height:1.5}
+.tm-hive-index tr{transition:background .15s ease}
+.tm-hive-index tbody tr:hover{background:var(--background-raised)}
+.tm-hive-index a:hover,.tm-hive-index a[aria-current=page]{color:var(--gold)}
+@keyframes tm-hive-appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.tm-hive-open .tm-hive-workspace{height:auto;grid-template-columns:minmax(0,1fr);gap:10px}.tm-hive-open .reading-column{grid-row:1;height:clamp(250px,42dvh,550px)}.tm-hive-panel{grid-row:2;height:clamp(390px,63dvh,720px)}.tm-hive-index th,.tm-hive-index td{padding:8px 5px;font-size:10px}.tm-hive-index td:first-child{width:58%}}
+@media(prefers-reduced-motion:reduce){.tm-hive-workspace,.tm-hive-index-body,.tm-hive-module,.tm-hive-control,.tm-hive-index tr{animation:none!important;transition:none!important}}
+@media print{.tm-hive-open .tm-hive-workspace{display:block;height:auto;width:100%;max-width:none}.tm-hive-open .reading-column{height:auto;overflow:visible;border:0;padding:0}.tm-hive-panel,.tm-hive-index{display:none!important}}
   </style>
 </head>
 <body>
@@ -1357,10 +1415,55 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
       <section class="info-slot"><h2>Institutional information</h2><p>Reserved for pinned notices.</p></section>
     </aside>
 
+    <div class="tm-hive-workspace" id="tm-hive-workspace">
     <main class="reading-column" id="main" tabindex="-1">
       <noscript><section class="noscript-notice"><h1>The Measure publication record</h1><p>Our complete articles are available as ordinary HTML. <a href="read/">Read the article archive</a>.</p></section></noscript>
       <div class="initial-loading" aria-live="polite">LOADING THE RECORD<span class="loading-dots">…</span></div>
     </main>
+
+    <section class="tm-hive-panel" id="tm-hive-panel" aria-labelledby="tm-hive-title" hidden>
+      <header class="tm-hive-head">
+        <h2 id="tm-hive-title">THE HIVEMIND</h2>
+        <button class="tm-hive-control" id="tm-hive-close" type="button">CLOSE ×</button>
+        <div class="tm-hive-controls" role="group" aria-label="Discussion register">
+          <button class="tm-hive-control" id="tm-hive-publication" type="button" aria-pressed="true">PUBLICATION DISCUSSION</button>
+          <button class="tm-hive-control" id="tm-hive-general" type="button" aria-pressed="false">GENERAL DISCUSSION</button>
+        </div>
+      </header>
+      <div class="tm-hive-scroll" id="tm-hive-scroll" tabindex="0" aria-label="Discussion">
+        <section class="tm-hive-module tm-hive-context" aria-label="Discussion reference">
+          <div class="tm-hive-label" id="tm-hive-register">PUBLICATION DISCUSSION</div>
+          <strong id="tm-hive-target">Choose a publication</strong>
+          <button class="tm-hive-control" id="tm-hive-follow" type="button" hidden>DISCUSS DISPLAYED ARTICLE</button>
+        </section>
+        <section class="tm-hive-module tm-hive-thread" aria-label="Discussion record">
+          <div class="tm-hive-label">DISCUSSION RECORD</div>
+          <p class="tm-hive-note">The live discussion service is not open yet. This workspace supports local drafts; no messages are transmitted.</p>
+        </section>
+      </div>
+      <section class="tm-hive-module tm-hive-composer" aria-label="Compose a local draft">
+        <label class="tm-hive-label" for="tm-hive-draft">CORRESPONDENCE / LOCAL DRAFT</label>
+        <textarea id="tm-hive-draft" placeholder="Compose while reading…" spellcheck="true"></textarea>
+        <div class="tm-hive-head">
+          <span class="tm-hive-note" id="tm-hive-draft-status" aria-live="polite">Stored on this browser only.</span>
+          <button type="button" class="tm-hive-control" disabled title="Live posting is not enabled">POST UNAVAILABLE</button>
+        </div>
+      </section>
+    </section>
+    </div>
+    <details class="tm-hive-index" id="tm-hive-index" hidden>
+      <summary>PUBLICATION INDEX <span id="tm-hive-count" aria-live="polite">0 articles</span></summary>
+      <div class="tm-hive-index-body">
+        <div class="tm-hive-index-tools">
+          <label for="tm-hive-search" class="tm-hive-label">FIND AN ARTICLE</label>
+          <input id="tm-hive-search" type="search" autocomplete="off" placeholder="Title, section, tag…">
+          <label for="tm-hive-sort" class="tm-hive-label">SORT</label>
+          <select id="tm-hive-sort"><option value="recent">Most recent</option><option value="alpha">Alphabetical A–Z</option></select>
+        </div>
+        <table aria-label="Publication index"><thead><tr><th scope="col">Title</th><th scope="col">Section</th><th scope="col">Published</th></tr></thead><tbody id="tm-hive-index-rows"></tbody></table>
+        <p class="tm-hive-note" id="tm-hive-empty" hidden>No matching articles.</p>
+      </div>
+    </details>
   </div>
   <dialog id="measureWireDialog" class="measure-wire-dialog" aria-label="THE WIRE — daily accountability puzzle">
     <div id="measureWireHost" class="measure-wire-host"></div>
@@ -2254,7 +2357,7 @@ function mountSectionNav() {
   );
   links.push('<a href="#/" class="nav-wire" data-open-wire aria-haspopup="dialog">THE WIRE</a>');
   links.push(`<a href="${sectionUrl('special-reports')}" data-nav="special-reports" class="nav-special">Special Editions</a>`);
-  links.push('<a href="hivemind/index.html" class="nav-hivemind" title="The Hivemind — layout preview">THE HIVEMIND</a>');
+  links.push('<a href="hivemind/index.html" class="nav-hivemind" data-tm-hive-toggle aria-controls="tm-hive-panel" aria-expanded="false">THE HIVEMIND</a>');
   nav.innerHTML = links.join('');
 }
 function updateNavigation(r) {
@@ -2278,10 +2381,10 @@ function updateArticleTocPosition() {
   if (articleToc.hidden || !articleTocHeadings.length) return;
   let active = articleTocHeadings[0].id;
   for (const heading of articleTocHeadings) {
-    if (heading.getBoundingClientRect().top > 155) break;
+    if (heading.getBoundingClientRect().top > (tmHiveOpen ? main.getBoundingClientRect().top + 20 : 155)) break;
     active = heading.id;
   }
-  articleTocList.querySelectorAll('a[data-toc-id]').forEach(link => {
+  [...articleTocList.querySelectorAll('a[data-toc-id]'),...main.querySelectorAll('.article-inline-toc a[data-toc-id]')].forEach(link => {
     if (link.dataset.tocId === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
@@ -2338,6 +2441,166 @@ window.addEventListener('scroll', () => {
   articleTocScrollQueued = true;
   requestAnimationFrame(() => { articleTocScrollQueued = false; updateArticleTocPosition(); });
 }, {passive:true});
+
+/* The Hivemind workspace shares the existing reader and admitted publication catalog. */
+const tmHiveShell=document.querySelector('.site-shell');
+const tmHivePanel=document.getElementById('tm-hive-panel');
+const tmHiveIndex=document.getElementById('tm-hive-index');
+const tmHiveSearch=document.getElementById('tm-hive-search');
+const tmHiveSort=document.getElementById('tm-hive-sort');
+const tmHiveRows=document.getElementById('tm-hive-index-rows');
+const tmHiveDraft=document.getElementById('tm-hive-draft');
+const tmHiveStatus=document.getElementById('tm-hive-draft-status');
+let tmHiveOpen=false,tmHiveRegister='publication',tmHiveArticle='',tmHiveDraftKey='',tmHiveDrafts=Object.create(null);
+const tmHiveStorageKey='tm-hivemind-local-drafts-v1';
+let tmHiveStorageOK=true;
+try {
+  const saved=JSON.parse(localStorage.getItem(tmHiveStorageKey)||'{}');
+  if(saved&&typeof saved==='object'&&!Array.isArray(saved)) for(const [k,v] of Object.entries(saved)) if(typeof v==='string')tmHiveDrafts[k]=v;
+} catch {tmHiveStorageOK=false}
+function tmHiveNormalize(v){return String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function tmHiveDistance(a,b){
+  let prev=Array.from({length:b.length+1},(_,i)=>i),older=null;
+  for(let i=1;i<=a.length;i++){
+    const row=[i];
+    for(let j=1;j<=b.length;j++){
+      row[j]=Math.min(prev[j]+1,row[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])row[j]=Math.min(row[j],older[j-2]+1);
+    }
+    older=prev;prev=row;
+  }
+  return prev[b.length];
+}
+function tmHiveMatches(fields,query){
+  const tokens=tmHiveNormalize(query).split(' ').filter(Boolean);
+  const texts=fields.map(tmHiveNormalize).filter(Boolean);
+  const words=texts.flatMap(v=>v.split(' '));
+  const initials=texts.map(v=>v.split(' ').map(w=>w[0]).join(''));
+  return tokens.every(q=>{
+    if(texts.some(v=>v.includes(q)))return true;
+    if(q.length>=2&&initials.some(v=>v.includes(q)))return true;
+    if(q.length<3)return false;
+    const limit=q.length>=7?2:1;
+    return words.some(w=>{
+      if(Math.abs(w.length-q.length)<=limit&&tmHiveDistance(q,w)<=limit)return true;
+      return w.length>q.length&&tmHiveDistance(q,w.slice(0,q.length))<=limit;
+    });
+  });
+}
+const tmHiveCatalog=()=>allArticles().filter(a=>a.type==='article'||a.type==='pdf');
+const tmHiveFields=a=>[a.title,a.subtitle,a.category,...(Array.isArray(a.tags)?a.tags:[]),...articleSections(a),...articleSectionNames(a)];
+let tmHiveRowMap=new Map(),tmHiveCatalogSignature='';
+const tmHiveMotion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tmHiveBuildIndex(){
+  const catalog=tmHiveCatalog();
+  const sig=JSON.stringify(catalog.map(a=>[a.id,a.title,a.subtitle,a.published,a.date,tmHiveFields(a)]));
+  if(sig!==tmHiveCatalogSignature){
+    tmHiveCatalogSignature=sig;tmHiveRowMap=new Map();tmHiveRows.replaceChildren();
+    for(const a of catalog){
+      const tr=document.createElement('tr'),title=document.createElement('td'),link=document.createElement('a'),sec=document.createElement('td'),date=document.createElement('td');
+      link.href=articleUrl(a);link.textContent=a.title;title.append(link);
+      sec.textContent=articleSectionNames(a).join(' / ')||categoryLabel(a);
+      date.textContent=a.published||a.date||'UNDATED';
+      tr.append(title,sec,date);tmHiveRowMap.set(a.id,{tr,link,a,visible:true,animation:null});tmHiveRows.append(tr);
+    }
+  }
+  tmHiveFilterIndex(true);
+}
+function tmHiveFilterIndex(reorder=false){
+  const active=route();
+  let entries=[...tmHiveRowMap.values()];
+  if(tmHiveSort.value==='alpha')entries.sort((x,y)=>x.a.title.localeCompare(y.a.title,undefined,{sensitivity:'base'})||x.a.id.localeCompare(y.a.id));
+  if(reorder)for(const e of entries)tmHiveRows.append(e.tr);
+  let count=0;
+  for(const e of entries){
+    const hit=tmHiveMatches(tmHiveFields(e.a),tmHiveSearch.value);
+    if(hit)count++;
+    if(active.type==='article'&&active.id===e.a.id)e.link.setAttribute('aria-current','page');else e.link.removeAttribute('aria-current');
+    if(e.visible===hit)continue;
+    e.visible=hit;
+    if(e.animation){e.animation.cancel();e.animation=null}
+    if(hit){
+      e.tr.hidden=false;
+      if(tmHiveMotion()&&typeof e.tr.animate==='function')e.animation=e.tr.animate([{opacity:0},{opacity:1}],{duration:130});
+    }else if(tmHiveMotion()&&typeof e.tr.animate==='function'){
+      const anim=e.tr.animate([{opacity:1},{opacity:0}],{duration:100,fill:'forwards'});
+      e.animation=anim;anim.onfinish=()=>{if(!e.visible){e.tr.hidden=true;anim.cancel();}if(e.animation===anim)e.animation=null};
+    }else e.tr.hidden=true;
+  }
+  document.getElementById('tm-hive-count').textContent=count===entries.length?count+' articles':count+' / '+entries.length+' articles';
+  document.getElementById('tm-hive-empty').hidden=count!==0;
+}
+function tmHiveCurrentArticle(){
+  const r=route();return r.type==='article'?tmHiveCatalog().find(a=>a.id===r.id)||null:null;
+}
+function tmHiveSaveDraft(){
+  if(!tmHiveDraftKey)return;
+  tmHiveDrafts[tmHiveDraftKey]=tmHiveDraft.value;
+  try{localStorage.setItem(tmHiveStorageKey,JSON.stringify(tmHiveDrafts));tmHiveStorageOK=true}catch{tmHiveStorageOK=false}
+  tmHiveStatus.textContent=tmHiveStorageOK?'Stored on this browser only.':'Browser storage unavailable — draft retained in this tab only.';
+}
+function tmHiveSyncContext(){
+  const current=tmHiveCurrentArticle(),target=tmHiveCatalog().find(a=>a.id===tmHiveArticle);
+  const publication=tmHiveRegister==='publication';
+  const nextKey=publication?(target?'article:'+target.id:''):'general';
+  if(nextKey!==tmHiveDraftKey){
+    tmHiveSaveDraft();tmHiveDraftKey=nextKey;tmHiveDraft.value=tmHiveDrafts[nextKey]||'';
+  }
+  document.getElementById('tm-hive-register').textContent=publication?'PUBLICATION DISCUSSION':'GENERAL DISCUSSION';
+  document.getElementById('tm-hive-target').textContent=publication?(target?target.title:'Choose a publication'):'General Discussion';
+  document.getElementById('tm-hive-publication').setAttribute('aria-pressed',String(publication));
+  document.getElementById('tm-hive-general').setAttribute('aria-pressed',String(!publication));
+  document.getElementById('tm-hive-follow').hidden=!current||(publication&&current.id===tmHiveArticle);
+  tmHiveDraft.disabled=!nextKey;
+  tmHiveDraft.placeholder=nextKey?'Compose while reading…':'Select an article to begin a local draft.';
+  tmHiveStatus.textContent=tmHiveStorageOK?'Stored on this browser only.':'Browser storage unavailable — draft retained in this tab only.';
+}
+function tmHiveCapture(){
+  const pane=main.getBoundingClientRect(),top=tmHiveOpen?Math.max(0,pane.top):0;
+  const node=[...main.querySelectorAll('.article-head h1,.article-body h2,.article-body h3,.article-body h4,.article-body p,.article-body li,.page-head h1,.hero h1,.article-row')].find(n=>{
+    const r=n.getBoundingClientRect();return r.bottom>top+5&&r.top<Math.min(innerHeight,pane.bottom);
+  });
+  return {node,offset:node?node.getBoundingClientRect().top-top:0};
+}
+function tmHiveToggle(open){
+  if(tmHiveOpen===open)return;
+  const anchor=tmHiveCapture();
+  tmHiveOpen=open;tmHiveShell.classList.toggle('tm-hive-open',open);tmHivePanel.hidden=!open;tmHiveIndex.hidden=!open;
+  const toggle=nav.querySelector('[data-tm-hive-toggle]');toggle?.setAttribute('aria-expanded',String(open));
+  if(open){
+    if(!tmHiveArticle){const current=tmHiveCurrentArticle();if(current)tmHiveArticle=current.id}
+    tmHiveSyncContext();tmHiveBuildIndex();
+    requestAnimationFrame(()=>{
+      const navTop=window.scrollY+nav.getBoundingClientRect().top;
+      window.scrollTo({top:Math.max(0,navTop-5),behavior:'instant'});
+      if(anchor.node?.isConnected)main.scrollTop+=anchor.node.getBoundingClientRect().top-main.getBoundingClientRect().top-anchor.offset;
+    });
+  }else{
+    tmHiveSaveDraft();
+    requestAnimationFrame(()=>{
+      if(anchor.node?.isConnected)window.scrollTo({top:Math.max(0,window.scrollY+anchor.node.getBoundingClientRect().top-anchor.offset),behavior:'instant'});
+      toggle?.focus({preventScroll:true});
+    });
+  }
+}
+nav.addEventListener('click',event=>{if(event.target.closest('[data-tm-hive-toggle]')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();tmHiveToggle(!tmHiveOpen)}});
+document.getElementById('tm-hive-close').addEventListener('click',()=>tmHiveToggle(false));
+document.getElementById('tm-hive-publication').addEventListener('click',()=>{tmHiveRegister='publication';if(!tmHiveArticle)tmHiveArticle=tmHiveCurrentArticle()?.id||'';tmHiveSyncContext()});
+document.getElementById('tm-hive-general').addEventListener('click',()=>{tmHiveRegister='general';tmHiveSyncContext()});
+document.getElementById('tm-hive-follow').addEventListener('click',()=>{const current=tmHiveCurrentArticle();if(current){tmHiveArticle=current.id;tmHiveRegister='publication';tmHiveSyncContext()}});
+tmHiveDraft.addEventListener('input',tmHiveSaveDraft);
+tmHiveSearch.addEventListener('input',()=>tmHiveFilterIndex());
+tmHiveSort.addEventListener('change',()=>tmHiveFilterIndex(true));
+tmHiveIndex.addEventListener('toggle',()=>{if(tmHiveIndex.open&&tmHiveOpen)tmHiveBuildIndex()});
+main.addEventListener('scroll',()=>{if(tmHiveOpen)updateArticleTocPosition()},{passive:true});
+function tmHiveAfterRender(preserveScroll){
+  if(!tmHiveOpen)return false;
+  if(!tmHiveArticle&&tmHiveRegister==='publication'){tmHiveArticle=tmHiveCurrentArticle()?.id||''}
+  tmHiveSyncContext();tmHiveBuildIndex();
+  if(!preserveScroll)main.scrollTop=0;
+  return true;
+}
+
 let currentRender = 0;
 let lowerRegisterMounted = false;
 async function render(preserveScroll = false) {
@@ -2430,7 +2693,7 @@ async function render(preserveScroll = false) {
     nativeShare.hidden=false;
     nativeShare.addEventListener('click',()=>navigator.share({title:a?.title||'The Measure',url:nativeShare.dataset.shareUrl}).catch(()=>{}));
   }
-  if (!preserveScroll) window.scrollTo({top:0,behavior:'instant'});
+  if (!tmHiveAfterRender(preserveScroll) && !preserveScroll) window.scrollTo({top:0,behavior:'instant'});
 }
 function renderSearch() {
   if (!content) return;
