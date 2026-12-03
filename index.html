@@ -1315,11 +1315,16 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
 
 /* Hivemind: reflow of the existing publication frame, not a second theme. */
 .tm-hive-workspace{display:contents}
+/* Preserve the document's horizontal geometry during the two-stage slide. */
+html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
+.tm-hive-sliding .tm-hive-workspace,.tm-hive-sliding .tm-hive-index,.tm-hive-sliding .right-rail,.tm-hive-sliding .left-rail-info,.tm-hive-sliding .article-toc{pointer-events:none}
+.tm-hive-sliding .reading-column,.tm-hive-sliding .tm-hive-panel{pointer-events:none}
+.tm-hive-sliding .nav-hivemind{cursor:progress}
 .site-shell.tm-hive-open{grid-template-rows:auto auto auto auto;min-height:0;align-content:start}
 .tm-hive-open .section-bar{position:sticky;top:5px;z-index:8;background:var(--background);overflow-x:auto}
 .tm-hive-open .section-bar .nav-hivemind{color:var(--white);border-bottom:2px solid var(--gold)}
 .tm-hive-open .right-rail,.tm-hive-open .left-rail-info,.tm-hive-open .article-toc{display:none!important}
-.tm-hive-open .tm-hive-workspace{display:grid;grid-column:1/-1;grid-row:3;justify-self:center;width:calc(100% - 38px);max-width:1240px;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;height:clamp(340px,70dvh,880px);margin:16px 0 12px;animation:tm-hive-appear .18s ease}
+.tm-hive-open .tm-hive-workspace{display:grid;grid-column:1/-1;grid-row:3;justify-self:center;width:calc(100% - 38px);max-width:1240px;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;height:clamp(340px,70dvh,880px);margin:16px 0 12px}
 .tm-hive-open .reading-column{grid-column:1;grid-row:1;width:100%;max-width:none;min-height:0;height:100%;margin:0;padding:16px 15px 35px;border:1px solid var(--gold-soft);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--gold-soft) transparent;overflow-wrap:anywhere}
 .tm-hive-open .reading-column .article-head h1,.tm-hive-open .reading-column .page-head h1,.tm-hive-open .reading-column .hero h1{font-size:clamp(22px,2.2vw,32px)}
 .tm-hive-open .reading-column .article-inline-toc{display:block}
@@ -2562,25 +2567,75 @@ function tmHiveCapture(){
   });
   return {node,offset:node?node.getBoundingClientRect().top-top:0};
 }
-function tmHiveToggle(open){
-  if(tmHiveOpen===open)return;
+let tmHiveSliding=false;
+function tmHiveSlideItems(split){
+  if(split)return [[main,'left'],[tmHivePanel,'right'],[tmHiveIndex,'down']];
+  return [[main,'left'],[document.querySelector('.left-rail-info'),'left'],[document.getElementById('article-toc'),'left'],[document.querySelector('.right-rail'),'right']];
+}
+function tmHiveSlideOffset(rect,direction,width,height){
+  if(direction==='down')return [0,Math.max(0,height-rect.top)+24];
+  if(direction==='right')return [Math.max(0,width-rect.left)+24,0];
+  return [-Math.max(0,rect.right)-24,0];
+}
+function tmHiveSlideStage(items,entering){
+  const animations=[];
+  for(const [node,direction] of items){
+    if(!node||node.hidden||!node.getClientRects().length||typeof node.animate!=='function')continue;
+    const rect=node.getBoundingClientRect();
+    if(rect.bottom<=0||rect.top>=innerHeight||rect.right<=0||rect.left>=innerWidth)continue;
+    const [x,y]=tmHiveSlideOffset(rect,direction,innerWidth,innerHeight);
+    const away={transform:'translate3d('+x+'px,'+y+'px,0)',opacity:.35};
+    const home={transform:'translate3d(0,0,0)',opacity:1};
+    animations.push(node.animate(entering?[away,home]:[home,away],{
+      duration:entering?320:240,
+      easing:entering?'cubic-bezier(.18,.75,.25,1)':'cubic-bezier(.55,0,.82,.38)',
+      fill:'both'
+    }));
+  }
+  return animations;
+}
+async function tmHiveFinishSlides(animations){
+  await Promise.all(animations.map(a=>a.finished.catch(()=>{})));
+}
+async function tmHiveToggle(open){
+  if(tmHiveOpen===open||tmHiveSliding)return;
   const anchor=tmHiveCapture();
-  tmHiveOpen=open;tmHiveShell.classList.toggle('tm-hive-open',open);tmHivePanel.hidden=!open;tmHiveIndex.hidden=!open;
-  const toggle=nav.querySelector('[data-tm-hive-toggle]');toggle?.setAttribute('aria-expanded',String(open));
-  if(open){
-    if(!tmHiveArticle){const current=tmHiveCurrentArticle();if(current)tmHiveArticle=current.id}
-    tmHiveSyncContext();tmHiveBuildIndex();
-    requestAnimationFrame(()=>{
+  const toggle=nav.querySelector('[data-tm-hive-toggle]');
+  const motion=tmHiveMotion()&&typeof main.animate==='function';
+  const animations=[];
+  tmHiveSliding=true;
+  try{
+    if(motion){
+      document.documentElement.classList.add('tm-hive-sliding');
+      toggle?.setAttribute('aria-busy','true');
+      const outgoing=tmHiveSlideStage(tmHiveSlideItems(tmHiveOpen),false);
+      animations.push(...outgoing);
+      await tmHiveFinishSlides(outgoing);
+      for(const a of outgoing)a.cancel();
+    }
+    tmHiveOpen=open;tmHiveShell.classList.toggle('tm-hive-open',open);tmHivePanel.hidden=!open;tmHiveIndex.hidden=!open;
+    toggle?.setAttribute('aria-expanded',String(open));
+    if(open){
+      if(!tmHiveArticle){const current=tmHiveCurrentArticle();if(current)tmHiveArticle=current.id}
+      tmHiveSyncContext();tmHiveBuildIndex();
       const navTop=window.scrollY+nav.getBoundingClientRect().top;
       window.scrollTo({top:Math.max(0,navTop-5),behavior:'instant'});
       if(anchor.node?.isConnected)main.scrollTop+=anchor.node.getBoundingClientRect().top-main.getBoundingClientRect().top-anchor.offset;
-    });
-  }else{
-    tmHiveSaveDraft();
-    requestAnimationFrame(()=>{
+    }else{
+      tmHiveSaveDraft();
       if(anchor.node?.isConnected)window.scrollTo({top:Math.max(0,window.scrollY+anchor.node.getBoundingClientRect().top-anchor.offset),behavior:'instant'});
-      toggle?.focus({preventScroll:true});
-    });
+    }
+    if(motion&&tmHiveMotion()){
+      const incoming=tmHiveSlideStage(tmHiveSlideItems(open),true);
+      animations.push(...incoming);
+      await tmHiveFinishSlides(incoming);
+    }
+    if(!open)toggle?.focus({preventScroll:true});
+  }finally{
+    for(const a of animations)a.cancel();
+    document.documentElement.classList.remove('tm-hive-sliding');
+    toggle?.removeAttribute('aria-busy');
+    tmHiveSliding=false;
   }
 }
 nav.addEventListener('click',event=>{if(event.target.closest('[data-tm-hive-toggle]')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();tmHiveToggle(!tmHiveOpen)}});
