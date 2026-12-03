@@ -1234,6 +1234,9 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
 .article-share [hidden]{display:none!important}
 
 /* Public Recourse: a local correspondence workspace, not a submission service. */
+.recourse-urgent{margin:24px 0 0;padding:16px 18px;background:#5c2028;border:2px solid #ff9696;color:#fff3ef;overflow-wrap:anywhere}
+.recourse-urgent strong{display:block;font-size:clamp(16px,2.5vw,22px);letter-spacing:.09em;line-height:1.4}
+.recourse-urgent p{margin:7px 0 0;font-size:13px;line-height:1.6}
 .recourse-card{border:1px solid var(--gold-soft);padding:clamp(14px,3vw,26px);margin:20px 0 30px;min-width:0}
 .recourse-card h2,.recourse-card h3{color:var(--gold);margin:0 0 12px}
 .recourse-card p{line-height:1.7;margin:10px 0;overflow-wrap:anywhere}
@@ -2064,6 +2067,7 @@ function recourseWorkspace(record, expanded=false){
 function recoursePage(){
   return edition()+'<header class="page-head"><span class="eyebrow">THE MEASURE / PUBLIC RECOURSE</span><h1>Forward to Congress<span class="accent-word">.</span></h1><p>Bring a matter of public concern to the attention of your elected representatives. Prepare your own correspondence and submit it through their contact channels.</p></header>'+
     '<section aria-label="Featured publication"><div class="special-feature"><div class="tag">FEATURED PUBLICATION</div><h3>'+escapeHTML(RECOURSE_FEATURE.title)+'</h3><p>Phi Labs Research · Open letter</p><div class="report-links"><a href="'+RECOURSE_FEATURE.url+'" rel="noreferrer">Read the open letter '+arrow+'</a></div></div></section>'+
+    (recourseCampaignActive()?'<section class="recourse-urgent" aria-label="Urgent editorial notice"><strong>URGENT — REQUEST FOR CONGRESSIONAL ATTENTION</strong><p>Phi Labs Research requests immediate review of its open letter on AI accountability.</p></section>':'')+
     recourseWorkspace(RECOURSE_FEATURE)+'<div class="article-end"><a class="recourse-home-link" href="#/front-page">Continue to The Measure '+arrow+'</a></div>';
 }
 function mountRecourse(){
