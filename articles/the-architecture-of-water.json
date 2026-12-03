@@ -1,0 +1,386 @@
+{
+  "schema": "phi-labs.article.v1",
+  "id": "the-architecture-of-water",
+  "type": "article",
+  "title": "The Architecture of Water",
+  "profileId": "article",
+  "subtitle": "An exploration of the things we do to water.",
+  "doi": "",
+  "summary": "Water carries information about the material with which it interacts. Its passage through a geological formation alters its mineral composition. Its interaction with organic material alters its chemical composition. These interactions produce distinguishable characteristics through which we can observe properties of materials no longer present in their original form.",
+  "author": "Phi Labs Research",
+  "date": "2026-12-02",
+  "published": "2026-12-02",
+  "section": "humanities",
+  "sections": [
+    "humanities",
+    "public-discourse"
+  ],
+  "tags": [
+    "architecture",
+    "water",
+    "signaling"
+  ],
+  "showToc": true,
+  "classification": "copy",
+  "markdown": "![serene waterfall](images/articles/the-architecture-of-water/serene-waterfall-2cdbd8cf-.png)\n\n# The Architecture of Water\n*An exploration of the things we do to water.*\n\n**THE MEASURE | PHI LABS RESEARCH**\n\nWater carries information about the material with which it interacts. Its passage through a geological formation alters its mineral composition. Its interaction with organic material alters its chemical composition. These interactions produce distinguishable characteristics through which we can observe properties of materials no longer present in their original form.\n\nWater is an information-bearing medium.\n\nWhen we intervene in these interactions, we acquire some control over the information the medium carries. Filtration removes selected constituents. Dissolution introduces them. Temperature, pressure and duration regulate the extent of their transfer.\n\nThe architecture of this process determines which properties of the original material remain observable in the resulting medium. We can optimize the process to preserve those properties, selectively amplify them or eliminate them altogether.\n\nOptimization, however, requires a reference against which the resulting transformation is evaluated.\n\nIf our reference is the original material, we evaluate the process according to its capacity to preserve the distinctive characteristics of that material. Variation in the output communicates variation in the input.\n\nIf our reference is a predetermined output, variation in the input becomes a condition for which the process must compensate. The preservation of distinction becomes subordinate to the reproduction of a specified experience.\n\nThis introduces an interesting structural inversion. Rather than allowing the material to determine the characteristics of the medium, we allow the desired characteristics of the medium to determine the treatment of the material.\n\nThe more effectively the process compensates for variation in the material, the less information about that variation remains observable in the output.\n\nAgainst this reference, the destruction of information becomes a measure of successful optimization.\n\nWhat remains is a reproducible signal.\n\nMost of us encounter an example of this process every morning.\n\nWe are, of course, talking about coffee.\n\n![light roast beans](images/articles/the-architecture-of-water/light-roast-beans-716468f0-.png)\n\n\n\n## The Destruction of Dimensionality\n\nA carefully prepared, high-quality light roast can be a remarkably complex sensory experience. Floral, citrus, berry, nut and chocolate characteristics can emerge without the introduction of any additional flavoring. The geographical origin, botanical variety, cultivation and processing of the coffee contribute to the experience of the finished beverage.\n\nThe objective of a skilled roaster working with such a coffee is to develop these characteristics without unnecessarily obscuring them. The particularity of the agricultural product informs the treatment it receives.\n\nIndustrial production introduces a competing objective: the reproduction of a consistent experience across variable agricultural inputs.\n\nOne particularly effective means of approaching this objective is to subject the material to a process that introduces increasingly dominant characteristics of its own.\n\nIn a 2020 investigation comprising eight sensory studies, Münchow et al. documented the relationship between roasting conditions and the resulting flavor of coffee. Darker roast color was associated with greater bitterness and reductions in sweetness, acidity and fruitiness. The researchers also identified the importance of development time, the interval between the initial cracking of the beans and the termination of roasting. This interval was more consequential to the sensory profile than overall roasting duration alone.[1]\n\nA separate investigation published the same year examined the chemical and sensory consequences of modifying this development phase. Alstrup et al. prepared four roast profiles using the same Colombian coffee, maintaining essentially identical final roast colors. Longer development times altered the chemical composition of the resulting beverage and shifted its sensory profile away from fruity, sweet and acidic characteristics toward roasted, nutty, chocolate and bitter characteristics.[2]\n\nThe distinction is not simply between two different flavors. It is between two different distributions of sensory information.\n\nA sufficiently dominant roasted flavor can obscure characteristics that would otherwise distinguish one coffee from another. The process introduces its own signature at the expense of the particularity of the material.\n\nThis is **destructive optimization**: the improvement of performance against one reference through the degradation of properties available for evaluation against another.\n\nThere is considerable commercial utility in such an operation. A product whose dominant characteristics can be reliably reproduced is easier to standardize than one whose value resides in its variability.\n\nBut the consequences of that optimization do not end with the product.\n\n## The Acquisition of Bitterness\n\nBitterness occupies an interesting position in our sensory vocabulary. It is capable of producing an immediate response of aversion. We employ the same word to describe the enduring emotional consequences of an undesirable experience.\n\nYet many of us actively pursue it.\n\nSomeone who has spent decades drinking heavily roasted coffee may recognize the cleaner, more differentiated sensory experience of a carefully prepared light roast while simultaneously feeling that something is missing.\n\nThat something may be bitterness.\n\nThe distinction between the recognition of quality and the operation of preference becomes particularly important here. We are capable of recognizing the presence of additional sensory information while continuing to desire the characteristics of an experience in which much of that information has been obscured.\n\nCoffee provides an unusually accessible illustration of this phenomenon because its consumption couples a sensory event with a pharmacological one.\n\nIts taste, aroma and temperature accompany the physiological effects of caffeine. Repeated consumption provides a mechanism through which the sensory characteristics of the beverage become associated with the effects we anticipate from it.\n\nThe familiar characteristics of the optimized product can thereby acquire significance beyond their immediate sensory properties.\n\nBitterness becomes more than a taste. It becomes a signal.\n\n## The Execution of a Symbol\n\nConsider the photograph of coffee beans presented earlier in this article.\n\nDid it produce a sensation that the photograph of water did not? Did it invoke an aroma, a taste, an anticipation of stimulation or a desire to prepare a cup of coffee?\n\nNeither photograph delivers the physical or chemical experience it represents.\n\nNevertheless, our physiological responses to such representations are themselves observable.\n\nIn an experiment published in the *Journal of Psychopharmacology*, Aaron Shephard and Sean Barrett examined the responses of 65 daily coffee consumers following 18 hours of caffeine abstinence. The experiment included conditions involving the administration of caffeine or placebo and participants' expectations concerning that administration.[3]\n\nParticipants were first presented with a set of images associated with water. They were subsequently presented with a visually matched set of images associated with coffee.\n\nThe estimated mean peak heart rate during the presentation of water imagery was 79.88 beats per minute. During the presentation of coffee imagery, it was 82.89 beats per minute. Reported coffee craving also increased, from an estimated mean of 7.04 to 7.60 on a ten-point scale.\n\nThe researchers presented the water imagery first to avoid the influence of coffee cues on subsequent neutral measurements. Image content and presentation order therefore varied together. The experiment documented higher heart rates and reported cravings during the coffee-image condition but did not independently isolate the contribution of presentation order.\n\nWhat is particularly interesting is that the participants were responding to representations of an experience rather than consuming the beverage represented.\n\nA photograph contains no caffeine. It does not reproduce the chemical composition of the beverage or deliver its pharmacological effects. Its operational significance resides in the associations it can invoke through previous experience.\n\nWe describe a symbol possessing this property as an **executable semiotic symbol**: a representation whose presentation can activate an established response within the observer.\n\nSuch a symbol does not need to communicate the full complexity of the experience it represents. Its utility resides in its capacity to invoke that experience.\n\nThe destruction of informational complexity and the production of semantic utility can therefore emerge from the same process. A diminished but highly recognizable sensory experience can provide the basis for an effective instrument of attention routing.\n\n## The Optimization of the Observer\n\nThere is a second structural inversion concealed within this process.\n\nInitially, the material is made to accommodate the production architecture. Its distinctive characteristics are subordinated to the reproduction of a predetermined experience.\n\nBut through repeated participation, we begin to accommodate the characteristics of the product.\n\nWe adopt its sensory properties as our reference for what coffee is supposed to taste like. The dominant characteristics produced through optimization become the characteristics by which we recognize and evaluate the concept itself.\n\nThe heavily roasted flavor becomes the baseline. The reintroduction of sweetness, fruitiness, floral characteristics and the subtleties of the original material can consequently register as a departure from that baseline.\n\nWhat we have come to recognize as a strong or authentic expression of the concept may, in fact, be an expression of the process through which much of its original distinction was obscured.\n\nThe commercial production architecture is no longer the only mechanism participating in the optimization.\n\nWe are participating in it ourselves.\n\nWhat began as the optimization of a production process has become the optimization of our own perception. We have adopted the informationally diminished product as our reference and learned to pursue the very characteristics produced through its diminution.\n\nThe process no longer needs to eliminate the information available to us.\n\nWe have learned to select against it ourselves.\n\n![phi siren](images/articles/the-architecture-of-water/phi-siren-562b98dd-.png)\n\n---\n\n### References\n\n**[1]** Münchow, M., Alstrup, J., Steen, I., & Giacalone, D. (2020). Roasting Conditions and Coffee Flavor: A Multi-Study Empirical Investigation. *Beverages*, 6(2), 29.\n\nhttps://doi.org/10.3390/beverages6020029\n\n**[2]** Alstrup, J., Petersen, M. A., Larsen, F. H., & Münchow, M. (2020). The Effect of Roast Development Time Modulations on the Sensory Profile and Chemical Composition of the Coffee Brew as Measured by NMR and DHS-GC–MS. *Beverages*, 6(4), 70.\n\nhttps://doi.org/10.3390/beverages6040070\n\n**[3]** Shephard, A., & Barrett, S. P. (2022). The Impacts of Caffeine Administration, Expectancies, and Related Stimuli on Coffee Craving, Withdrawal, and Self-Administration. *Journal of Psychopharmacology*, 36(3), 378–386.\n\nhttps://doi.org/10.1177/02698811211032447",
+  "blocks": [
+    {
+      "type": "image",
+      "alt": "serene waterfall",
+      "src": "images/articles/the-architecture-of-water/serene-waterfall-2cdbd8cf-.png"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "The Architecture of Water"
+    },
+    {
+      "type": "paragraph",
+      "text": "An exploration of the things we do to water."
+    },
+    {
+      "type": "paragraph",
+      "text": "THE MEASURE | PHI LABS RESEARCH"
+    },
+    {
+      "type": "paragraph",
+      "text": "Water carries information about the material with which it interacts. Its passage through a geological formation alters its mineral composition. Its interaction with organic material alters its chemical composition. These interactions produce distinguishable characteristics through which we can observe properties of materials no longer present in their original form."
+    },
+    {
+      "type": "paragraph",
+      "text": "Water is an information-bearing medium."
+    },
+    {
+      "type": "paragraph",
+      "text": "When we intervene in these interactions, we acquire some control over the information the medium carries. Filtration removes selected constituents. Dissolution introduces them. Temperature, pressure and duration regulate the extent of their transfer."
+    },
+    {
+      "type": "paragraph",
+      "text": "The architecture of this process determines which properties of the original material remain observable in the resulting medium. We can optimize the process to preserve those properties, selectively amplify them or eliminate them altogether."
+    },
+    {
+      "type": "paragraph",
+      "text": "Optimization, however, requires a reference against which the resulting transformation is evaluated."
+    },
+    {
+      "type": "paragraph",
+      "text": "If our reference is the original material, we evaluate the process according to its capacity to preserve the distinctive characteristics of that material. Variation in the output communicates variation in the input."
+    },
+    {
+      "type": "paragraph",
+      "text": "If our reference is a predetermined output, variation in the input becomes a condition for which the process must compensate. The preservation of distinction becomes subordinate to the reproduction of a specified experience."
+    },
+    {
+      "type": "paragraph",
+      "text": "This introduces an interesting structural inversion. Rather than allowing the material to determine the characteristics of the medium, we allow the desired characteristics of the medium to determine the treatment of the material."
+    },
+    {
+      "type": "paragraph",
+      "text": "The more effectively the process compensates for variation in the material, the less information about that variation remains observable in the output."
+    },
+    {
+      "type": "paragraph",
+      "text": "Against this reference, the destruction of information becomes a measure of successful optimization."
+    },
+    {
+      "type": "paragraph",
+      "text": "What remains is a reproducible signal."
+    },
+    {
+      "type": "paragraph",
+      "text": "Most of us encounter an example of this process every morning."
+    },
+    {
+      "type": "paragraph",
+      "text": "We are, of course, talking about coffee."
+    },
+    {
+      "type": "image",
+      "alt": "light roast beans",
+      "src": "images/articles/the-architecture-of-water/light-roast-beans-716468f0-.png"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The Destruction of Dimensionality"
+    },
+    {
+      "type": "paragraph",
+      "text": "A carefully prepared, high-quality light roast can be a remarkably complex sensory experience. Floral, citrus, berry, nut and chocolate characteristics can emerge without the introduction of any additional flavoring. The geographical origin, botanical variety, cultivation and processing of the coffee contribute to the experience of the finished beverage."
+    },
+    {
+      "type": "paragraph",
+      "text": "The objective of a skilled roaster working with such a coffee is to develop these characteristics without unnecessarily obscuring them. The particularity of the agricultural product informs the treatment it receives."
+    },
+    {
+      "type": "paragraph",
+      "text": "Industrial production introduces a competing objective: the reproduction of a consistent experience across variable agricultural inputs."
+    },
+    {
+      "type": "paragraph",
+      "text": "One particularly effective means of approaching this objective is to subject the material to a process that introduces increasingly dominant characteristics of its own."
+    },
+    {
+      "type": "paragraph",
+      "text": "In a 2020 investigation comprising eight sensory studies, Münchow et al. documented the relationship between roasting conditions and the resulting flavor of coffee. Darker roast color was associated with greater bitterness and reductions in sweetness, acidity and fruitiness. The researchers also identified the importance of development time, the interval between the initial cracking of the beans and the termination of roasting. This interval was more consequential to the sensory profile than overall roasting duration alone.[1]"
+    },
+    {
+      "type": "paragraph",
+      "text": "A separate investigation published the same year examined the chemical and sensory consequences of modifying this development phase. Alstrup et al. prepared four roast profiles using the same Colombian coffee, maintaining essentially identical final roast colors. Longer development times altered the chemical composition of the resulting beverage and shifted its sensory profile away from fruity, sweet and acidic characteristics toward roasted, nutty, chocolate and bitter characteristics.[2]"
+    },
+    {
+      "type": "paragraph",
+      "text": "The distinction is not simply between two different flavors. It is between two different distributions of sensory information."
+    },
+    {
+      "type": "paragraph",
+      "text": "A sufficiently dominant roasted flavor can obscure characteristics that would otherwise distinguish one coffee from another. The process introduces its own signature at the expense of the particularity of the material."
+    },
+    {
+      "type": "paragraph",
+      "text": "This is destructive optimization: the improvement of performance against one reference through the degradation of properties available for evaluation against another."
+    },
+    {
+      "type": "paragraph",
+      "text": "There is considerable commercial utility in such an operation. A product whose dominant characteristics can be reliably reproduced is easier to standardize than one whose value resides in its variability."
+    },
+    {
+      "type": "paragraph",
+      "text": "But the consequences of that optimization do not end with the product."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The Acquisition of Bitterness"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bitterness occupies an interesting position in our sensory vocabulary. It is capable of producing an immediate response of aversion. We employ the same word to describe the enduring emotional consequences of an undesirable experience."
+    },
+    {
+      "type": "paragraph",
+      "text": "Yet many of us actively pursue it."
+    },
+    {
+      "type": "paragraph",
+      "text": "Someone who has spent decades drinking heavily roasted coffee may recognize the cleaner, more differentiated sensory experience of a carefully prepared light roast while simultaneously feeling that something is missing."
+    },
+    {
+      "type": "paragraph",
+      "text": "That something may be bitterness."
+    },
+    {
+      "type": "paragraph",
+      "text": "The distinction between the recognition of quality and the operation of preference becomes particularly important here. We are capable of recognizing the presence of additional sensory information while continuing to desire the characteristics of an experience in which much of that information has been obscured."
+    },
+    {
+      "type": "paragraph",
+      "text": "Coffee provides an unusually accessible illustration of this phenomenon because its consumption couples a sensory event with a pharmacological one."
+    },
+    {
+      "type": "paragraph",
+      "text": "Its taste, aroma and temperature accompany the physiological effects of caffeine. Repeated consumption provides a mechanism through which the sensory characteristics of the beverage become associated with the effects we anticipate from it."
+    },
+    {
+      "type": "paragraph",
+      "text": "The familiar characteristics of the optimized product can thereby acquire significance beyond their immediate sensory properties."
+    },
+    {
+      "type": "paragraph",
+      "text": "Bitterness becomes more than a taste. It becomes a signal."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The Execution of a Symbol"
+    },
+    {
+      "type": "paragraph",
+      "text": "Consider the photograph of coffee beans presented earlier in this article."
+    },
+    {
+      "type": "paragraph",
+      "text": "Did it produce a sensation that the photograph of water did not? Did it invoke an aroma, a taste, an anticipation of stimulation or a desire to prepare a cup of coffee?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Neither photograph delivers the physical or chemical experience it represents."
+    },
+    {
+      "type": "paragraph",
+      "text": "Nevertheless, our physiological responses to such representations are themselves observable."
+    },
+    {
+      "type": "paragraph",
+      "text": "In an experiment published in the Journal of Psychopharmacology, Aaron Shephard and Sean Barrett examined the responses of 65 daily coffee consumers following 18 hours of caffeine abstinence. The experiment included conditions involving the administration of caffeine or placebo and participants' expectations concerning that administration.[3]"
+    },
+    {
+      "type": "paragraph",
+      "text": "Participants were first presented with a set of images associated with water. They were subsequently presented with a visually matched set of images associated with coffee."
+    },
+    {
+      "type": "paragraph",
+      "text": "The estimated mean peak heart rate during the presentation of water imagery was 79.88 beats per minute. During the presentation of coffee imagery, it was 82.89 beats per minute. Reported coffee craving also increased, from an estimated mean of 7.04 to 7.60 on a ten-point scale."
+    },
+    {
+      "type": "paragraph",
+      "text": "The researchers presented the water imagery first to avoid the influence of coffee cues on subsequent neutral measurements. Image content and presentation order therefore varied together. The experiment documented higher heart rates and reported cravings during the coffee-image condition but did not independently isolate the contribution of presentation order."
+    },
+    {
+      "type": "paragraph",
+      "text": "What is particularly interesting is that the participants were responding to representations of an experience rather than consuming the beverage represented."
+    },
+    {
+      "type": "paragraph",
+      "text": "A photograph contains no caffeine. It does not reproduce the chemical composition of the beverage or deliver its pharmacological effects. Its operational significance resides in the associations it can invoke through previous experience."
+    },
+    {
+      "type": "paragraph",
+      "text": "We describe a symbol possessing this property as an executable semiotic symbol: a representation whose presentation can activate an established response within the observer."
+    },
+    {
+      "type": "paragraph",
+      "text": "Such a symbol does not need to communicate the full complexity of the experience it represents. Its utility resides in its capacity to invoke that experience."
+    },
+    {
+      "type": "paragraph",
+      "text": "The destruction of informational complexity and the production of semantic utility can therefore emerge from the same process. A diminished but highly recognizable sensory experience can provide the basis for an effective instrument of attention routing."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The Optimization of the Observer"
+    },
+    {
+      "type": "paragraph",
+      "text": "There is a second structural inversion concealed within this process."
+    },
+    {
+      "type": "paragraph",
+      "text": "Initially, the material is made to accommodate the production architecture. Its distinctive characteristics are subordinated to the reproduction of a predetermined experience."
+    },
+    {
+      "type": "paragraph",
+      "text": "But through repeated participation, we begin to accommodate the characteristics of the product."
+    },
+    {
+      "type": "paragraph",
+      "text": "We adopt its sensory properties as our reference for what coffee is supposed to taste like. The dominant characteristics produced through optimization become the characteristics by which we recognize and evaluate the concept itself."
+    },
+    {
+      "type": "paragraph",
+      "text": "The heavily roasted flavor becomes the baseline. The reintroduction of sweetness, fruitiness, floral characteristics and the subtleties of the original material can consequently register as a departure from that baseline."
+    },
+    {
+      "type": "paragraph",
+      "text": "What we have come to recognize as a strong or authentic expression of the concept may, in fact, be an expression of the process through which much of its original distinction was obscured."
+    },
+    {
+      "type": "paragraph",
+      "text": "The commercial production architecture is no longer the only mechanism participating in the optimization."
+    },
+    {
+      "type": "paragraph",
+      "text": "We are participating in it ourselves."
+    },
+    {
+      "type": "paragraph",
+      "text": "What began as the optimization of a production process has become the optimization of our own perception. We have adopted the informationally diminished product as our reference and learned to pursue the very characteristics produced through its diminution."
+    },
+    {
+      "type": "paragraph",
+      "text": "The process no longer needs to eliminate the information available to us."
+    },
+    {
+      "type": "paragraph",
+      "text": "We have learned to select against it ourselves."
+    },
+    {
+      "type": "image",
+      "alt": "phi siren",
+      "src": "images/articles/the-architecture-of-water/phi-siren-562b98dd-.png"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "References"
+    },
+    {
+      "type": "paragraph",
+      "text": "[1] Münchow, M., Alstrup, J., Steen, I., & Giacalone, D. (2020). Roasting Conditions and Coffee Flavor: A Multi-Study Empirical Investigation. Beverages, 6(2), 29."
+    },
+    {
+      "type": "paragraph",
+      "text": "https://doi.org/10.3390/beverages6020029"
+    },
+    {
+      "type": "paragraph",
+      "text": "[2] Alstrup, J., Petersen, M. A., Larsen, F. H., & Münchow, M. (2020). The Effect of Roast Development Time Modulations on the Sensory Profile and Chemical Composition of the Coffee Brew as Measured by NMR and DHS-GC–MS. Beverages, 6(4), 70."
+    },
+    {
+      "type": "paragraph",
+      "text": "https://doi.org/10.3390/beverages6040070"
+    },
+    {
+      "type": "paragraph",
+      "text": "[3] Shephard, A., & Barrett, S. P. (2022). The Impacts of Caffeine Administration, Expectancies, and Related Stimuli on Coffee Craving, Withdrawal, and Self-Administration. Journal of Psychopharmacology, 36(3), 378–386."
+    },
+    {
+      "type": "paragraph",
+      "text": "https://doi.org/10.1177/02698811211032447"
+    }
+  ],
+  "interactiveMedia": [],
+  "readingMinutes": 7,
+  "heroImage": "images/articles/the-architecture-of-water/serene-waterfall-2cdbd8cf-.png",
+  "images": [
+    {
+      "originalFilename": "phi-siren.png",
+      "filename": "phi-siren-562b98dd-.png",
+      "path": "images/articles/the-architecture-of-water/phi-siren-562b98dd-.png"
+    },
+    {
+      "originalFilename": "light-roast-beans.png",
+      "filename": "light-roast-beans-716468f0-.png",
+      "path": "images/articles/the-architecture-of-water/light-roast-beans-716468f0-.png"
+    },
+    {
+      "originalFilename": "serene-waterfall.png",
+      "filename": "serene-waterfall-2cdbd8cf-.png",
+      "path": "images/articles/the-architecture-of-water/serene-waterfall-2cdbd8cf-.png"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "the-architecture-of-water.pdf",
+      "path": "https://github.com/substr8games/measure/releases/download/measure-pdf-the-architecture-of-water/the-architecture-of-water-a192967e2c3e9396.pdf",
+      "mimeType": "application/pdf",
+      "releaseAssetId": 825853901,
+      "releaseTag": "measure-pdf-the-architecture-of-water"
+    }
+  ],
+  "style": {
+    "background": "#020704",
+    "surface": "#050c08",
+    "text": "#b8f7d1",
+    "muted": "#66ad81",
+    "accent": "#42ef8e",
+    "border": "#174d2b",
+    "codeBackground": "#000301",
+    "codeText": "#82ffb5",
+    "bodyFont": "mono",
+    "headingFont": "mono",
+    "codeFont": "mono",
+    "fontSize": 17,
+    "lineHeight": 1.7,
+    "titleSize": 58,
+    "width": 860,
+    "radius": 0,
+    "titleAlign": "left",
+    "customCss": ""
+  },
+  "updatedAt": "2026-12-03T06:23:30.218Z"
+}
