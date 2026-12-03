@@ -1234,10 +1234,20 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
 .article-share [hidden]{display:none!important}
 
 /* Public Recourse: a local correspondence workspace, not a submission service. */
-.recourse-urgent{margin:24px 0 0;padding:16px 18px;background:#5c2028;border:2px solid #ff9696;color:#fff3ef;overflow-wrap:anywhere}
+.recourse-urgent{margin:0;padding:16px 18px;background:#5c2028;border:2px solid #ff9696;color:#fff3ef;overflow-wrap:anywhere}
 .recourse-urgent strong{display:block;font-size:clamp(16px,2.5vw,22px);letter-spacing:.09em;line-height:1.4}
 .recourse-urgent p{margin:7px 0 0;font-size:13px;line-height:1.6}
 .recourse-card{border:1px solid var(--gold-soft);padding:clamp(14px,3vw,26px);margin:20px 0 30px;min-width:0}
+.recourse-card.recourse-publication{padding:0;overflow:hidden;border:2px solid var(--gold-soft)}
+.recourse-publication.is-urgent{background:#750e14;border-color:#bb7474;color:#fff3ef}
+.recourse-publication .recourse-urgent{border:0;border-bottom:1px solid #ff9696;background:#5c2028}
+.recourse-card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:clamp(14px,3vw,26px)}
+.recourse-card-copy{flex:1 1 240px;min-width:0}
+.recourse-card-copy h3{overflow-wrap:anywhere}
+.recourse-card-copy a{color:inherit;text-underline-offset:5px}
+.recourse-publication.is-urgent .recourse-card-copy :is(h3,p,.tag,a){color:#fff3ef}
+.recourse-publication .recourse-toggle{background:#18242d;color:#f5dfad;flex:0 0 auto}
+.recourse-publication [data-recourse-workspace]{padding:clamp(14px,3vw,26px);background:#263746;color:#fff3ef;border-top:1px solid var(--gold-soft)}
 .recourse-card h2,.recourse-card h3{color:var(--gold);margin:0 0 12px}
 .recourse-card p{line-height:1.7;margin:10px 0;overflow-wrap:anywhere}
 .recourse-card label{display:block;color:var(--muted);margin:16px 0 6px;font-size:12px}
@@ -2039,19 +2049,22 @@ function articleShareUrl(a) {
 /* Public Recourse: campaign prominence expires, instrument remains available. */
 const RECOURSE_START = Date.parse('2026-12-03T18:13:01Z');
 const RECOURSE_END = RECOURSE_START + 14 * 86400000;
-const RECOURSE_FEATURE = Object.freeze({title:'Open letter on AI accountability',url:'https://doi.org/10.5281/zenodo.24741187',doi:'10.5281/zenodo.24741187'});
+const RECOURSE_FEATURE = Object.freeze({urgent:true,title:'Open letter on AI accountability',url:'https://doi.org/10.5281/zenodo.24741187',doi:'10.5281/zenodo.24741187'});
 function recourseCampaignActive(at = Date.now()){return at >= RECOURSE_START && at < RECOURSE_END;}
 function recourseDoi(value){
   const d=String(value||'').trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'');
   return /^10\.\d{4,9}\/[^\s<>]+$/i.test(d)?d:'';
 }
-function recourseWorkspace(record, expanded=false){
+function recourseWorkspace(record, expanded=false, publicationCard=false){
+  const urgent=publicationCard&&record.urgent===true&&recourseCampaignActive();
   const title=String(record.title||'The Measure');
   const doi=recourseDoi(record.doi);
   const subject='For your consideration: '+title;
   const message='I am forwarding the following publication for your consideration.\n\n'+title+'\n'+record.url+(doi&&record.url!=='https://doi.org/'+doi?'\nDOI: https://doi.org/'+doi:'')+'\n\nThank you for your attention.';
-  return '<div class="recourse-card" data-recourse>'+
-    '<button type="button" class="recourse-toggle" data-recourse-toggle aria-expanded="'+expanded+'" aria-controls="recourse-workspace">FORWARD TO CONGRESS '+(expanded?'−':'+')+'</button>'+
+  const toggle='<button type="button" class="recourse-toggle" data-recourse-toggle aria-expanded="'+expanded+'" aria-controls="recourse-workspace">FORWARD TO CONGRESS '+(expanded?'−':'+')+'</button>';
+  const banner=urgent?'<div class="recourse-urgent" aria-label="Urgent editorial notice"><strong>URGENT — REQUEST FOR CONGRESSIONAL ATTENTION</strong><p>Phi Labs Research requests immediate review of its open letter on AI accountability.</p></div>':'';
+  const header=publicationCard?'<div class="recourse-card-head"><div class="recourse-card-copy"><div class="tag">FEATURED PUBLICATION</div><h3>'+escapeHTML(title)+'</h3><p>Phi Labs Research · Open letter</p><a href="'+escapeHTML(record.url)+'" rel="noreferrer">Read the open letter '+arrow+'</a></div>'+toggle+'</div>':toggle;
+  return '<div class="recourse-card'+(publicationCard?' recourse-publication':'')+(urgent?' is-urgent':'')+'" data-recourse>'+banner+header+
     '<section id="recourse-workspace" data-recourse-workspace '+(expanded?'':'hidden')+' aria-label="Correspondence workspace">'+
     '<h2 tabindex="-1" data-recourse-heading>Prepare your correspondence</h2>'+
     '<p>Review and edit the message below. Copy it, then use the appropriate congressional contact form. Nothing is sent automatically.</p>'+
@@ -2066,9 +2079,7 @@ function recourseWorkspace(record, expanded=false){
 }
 function recoursePage(){
   return edition()+'<header class="page-head"><span class="eyebrow">THE MEASURE / PUBLIC RECOURSE</span><h1>Forward to Congress<span class="accent-word">.</span></h1><p>Bring a matter of public concern to the attention of your elected representatives. Prepare your own correspondence and submit it through their contact channels.</p></header>'+
-    '<section aria-label="Featured publication"><div class="special-feature"><div class="tag">FEATURED PUBLICATION</div><h3>'+escapeHTML(RECOURSE_FEATURE.title)+'</h3><p>Phi Labs Research · Open letter</p><div class="report-links"><a href="'+RECOURSE_FEATURE.url+'" rel="noreferrer">Read the open letter '+arrow+'</a></div></div></section>'+
-    (recourseCampaignActive()?'<section class="recourse-urgent" aria-label="Urgent editorial notice"><strong>URGENT — REQUEST FOR CONGRESSIONAL ATTENTION</strong><p>Phi Labs Research requests immediate review of its open letter on AI accountability.</p></section>':'')+
-    recourseWorkspace(RECOURSE_FEATURE)+'<div class="article-end"><a class="recourse-home-link" href="#/front-page">Continue to The Measure '+arrow+'</a></div>';
+    recourseWorkspace(RECOURSE_FEATURE,false,true)+'<div class="article-end"><a class="recourse-home-link" href="#/front-page">Continue to The Measure '+arrow+'</a></div>';
 }
 function mountRecourse(){
   const card=main.querySelector('[data-recourse]');if(!card)return;
