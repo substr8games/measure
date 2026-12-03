@@ -207,7 +207,7 @@ button { cursor: pointer; }
   *, *::before, *::after { transition-duration: 0s !important; }
 }
 
-/* LOWER REGISTER / horizontal PDF cover, poster, meme and sponsored-parody strip */
+/* LOWER REGISTER and bottom sponsored notices: shared horizontal card styles */
 .dispatch-section {
   max-width: 1440px;
   padding: 23px clamp(25px, 4.2vw, 76px) 24px;
@@ -323,8 +323,6 @@ button { cursor: pointer; }
   content: ''; position: absolute; height: 2px;
   left: 4px; right: 4px; bottom: -1px; background: var(--gold);
 }
-.section-bar a.nav-hivemind { color: #b39ae8; }
-.section-bar a.nav-hivemind:hover { color: #e1d5ff; }
 .section-bar a.nav-special { color: var(--report-red); }
 .section-bar a.nav-special:hover { color: #ffd5d0; }
 .section-bar a.nav-special[aria-current="page"]::after { background: var(--report-red); }
@@ -746,23 +744,6 @@ body { font-size:16px; }
 .series-card p { font-size:15px; }
 .series-installment h3 { font-size:clamp(18px,2vw,24px); }
 .site-footer { font-size:10px; }
-.left-rail-ad { display:none; grid-column:1; grid-row:3; align-self:start; justify-self:end;
-  position:sticky; top:24px; width:150px; max-width:calc(100% - 36px);
-  margin:31px 24px 0 0; z-index:1; }
-.left-rail-ad-button { display:block; width:100%; border:0; padding:0; background:transparent;
-  color:var(--gold); text-align:left; cursor:pointer; font:inherit; }
-.left-rail-ad-viewport { display:block; width:100%; height:480px; overflow:hidden;
-  background:var(--background-deep); border:1px solid var(--gold-subtle); }
-.left-rail-ad-art { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
-.left-rail-ad-button:hover .left-rail-ad-viewport { border-color:var(--gold); }
-.left-rail-ad-label { display:block; margin-top:7px; font-size:10px; line-height:1.4;
-  letter-spacing:.06em; overflow-wrap:anywhere; }
-@media (min-width:1200px) {
-  .left-rail-ad:not([hidden]) { display:block; }
-}
-@media (min-width:1440px) {
-  .article-toc:not([hidden]) + .left-rail-ad { display:none; }
-}
 @media (max-width:700px) {
   .section-bar a { font-size:11px; padding:15px 0; }
   .hero h1 { font-size:clamp(28px,7vw,36px); }
@@ -921,7 +902,6 @@ body { font-size:16px; }
 .rail-bottom { margin-top: 20px; }
 .search-panel label { font-size: 10px; }
 .search-panel input { font-size: 11px; padding: 8px 9px; }
-.left-rail-ad { margin-top: 16px; }
 /* The desktop contents rail now fits beside an 800px article at normal laptop widths. */
 .article-toc { margin-top: 16px; margin-right: 16px; width: min(226px, calc(100% - 30px)); }
 .article-toc-heading { font-size: 10px; padding-bottom: 8px; }
@@ -936,7 +916,6 @@ body { font-size:16px; }
 .article-inline-toc .article-toc-list a { font-size: 12px; }
 @media (min-width: 1200px) {
   .article-toc:not([hidden]) { display: block; }
-  .article-toc:not([hidden]) + .left-rail-ad { display: none; }
   .article-inline-toc { display: none; }
 }
 @media (max-width: 1199px) {
@@ -1141,7 +1120,7 @@ body { font-size:16px; }
 @media(max-width:590px) {
   .image-viewer-stage {padding:8px;}
 }
-/* Rev35 / cyan breaking bookend; Special Reports remains red at the opposite edge. */
+/* Rev35 / cyan breaking bookend; Special Editions remains red at the opposite edge. */
 :root { --breaking-cyan: #55c5ff; }
 .section-bar a.nav-breaking { color: var(--breaking-cyan); }
 .section-bar a.nav-breaking:hover { color: #a6e7ff; }
@@ -1213,11 +1192,6 @@ body { font-size:16px; }
    The rail positions use the same 1240px centered publication frame as Rev36. */
 :root { --tm-publication-frame-edge: max(19px, calc((100vw - 1240px) / 2)); }
 @media (min-width: 1200px) {
-  .site-shell .left-rail-ad {
-    justify-self: start;
-    margin-left: var(--tm-publication-frame-edge);
-    margin-right: 0;
-  }
   .site-shell .right-rail {
     justify-self: end;
     margin-left: 0;
@@ -1284,6 +1258,25 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
   .section-bar .nav-wire:hover{color:#ffe0a7}
 .print-pagebreak{display:none}
 @media print{.print-pagebreak{display:block;break-before:page;page-break-before:always;height:0}.article-body h1,.article-body h2,.article-body h3{break-after:avoid-page}}
+/* Rev60 / Hivemind links to the standalone layout preview. */
+.section-bar a.nav-hivemind { color: #b39ae8; }
+.section-bar a.nav-hivemind:hover { color: #e1d5ff; }
+/* Rev59 / existing left rail repurposed; title boxes expand without clipping. */
+.left-rail-info {display:none;grid-column:1;grid-row:3;align-self:start;justify-self:start;position:sticky;top:24px;width:min(150px,calc(100% - var(--tm-publication-frame-edge) - 12px));margin:16px 0 0 var(--tm-publication-frame-edge);max-height:calc(100vh - 48px);overflow:auto;min-width:0;scrollbar-width:thin;}
+.left-rail-info .info-slot {border-top:1px solid var(--gold-subtle);padding:12px 0;overflow-wrap:anywhere;}
+.left-rail-info .info-slot h2 {font-size:12px;line-height:1.4;color:var(--white);margin:0 0 6px;}
+.left-rail-info .info-slot p {font-size:10px;line-height:1.55;color:var(--subdued);margin:0;}
+@media(min-width:1200px){.left-rail-info {display:block}.article-toc:not([hidden]) + .left-rail-info {display:none}}
+.reading-column, .article-list, .article-row, .row-copy, .special-grid > div, .series-card > div, .series-installment > div {min-width:0;}
+.article-row:not(:has(.row-cover)){grid-template-columns:minmax(0,1fr) auto;}
+.special-grid:not(:has(.report-cover)){grid-template-columns:minmax(0,1fr);}
+.hero h1,.article-head h1,.page-head h1,.article-row h3,.special-feature h3,.series-card h2,.series-card h3,.series-installment h3,.timeline-copy strong,.dispatch-tile strong,.gallery-page-head h1 {white-space:normal;overflow-wrap:anywhere;word-break:normal;max-width:100%;height:auto;max-height:none;}
+.dispatch-track {align-items:stretch;}
+.dispatch-tile:not(.dispatch-tile--ad) {height:auto;min-height:120px;max-height:none;align-self:stretch;}
+.dispatch-tile-copy {gap:7px;flex:1;min-width:0;}
+.dispatch-tile:not(.dispatch-tile--ad) .dispatch-thumb {align-self:flex-start;}
+.dispatch-ad-label {white-space:normal;overflow-wrap:anywhere;text-overflow:clip;}
+.bottom-ads {margin-top:8px;}
   </style>
 </head>
 <body>
@@ -1321,11 +1314,12 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
       <nav aria-label="Article sections"><ol class="article-toc-list" id="article-toc-list"></ol></nav>
     </aside>
 
-    <aside class="left-rail-ad" id="left-rail-ad" aria-label="Sponsored notice" hidden>
-      <button class="left-rail-ad-button" id="left-rail-ad-button" type="button">
-        <span class="left-rail-ad-viewport"><img class="left-rail-ad-art" id="left-rail-ad-image" alt="Advertisement artwork" loading="lazy"></span>
-        <span class="left-rail-ad-label" id="left-rail-ad-label"></span>
-      </button>
+    <aside class="left-rail-info" id="left-rail-info" aria-label="Pinned informational material">
+      <div class="rail-topline"><span class="small-gold-square" aria-hidden="true"></span> REFERENCE</div>
+      <div class="directory-subline">PINNED INFORMATION</div>
+      <section class="info-slot"><h2>Structuralism</h2><p>Reserved for foundational material.</p></section>
+      <section class="info-slot"><h2>The Baseline</h2><p>Reserved for reference material.</p></section>
+      <section class="info-slot"><h2>Institutional information</h2><p>Reserved for pinned notices.</p></section>
     </aside>
 
     <main class="reading-column" id="main" tabindex="-1">
@@ -1344,7 +1338,7 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
     <div class="dispatch-heading-row">
       <div class="dispatch-heading-copy">
         <div class="dispatch-heading-title"><span class="dispatch-sigil" aria-hidden="true">✳</span><h2 id="dispatch-heading">THE LOWER REGISTER</h2></div>
-        <span class="dispatch-descriptor">RECENT ARTICLES / PDF EDITIONS / VISUAL COMMENTARY / SPONSORED NOTICES</span>
+        <span class="dispatch-descriptor"><a href="#/section/curiosities">CURIOSITIES</a> / ART / VISUAL COMMENTARY</span>
       </div>
       <div class="dispatch-controls">
         <span aria-hidden="true">BROWSE THE MARGINS</span>
@@ -1352,7 +1346,7 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
         <button class="dispatch-arrow" id="dispatch-next" type="button" aria-label="Scroll poster rail right">→</button>
       </div>
     </div>
-    <div class="dispatch-track" id="dispatch-track" role="region" aria-label="PDF covers, art, memes, educational graphics, and satirical sponsored posters" tabindex="0"></div>
+    <div class="dispatch-track" id="dispatch-track" role="region" aria-label="Curiosities, art, memes and educational graphics" tabindex="0"></div>
   </section>
   <dialog class="poster-dialog" id="poster-dialog" aria-labelledby="poster-dialog-title">
     <div class="poster-dialog-bar"><span id="poster-dialog-kind">VISUAL COMMENTARY</span><div class="poster-gallery-tools" id="poster-gallery-tools" hidden><button class="poster-gallery-arrow" id="poster-gallery-prev" type="button" aria-label="Previous advertisement">←</button><span id="poster-gallery-count" aria-live="polite"></span><button class="poster-gallery-arrow" id="poster-gallery-next" type="button" aria-label="Next advertisement">→</button></div><button class="poster-dialog-close" id="poster-dialog-close" type="button" aria-label="Close poster viewer">CLOSE ×</button></div>
@@ -1371,10 +1365,10 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
     <div class="image-viewer-stage" id="image-viewer-stage"><img id="image-viewer-image" alt=""></div>
     <div class="image-viewer-caption" id="image-viewer-caption"></div>
   </dialog>
-  <aside id="breakingTicker" class="breaking-ticker" aria-label="The Oracle: latest Breaking headlines" hidden>
-    <div class="breaking-ticker-title"><span class="wire-dot" aria-hidden="true"></span> THE ORACLE / WIRE</div>
-    <div class="breaking-ticker-window"><div id="breakingTickerLoop" class="breaking-ticker-loop"></div></div>
-  </aside>
+  <section class="dispatch-section bottom-ads" id="bottom-ads" aria-labelledby="bottom-ads-heading" hidden>
+    <div class="dispatch-heading-row"><h2 id="bottom-ads-heading">SPONSORED NOTICES</h2></div>
+    <div class="dispatch-track" id="bottom-ads-track" role="region" aria-label="Advertisements" tabindex="0"></div>
+  </section>
   <footer class="site-footer" id="site-footer">
     <div><span class="footer-mark">Φ</span> THE MEASURE <span class="footer-separator">&#60;/3</span> BUILD GAMES. MAKE ART.<span class="footer-separator"> ;] </span> PHI LABS. </div>
     <div><a href="#/about">ABOUT</a> <span class="footer-separator">/</span> <a href="#/archive">ARCHIVE</a> <span class="footer-separator"></3</span> <a href="read/">HTML EDITIONS</a> <span class="footer-separator">/</span> <a href="feed.xml" type="application/rss+xml">RSS: ALL</a> <span class="footer-separator">/</span> <a href="feed-heavy.xml" type="application/rss+xml">RSS: RESEARCH</a> <span class="footer-separator">/</span> <a href="#/series">SERIES</a> <span class="footer-separator">/</span> INDEPENDENT INQUIRY. PUBLIC RECORD.</div>
@@ -1413,10 +1407,8 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
 (() => {
   const section = document.getElementById('dispatch-section');
   const track = document.getElementById('dispatch-track');
-  const leftAd = document.getElementById('left-rail-ad');
-  const leftAdButton = document.getElementById('left-rail-ad-button');
-  const leftAdImage = document.getElementById('left-rail-ad-image');
-  const leftAdLabel = document.getElementById('left-rail-ad-label');
+  const adSection = document.getElementById('bottom-ads');
+  const adTrack = document.getElementById('bottom-ads-track');
   const prev = document.getElementById('dispatch-prev');
   const next = document.getElementById('dispatch-next');
   const dialog = document.getElementById('poster-dialog');
@@ -1608,11 +1600,11 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
     }
   });
 
-  leftAdButton.addEventListener('click', () => {
-    const index = Number(leftAdButton.dataset.registerIndex);
-    if (Number.isInteger(index)) openPoster(index,leftAdButton);
-  });
   track.addEventListener('click', event => {
+    const button = event.target.closest('button[data-register-index]');
+    if (button) openPoster(Number(button.dataset.registerIndex), button);
+  });
+  adTrack.addEventListener('click', event => {
     const button = event.target.closest('button[data-register-index]');
     if (button) openPoster(Number(button.dataset.registerIndex), button);
   });
@@ -1637,34 +1629,19 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
     opener = null;
   });
 
-  window.mountLowerRegister = (data, homeMode = false) => {
+  window.mountLowerRegister = data => {
     const records = data?.lowerRegister?.items;
     if (!Array.isArray(records)) return;
-    // Brand galleries retain manifest order; only the public Lower Register shuffles.
+    // Brand galleries retain manifest order; the public bottom strips shuffle.
     catalogItems = [...records];
-    items = homeMode ? records.filter(item => item.kind === "ad" || (!item.isCuriosity && !item.isBreaking && !item.isPlay && item.kind !== "meme")) : [...records];
+    items = records.filter(item => item.kind === "ad" ? item.lowerRegisterEnabled !== false : item.isCuriosity === true);
     for (let i = items.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [items[i], items[j]] = [items[j], items[i]];
     }
-    track.innerHTML = items.map((item,index) => item.kind === 'ad' && item.lowerRegisterEnabled === false ? '' : card(item,index)).join('');
-    // Sidebar is strictly opt-in. Old ads, and ads without explicit approval,
-    // never occupy this placement. Shuffle only among approved ads.
-    const leftIndex = items.findIndex(item => item.kind === 'ad' && item.sidebar?.enabled === true && localPath(item.image));
-    if (leftIndex >= 0) {
-      const ad = items[leftIndex];
-      leftAdImage.src = localPath(ad.image);
-      const {x,y,zoom} = publicAdCropValues(ad.sidebar.thumbnail);
-      leftAdImage.style.objectPosition = `${x}% ${y}%`;
-      leftAdImage.style.transformOrigin = `${x}% ${y}%`;
-      leftAdImage.style.transform = `scale(${zoom})`;
-      const sponsor = String(ad.advertiser || '').trim();
-      const label = 'AD' + (sponsor ? ' - ' + sponsor : '');
-      leftAdLabel.textContent = label;
-      leftAdButton.setAttribute('aria-label', 'View advertisement: ' + label);
-      leftAdButton.dataset.registerIndex = String(leftIndex);
-      leftAd.hidden = false;
-    } else { leftAd.hidden = true; }
+    track.innerHTML = items.map((item,index) => item.kind !== 'ad' ? card(item,index) : '').join('');
+    adTrack.innerHTML = items.map((item,index) => item.kind === 'ad' ? card(item,index) : '').join('');
+    adSection.hidden = !adTrack.children.length;
     section.hidden = !track.children.length;
     requestAnimationFrame(updateControls);
   };
@@ -1837,11 +1814,11 @@ let content = {
   sections: [
     {id:'breaking',name:'Breaking',summary:'Fictional dispatches from the Oracle: mythological breaking news about the world that never existed, reporting on the one that does.'},
     {id:'technology',name:'Technology',summary:'Engineering, computing, AI, tools and the systems we build.'},
-    {id:'structuralism',name:'Structuralism',summary:'Structural relationships, authority, systems, causality, and the methods of understanding them.'},
+    {id:'humanities',name:'Humanities',summary:'Structural relationships, philosophy, authority, systems, causality, and the methods of understanding them.'},
     {id:'public-discourse',name:'Public Discourse',summary:'Institutions, governance, policy and civic life.'},
     {id:'internal',name:'Internal',summary:'Institutional announcements and internal affairs of Phi Labs Research.'},
     {id:'curiosities',name:'Curiosities',summary:'Art, memes, educational material, visual experiments and other curiosities.'},
-    {id:'special-reports',name:'Special Reports',summary:'Major research papers and portable PDF editions.'}
+    {id:'special-reports',name:'Special Editions',summary:'Major research papers and portable PDF editions.'}
   ],
   articles: [], lowerRegister: {items:[]}
 };
@@ -1851,8 +1828,8 @@ const escapeHTML = (value = '') => String(value ?? '').replace(/[&<>"']/g, ch =>
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[ch]);
 let sections = [];
-// Rev56: Legacy section IDs route to current sections without retagging publication records.
-const canonicalSectionId = id => id === 'politics' ? 'public-discourse' : id === 'humor' ? 'curiosities' : (id === 'science' || id === 'humanities') ? 'structuralism' : id;
+// Rev60: Presentation aliases preserve existing article IDs, URLs and manifest classifications.
+const canonicalSectionId = id => id === 'politics' ? 'public-discourse' : id === 'humor' ? 'curiosities' : (id === 'science' || id === 'structuralism') ? 'humanities' : id === 'special-editions' ? 'special-reports' : id;
 const section = id => sections.find(s => s.id === canonicalSectionId(id));
 const arrow = '<svg viewBox="0 0 22 22" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M3 11h15m-6-6 6 6-6 6"/></svg>';
 const articleUrl = a => a.type === 'gallery' ? `#/gallery/${encodeURIComponent(String(a.id))}` : `#/article/${encodeURIComponent(String(a.id))}`;
@@ -1862,7 +1839,7 @@ const articleSections = a => {
   const ids = (Array.isArray(a.sections) && a.sections.length ? a.sections : a.section ? [a.section] : []).map(canonicalSectionId);
   // Historical LCP precursor: route the legacy classification, not the article file.
   if (a.id === 'phi-labs-is-not-a-cult-of-personality-please-stop-calling-us-that' && !ids.includes('internal')) {
-    return [...new Set(ids.map(id => id === 'structuralism' ? 'internal' : id))];
+    return [...new Set(ids.map(id => id === 'humanities' ? 'internal' : id))];
   }
   return [...new Set(ids)];
 };
@@ -1914,7 +1891,7 @@ function specialCard(a) {
   const thumb = safeResource(a.directory?.image);
   return `<div class="special-feature"><div class="special-grid">
     ${thumb ? `<img class="report-cover" src="${escapeHTML(thumb)}" alt="" loading="lazy">` : ''}
-    <div><div class="tag">SPECIAL REPORT <span aria-hidden="true">/</span> ${escapeHTML(categoryLabel(a))}</div>${a.title ? `<h3>${escapeHTML(a.title)}</h3>` : ""}${a.summary ? `<p>${escapeHTML(a.summary)}</p>` : ""}</div>
+    <div><div class="tag">SPECIAL EDITION <span aria-hidden="true">/</span> ${escapeHTML(categoryLabel(a))}</div>${a.title ? `<h3>${escapeHTML(a.title)}</h3>` : ""}${a.summary ? `<p>${escapeHTML(a.summary)}</p>` : ""}</div>
     </div><div class="report-links"><a href="${articleUrl(a)}">Report details ${arrow}</a>${pdf ? `<a href="${escapeHTML(pdf)}" target="_blank" rel="noopener">Open PDF ${arrow}</a><a href="${escapeHTML(pdf)}" download>Download PDF ↓</a>` : ''}</div></div>`;
 }
 function frontPage() {
@@ -1928,7 +1905,7 @@ function frontPage() {
   if (!featured) return `${edition()}
     <section class="hero" aria-labelledby="hero-title"><span class="eyebrow">THE MEASURE / PHI LABS</span>
     <h1 id="hero-title">An independent<br>measure of things<span class="accent-word">.</span></h1>
-    <p class="hero-summary">Technology. Structuralism. Public Discourse. Internal. Curiosities. Special Reports.<br>Independent inquiry, collected in the public record.</p>
+    <p class="hero-summary">Humanities. Technology. Public Discourse. The Wire. Special Editions.<br>Independent inquiry, collected in the public record.</p>
     <div class="hero-footer"><a class="inline-link" href="#/about">About the publication ${arrow}</a></div></section>
     ${sectionTitle('Latest articles', 0)}<p class="empty-state">The record is ready for its first publication.</p>${seriesPreview()}`;
   const latest = eligible.filter(a => !isSpecial(a) && a.id !== featured.id).slice(0,5);
@@ -1939,7 +1916,7 @@ function frontPage() {
     <section aria-labelledby="latest-title">${sectionTitle('Latest articles', latest.length).replace('<h2>', '<h2 id="latest-title">')}
       <div class="article-list">${latest.map(row).join('')}</div></section>
     ${seriesPreview()}
-    ${homeSpecialReports.length ? `<section aria-labelledby="specials-heading">${sectionTitle('Special reports', homeSpecialReports.length).replace('<h2>', '<h2 id="specials-heading">')}${homeSpecialReports.slice(0,1).map(specialCard).join('')}</section>` : ''}`;
+    ${homeSpecialReports.length ? `<section aria-labelledby="specials-heading">${sectionTitle('Special editions', homeSpecialReports.length).replace('<h2>', '<h2 id="specials-heading">')}${homeSpecialReports.slice(0,1).map(specialCard).join('')}</section>` : ''}`;
 }
 function sectionListing(id) {
   const s = section(id); if (!s) return notFound();
@@ -2051,14 +2028,14 @@ function articleShareBar(a) {
   </nav>`;
 }
 function singleArticle(a) {
-  const special = isSpecial(a), pdf = pdfLink(a), primary = articleSections(a)[0] || 'structuralism';
+  const special = isSpecial(a), pdf = pdfLink(a), primary = articleSections(a)[0] || 'humanities';
   const picture = a.type === 'media' ? safeResource(a.image || a.url) : '';
   const caption = a.blurb || a.summary || '';
   const cls = classificationFor(a);
   const body = picture
     ? `<figure class="media-figure"><img src="${escapeHTML(picture)}" alt="${escapeHTML(a.title || 'Visual artwork')}" loading="eager">${caption ? `<figcaption>${escapeHTML(caption)}</figcaption>` : ''}</figure>`
     : typeof a.markdown === 'string' && typeof renderMarkdown === 'function' ? renderMarkdown(a.markdown) : renderBlocks(a.blocks);
-  return `${edition()}<article class="article-content ${primary === 'breaking' ? 'breaking-content' : ''}" ${cls ? `data-classification="${cls}"` : ''}><header class="article-head"><span class="eyebrow">${special ? 'SPECIAL REPORT / PDF EDITION' : primary === 'breaking' ? 'BREAKING / THE ORACLE' : a.type === 'media' ? 'VISUAL COMMENTARY / THE MEASURE' : 'ARTICLE / THE MEASURE'}</span>
+  return `${edition()}<article class="article-content ${primary === 'breaking' ? 'breaking-content' : ''}" ${cls ? `data-classification="${cls}"` : ''}><header class="article-head"><span class="eyebrow">${special ? 'SPECIAL EDITION / PDF EDITION' : primary === 'breaking' ? 'BREAKING / THE ORACLE' : a.type === 'media' ? 'VISUAL COMMENTARY / THE MEASURE' : 'ARTICLE / THE MEASURE'}</span>
     ${a.title ? `<h1>${escapeHTML(a.title)}<span style="color:var(--gold)">.</span></h1>` : ''}
     ${a.subtitle || (caption && !picture) ? `<p class="article-deck">${escapeHTML(a.subtitle || caption)}</p>` : ''}
     <div class="byline"><span>BY <strong>${escapeHTML(a.author || 'Phi Labs')}</strong></span><span>${formatDate(a)}</span>${a.readingMinutes ? `<span>${escapeHTML(a.readingMinutes)} MIN READ</span>` : ''}</div>
@@ -2074,8 +2051,8 @@ function archive() {
 function about() {
   return `${edition()}<header class="page-head"><span class="eyebrow">ABOUT THE PUBLICATION</span><h1>An independent<br>measure of things<span class="accent-word">.</span></h1><p>The Measure is the editorial and research publication of Phi Labs.</p></header>
     <div class="about-copy"><p>The Measure provides a home for exploratory research, scientific and philosophical inquiry, technical analysis, and work undertaken in the public interest.</p>
-    <p>Articles are rendered directly from JSON. Special Reports also have portable PDF editions, and appear both in their subject section and the Special Reports catalog.</p></div>
-    <dl><div class="info-pair"><dt>Published by</dt><dd>Phi Labs</dd></div><div class="info-pair"><dt>Founded</dt><dd>28 October 2026</dd></div><div class="info-pair"><dt>Formats</dt><dd>Online articles / longform PDFs</dd></div><div class="info-pair"><dt>Sections</dt><dd>Breaking / Technology / Structuralism / Public Discourse / Internal / Curiosities / Special Reports</dd></div></dl>${previewNotice()}`;
+    <p>Articles are rendered directly from JSON. Special Editions also have portable PDF editions, and appear both in their subject section and the Special Editions catalog.</p></div>
+    <dl><div class="info-pair"><dt>Published by</dt><dd>Phi Labs</dd></div><div class="info-pair"><dt>Founded</dt><dd>28 October 2026</dd></div><div class="info-pair"><dt>Formats</dt><dd>Online articles / longform PDFs</dd></div><div class="info-pair"><dt>Sections</dt><dd>Humanities / Technology / Public Discourse / The Wire / Special Editions / The Hivemind</dd></div></dl>${previewNotice()}`;
 }
 function notFound() {
   return `${edition()}<header class="page-head"><span class="eyebrow">RECORD NOT FOUND</span><h1>Nothing at this address<span class="accent-word">.</span></h1><p>The requested article or section does not exist in the current publication index.</p></header><div class="article-end"><a href="#/">← Return to front page</a></div>`;
@@ -2122,15 +2099,13 @@ function renderDirectory(r) {
   }).join('') : `<p class="search-help">No entries in this section yet.</p>`;
 }
 function mountSectionNav() {
-  const editorial = sections.filter(s => s.id !== 'special-reports');
-  const specials = sections.filter(s => s.id === 'special-reports');
-  const links = editorial.map(s =>
-    `<a href="${sectionUrl(s.id)}" data-nav="${escapeHTML(s.id)}" class="${s.id === 'breaking' ? 'nav-breaking' : ''}">${escapeHTML(s.name)}</a>`
+  // Rev60: Explicit public navigation. Archived section routes remain readable.
+  const links = ['humanities','technology','public-discourse'].map(id =>
+    `<a href="${sectionUrl(id)}" data-nav="${id}">${escapeHTML(section(id).name)}</a>`
   );
   links.push('<a href="#/" class="nav-wire" data-open-wire aria-haspopup="dialog">THE WIRE</a>');
-  links.push(`<a href="#/classifieds" data-nav="classifieds">Classifieds</a>`);
-  links.push(...specials.map(s => `<a href="${sectionUrl(s.id)}" data-nav="${escapeHTML(s.id)}" class="nav-special">${escapeHTML(s.name)}</a>`));
-  links.push('<a href="hivemind/index.html" class="nav-hivemind" title="The Hivemind — layout preview">The Hivemind</a>');
+  links.push(`<a href="${sectionUrl('special-reports')}" data-nav="special-reports" class="nav-special">Special Editions</a>`);
+  links.push('<a href="hivemind/index.html" class="nav-hivemind" title="The Hivemind — layout preview">THE HIVEMIND</a>');
   nav.innerHTML = links.join('');
 }
 function updateNavigation(r) {
@@ -2215,17 +2190,16 @@ window.addEventListener('scroll', () => {
   requestAnimationFrame(() => { articleTocScrollQueued = false; updateArticleTocPosition(); });
 }, {passive:true});
 let currentRender = 0;
-let lowerRegisterHomeMode = null;
+let lowerRegisterMounted = false;
 async function render(preserveScroll = false) {
   if (!content) return;
   MeasureInteractiveMedia.unmount(main.querySelector('.article-content'));
   const renderId = ++currentRender;
   const r = route();
-  // Curiosities and Breaking never surface in the homepage register, but remain available on other routes.
-  const homeMode = r.type === 'home';
-  if (homeMode !== lowerRegisterHomeMode) {
-    window.mountLowerRegister(content,homeMode);
-    lowerRegisterHomeMode = homeMode;
+  // Both bottom strips use the same admission rules on every route.
+  if (!lowerRegisterMounted) {
+    window.mountLowerRegister(content);
+    lowerRegisterMounted = true;
   }
   document.body.classList.toggle('classifieds-route', r.type === 'classified');
   if(r.type === 'gallery' && !galleryRecords.has(r.id)) {
@@ -2335,7 +2309,7 @@ function manifestMediaToRail(item) {
   const tags = Array.isArray(item.tags) ? item.tags : [];
   const isParodyAd = item.mediaKind === 'ad' || (!item.mediaKind && tags.some(t => /^(?:ad|advert|parody-ad|sponsored)$/i.test(t)));
   return { id:item.id, kind:pdf ? 'pdf' : isParodyAd ? 'ad' : 'meme',
-    label:pdf?'PDF / SPECIAL REPORT':isParodyAd?'':'VISUAL COMMENTARY',
+    label:pdf?'PDF / SPECIAL EDITION':isParodyAd?'':'VISUAL COMMENTARY',
     title:isParodyAd?'':item.title || '', description:isParodyAd?'':item.blurb || item.summary || '',
     image:item.image || (pdf?'images/pdf-placeholder.svg':''), href:item.pdf || item.url,
     alt:isParodyAd?'Advertisement artwork':item.title || 'Visual artwork', advertiser:isParodyAd ? String(item.advertiser || '').trim() : '',
@@ -2387,9 +2361,9 @@ async function loadGithubCatalog() {
   });
   content.articles = records.filter(item => item.mediaKind !== "ad");
   publicGalleries=records.filter(item=>item.type==='gallery').sort((a,b)=>String(b.published||'').localeCompare(String(a.published||'')));
-  const latestTextArticles = records.filter(item => item.type === 'article' && item.mediaKind !== 'ad' && !articleSections(item).includes('breaking'))
+  const latestTextArticles = records.filter(item => item.type === 'article' && item.mediaKind !== 'ad' && articleSections(item).includes('curiosities'))
     .sort((a,b) => String(b.published || b.date || '').localeCompare(String(a.published || a.date || '')))
-    .slice(0, 10).map(item => ({kind:'article', id:item.id, title:item.title, date:item.date || item.published || '',
+    .map(item => ({kind:'article', id:item.id, title:item.title, date:item.date || item.published || '',
       classification:item.classification || '', image:item.directory?.image || '', isCuriosity:articleSections(item).includes('curiosities'), isBreaking:articleSections(item).includes('breaking'),isPlay:articleSections(item).includes('play'),
       href:`#/article/${encodeURIComponent(item.id)}`}));
   const mediaTiles = records.filter(item => item.type === 'media' || item.type === 'pdf').map(manifestMediaToRail);
@@ -2772,11 +2746,11 @@ window.addEventListener('hashchange', () => render());
   new MutationObserver(decorateImages).observe(main,{childList:true,subtree:true});
   decorateImages();
 
-  // Image clicks in the Lower Register and sidebar open artwork; labels still navigate.
+  // Image clicks in the Lower Register and bottom ad strip open artwork; labels still navigate.
   function railImageClick(event) {
     const img = event.target.closest('img');
     if (!img || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    const item = img.closest('.dispatch-tile, .left-rail-ad-button');
+    const item = img.closest('.dispatch-tile');
     const title = item?.querySelector('strong')?.textContent?.trim() ||
       item?.getAttribute('aria-label') || img.alt || 'THE MEASURE / IMAGE';
     if (openImage(img.currentSrc || img.getAttribute('src'),title,'',img)) {
@@ -2785,7 +2759,7 @@ window.addEventListener('hashchange', () => render());
     }
   }
   document.getElementById('dispatch-track')?.addEventListener('click',railImageClick,true);
-  document.getElementById('left-rail-ad-button')?.addEventListener('click',railImageClick,true);
+  document.getElementById('bottom-ads-track')?.addEventListener('click',railImageClick,true);
   // Lower Register graphics and the existing advertiser gallery gain native-size access.
   const posterBar = poster?.querySelector('.poster-dialog-bar');
   if (posterBar && posterImage) {
@@ -2811,126 +2785,6 @@ window.addEventListener('hashchange', () => render());
   }
 })();
   </script>
-<script>
-/* Rev43 / The Oracle: published BREAKING + standalone seed dispatches.
-   Empty publication manifests must not suppress the wire. */
-(() => {
-  'use strict';
-  const ticker=document.getElementById('breakingTicker');
-  const loop=document.getElementById('breakingTickerLoop');
-  const COPY_PATH='resources/phi-labs-copy.json';
-  const WIRE_PATH='resources/breaking-wire.json';
-  const fallbackCopy=['Machine assisted. Human centric. Public Interest. Phi Labs.'];
-  let copyLines=fallbackCopy;
-  let currentItems=[];
-  let signature='';
-  let lastDisplayIds=[];
-  const isArticleRoute=() => /^#\/article\//.test(window.location.hash);
-  const escapeHtml=text=>String(text??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const dateOf=a=>String(a.published || a.date || a.createdAt || a.updatedAt || '');
-  const isBreaking=a=>a?.type==='article' &&
-    (a.section==='breaking' || (Array.isArray(a.sections)&&a.sections.includes('breaking')));
-  function shuffle(lines) {
-    const result=lines.slice();
-    for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
-    return result;
-  }
-  function updateVisibility() {
-    const visible=!isArticleRoute() && currentItems.length>0;
-    ticker.hidden=!visible;
-    document.body.classList.toggle('breaking-ticker-visible',visible);
-  }
-  function buildTicker() {
-    loop.replaceChildren();
-    if(!currentItems.length){updateVisibility();return;}
-    const ordered=shuffle(currentItems);
-    if (ordered.length > 1 && ordered.every((item,i)=>item.id===lastDisplayIds[i])) {
-      ordered.push(ordered.shift());
-    }
-    lastDisplayIds=ordered.map(item=>item.id);
-    const copy=shuffle(copyLines.length?copyLines:fallbackCopy);
-    const parts=[];
-    ordered.forEach((item,i)=>{
-      const href='#/article/'+encodeURIComponent(item.id);
-      parts.push(`<a class="breaking-ticker-headline" href="${href}"><strong>BREAKING:</strong> ${escapeHtml(item.title)}</a>`);
-      parts.push('<span class="breaking-ticker-separator" aria-hidden="true">✳</span>');
-      parts.push(`<span class="breaking-ticker-copy">${escapeHtml(copy[i % copy.length])}</span>`);
-      parts.push('<span class="breaking-ticker-separator" aria-hidden="true">◆</span>');
-    });
-    const segment=document.createElement('div');
-    segment.className='breaking-ticker-segment';segment.innerHTML=parts.join('');
-    const duplicate=segment.cloneNode(true);duplicate.setAttribute('aria-hidden','true');
-    duplicate.querySelectorAll('a').forEach(link=>{link.tabIndex=-1;});
-    loop.append(segment,duplicate);
-    loop.style.setProperty('--breaking-ticker-duration',`${Math.max(60,currentItems.length*14)}s`);
-    updateVisibility();
-  }
-  async function loadCopy() {
-    try {
-      const response=await fetch(COPY_PATH,{cache:'no-store'});
-      if(!response.ok)throw new Error('Copy catalog unavailable');
-      const catalog=await response.json();
-      if(catalog?.schema==='phi-labs.copy-lines.v1' && Array.isArray(catalog.lines)) {
-        const lines=catalog.lines.filter(s=>typeof s==='string' && s.trim()).map(s=>s.trim());
-        if(lines.length)copyLines=lines;
-      }
-    } catch(error) {console.warn('Breaking copy:',error.message);}
-  }
-  async function readManifest() {
-    try {
-      const response=await fetch('manifest.json',{cache:'no-store'});
-      if(!response.ok)throw new Error(`HTTP ${response.status}`);
-      const catalog=await response.json();
-      if(!Array.isArray(catalog.items))throw new Error('Invalid publication manifest');
-      return catalog.items.filter(isBreaking);
-    } catch(error) {console.warn('Breaking manifest:',error.message);return [];}
-  }
-  async function readWire() {
-    try {
-      const response=await fetch(WIRE_PATH,{cache:'no-store'});
-      if(!response.ok)throw new Error(`HTTP ${response.status}`);
-      const catalog=await response.json();
-      if(catalog?.schema!=='phi-labs.breaking-wire.v1' || !Array.isArray(catalog.items))throw new Error('Invalid wire catalog');
-      return catalog.items.filter(a=>a && /^oracle-[a-z0-9-]+$/.test(a.id) && typeof a.title==='string' && typeof a.body==='string')
-        .map(a=>({...a,type:'article',section:'breaking'}));
-    } catch(error) {console.warn('Breaking seed:',error.message);return [];}
-  }
-  async function refreshTicker() {
-    // Both inputs are independent: new SNIPE BREAKING articles join the six seed
-    // dispatches. Prefer published records when their IDs overlap.
-    const [published,seeds]=await Promise.all([readManifest(),readWire()]);
-    // The ticker refreshes independently of the SPA. Make newly published
-    // BREAKING records navigable without requiring a full page reload.
-    if (typeof content !== 'undefined' && Array.isArray(content.articles)) {
-      const known = new Set(content.articles.map(a=>a.id));
-      for (const article of published) {
-        if (!known.has(article.id) && typeof article.id === 'string') {
-          content.articles.push(article); known.add(article.id);
-        }
-      }
-    }
-    const seen=new Set();
-    const items=[...published,...seeds].filter(a=>typeof a.id==='string' && a.id && typeof a.title==='string' && a.title.trim())
-      .filter(a=>{if(seen.has(a.id))return false;seen.add(a.id);return true;})
-      .sort((a,b)=>dateOf(b).localeCompare(dateOf(a)) || String(a.id).localeCompare(String(b.id)))
-      .slice(0,15);
-    const next=JSON.stringify(items.map(a=>[a.id,a.title,dateOf(a)]));
-    if(next!==signature){signature=next;currentItems=items;buildTicker();}
-    else updateVisibility();
-  }
-  // Reorder the same 15 newest stories after each complete scroll, without
-  // interrupting a ticker cycle when its 3-minute manifest check is unchanged.
-  loop.addEventListener('animationiteration',event=>{
-    if(event.target===loop && !isArticleRoute() && currentItems.length>1)buildTicker();
-  });
-  window.addEventListener('hashchange',()=>{
-    updateVisibility();
-    if(!isArticleRoute())void refreshTicker();
-  });
-  (async()=>{await loadCopy();await refreshTicker();})();
-  window.setInterval(()=>{if(!isArticleRoute())void refreshTicker();},180000);
-})();
-</script>
   <script src="games/wire/wire.js" defer></script>
 </body>
 </html>
