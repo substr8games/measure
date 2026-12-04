@@ -1,0 +1,34 @@
+{
+  "schema": "phi-labs.media.v1",
+  "id": "we-are-pathetic-b51ffa9c",
+  "type": "media",
+  "mediaType": "image",
+  "mediaKind": "funny",
+  "title": "we are pathetic",
+  "summary": "yes. we are the one who is pathetic",
+  "blurb": "yes. we are the one who is pathetic",
+  "advertiser": "",
+  "galleryId": "",
+  "viewerImage": "",
+  "viewerCaption": "",
+  "tags": [
+    "irony"
+  ],
+  "section": "curiosities",
+  "sections": [
+    "curiosities"
+  ],
+  "date": "2026-12-04",
+  "published": "2026-12-04",
+  "url": "images/media/we-are-pathetic-b51ffa9c-72bcbf15df7e969c.png",
+  "image": "images/media/we-are-pathetic-b51ffa9c-72bcbf15df7e969c.png",
+  "pdf": "",
+  "file": "images/media/we-are-pathetic-b51ffa9c-72bcbf15df7e969c.png",
+  "originalFilename": "we-are-pathetic.png",
+  "mimeType": "image/png",
+  "directory": {
+    "style": "thumbnail",
+    "image": "images/media/we-are-pathetic-b51ffa9c-72bcbf15df7e969c.png"
+  },
+  "updatedAt": "2026-12-04T05:29:53.302Z"
+}
