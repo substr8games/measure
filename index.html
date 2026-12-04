@@ -1450,6 +1450,40 @@ img { filter: drop-shadow(var(--tm-shadow-image)); }
   body,body * { text-shadow:none!important;box-shadow:none!important; }
   body img { filter:none!important; }
 }
+
+/* Publication cards: fixed copy geometry; independent hero motion. */
+.article-list {
+  gap: 4px;
+  background-color: transparent;
+  box-shadow: none;
+}
+.article-row, .article-row:hover, .article-row:focus-visible {
+  border: 1px dashed var(--gold);
+  padding-left: 8px;
+  padding-right: 0;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.article-row {
+  background-color: var(--tm-surface);
+  box-shadow: var(--tm-shadow-panel);
+}
+.article-row:hover, .article-row:focus-visible {
+  background-color: var(--background-raised);
+}
+.article-row .row-copy {
+  min-width: 0;
+}
+.article-row .row-cover {
+  transform: translateX(0);
+  transition: transform .15s ease;
+}
+.article-row:hover .row-cover, .article-row:focus-visible .row-cover {
+  transform: translateX(4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-row, .article-row .row-cover { transition: none; }
+  .article-row:hover .row-cover, .article-row:focus-visible .row-cover { transform: none; }
+}
   </style>
 </head>
 <body>
