@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1320" viewBox="0 0 1000 1320" role="img" font-family="DejaVu Sans, Arial, sans-serif">
+<text x="16.00" y="32.00" font-size="27" font-weight="700" text-anchor="start" fill="#4c326e">Net agricultural assistance by state</text>
+<text x="16.00" y="60.00" font-size="16" font-weight="400" text-anchor="start" fill="#62586a">2025 · agricultural subsidies only · modeled dollars per resident</text>
+<rect x="16.000" y="74.000" width="16.000" height="16.000" fill="#7955a5"/>
+<text x="39.00" y="87.00" font-size="16" font-weight="400" text-anchor="start" fill="#32283f">Net contributor</text>
+<rect x="245.000" y="74.000" width="16.000" height="16.000" fill="#d49441"/>
+<text x="268.00" y="87.00" font-size="16" font-weight="400" text-anchor="start" fill="#32283f">Net recipient</text>
+<line x1="205.00" y1="123.00" x2="205.00" y2="1251.00" stroke="#aaa1b0" stroke-width="1"/>
+<text x="205.00" y="113.00" font-size="15" font-weight="400" text-anchor="middle" fill="#62586a">−$2,500</text>
+<line x1="366.25" y1="123.00" x2="366.25" y2="1251.00" stroke="#aaa1b0" stroke-width="1"/>
+<text x="366.25" y="113.00" font-size="15" font-weight="400" text-anchor="middle" fill="#62586a">−$1,250</text>
+<line x1="527.50" y1="123.00" x2="527.50" y2="1251.00" stroke="#32283f" stroke-width="1"/>
+<text x="527.50" y="113.00" font-size="15" font-weight="400" text-anchor="middle" fill="#62586a">$0</text>
+<line x1="688.75" y1="123.00" x2="688.75" y2="1251.00" stroke="#aaa1b0" stroke-width="1"/>
+<text x="688.75" y="113.00" font-size="15" font-weight="400" text-anchor="middle" fill="#62586a">+$1,250</text>
+<line x1="850.00" y1="123.00" x2="850.00" y2="1251.00" stroke="#aaa1b0" stroke-width="1"/>
+<text x="850.00" y="113.00" font-size="15" font-weight="400" text-anchor="middle" fill="#62586a">+$2,500</text>
+<text x="984.00" y="113.00" font-size="14" font-weight="700" text-anchor="end" fill="#32283f">PER RESIDENT</text>
+<text x="16.00" y="141.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Alabama</text>
+<rect x="527.500" y="129.000" width="0.735" height="14.000" fill="#d49441"/>
+<text x="984.00" y="141.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$6</text>
+<text x="16.00" y="163.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Alaska</text>
+<rect x="518.763" y="151.500" width="8.737" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="163.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$68</text>
+<text x="16.00" y="186.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Arizona</text>
+<rect x="521.410" y="174.000" width="6.090" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="186.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$47</text>
+<text x="16.00" y="208.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Arkansas</text>
+<rect x="527.500" y="196.500" width="15.535" height="14.000" fill="#d49441"/>
+<text x="984.00" y="208.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$120</text>
+<text x="16.00" y="231.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">California</text>
+<rect x="516.278" y="219.000" width="11.222" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="231.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$87</text>
+<text x="16.00" y="253.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Colorado</text>
+<rect x="525.587" y="241.500" width="1.913" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="253.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$15</text>
+<text x="16.00" y="276.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Connecticut</text>
+<rect x="510.784" y="264.000" width="16.716" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="276.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$130</text>
+<text x="16.00" y="298.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Delaware</text>
+<rect x="513.781" y="286.500" width="13.719" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="298.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$106</text>
+<text x="16.00" y="321.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Florida</text>
+<rect x="517.761" y="309.000" width="9.739" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="321.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$75</text>
+<text x="16.00" y="343.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Georgia</text>
+<rect x="527.500" y="331.500" width="0.366" height="14.000" fill="#d49441"/>
+<text x="984.00" y="343.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$3</text>
+<text x="16.00" y="366.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Hawaii</text>
+<rect x="522.238" y="354.000" width="5.262" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="366.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$41</text>
+<text x="16.00" y="388.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Idaho</text>
+<rect x="527.500" y="376.500" width="13.917" height="14.000" fill="#d49441"/>
+<text x="984.00" y="388.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$108</text>
+<text x="16.00" y="411.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Illinois</text>
+<rect x="527.500" y="399.000" width="3.623" height="14.000" fill="#d49441"/>
+<text x="984.00" y="411.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$28</text>
+<text x="16.00" y="433.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Indiana</text>
+<rect x="527.500" y="421.500" width="6.423" height="14.000" fill="#d49441"/>
+<text x="984.00" y="433.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$50</text>
+<text x="16.00" y="456.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Iowa</text>
+<rect x="527.500" y="444.000" width="95.057" height="14.000" fill="#d49441"/>
+<text x="984.00" y="456.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$737</text>
+<text x="16.00" y="478.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Kansas</text>
+<rect x="527.500" y="466.500" width="96.657" height="14.000" fill="#d49441"/>
+<text x="984.00" y="478.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$749</text>
+<text x="16.00" y="501.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Kentucky</text>
+<rect x="527.500" y="489.000" width="2.093" height="14.000" fill="#d49441"/>
+<text x="984.00" y="501.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$16</text>
+<text x="16.00" y="523.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Louisiana</text>
+<rect x="527.500" y="511.500" width="0.879" height="14.000" fill="#d49441"/>
+<text x="984.00" y="523.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$7</text>
+<text x="16.00" y="546.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Maine</text>
+<rect x="522.658" y="534.000" width="4.842" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="546.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$38</text>
+<text x="16.00" y="568.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Maryland</text>
+<rect x="517.214" y="556.500" width="10.286" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="568.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$80</text>
+<text x="16.00" y="591.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Massachusetts</text>
+<rect x="506.589" y="579.000" width="20.911" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="591.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$162</text>
+<text x="16.00" y="613.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Michigan</text>
+<rect x="525.079" y="601.500" width="2.421" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="613.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$19</text>
+<text x="16.00" y="636.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Minnesota</text>
+<rect x="527.500" y="624.000" width="38.381" height="14.000" fill="#d49441"/>
+<text x="984.00" y="636.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$298</text>
+<text x="16.00" y="658.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Mississippi</text>
+<rect x="527.500" y="646.500" width="16.794" height="14.000" fill="#d49441"/>
+<text x="984.00" y="658.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$130</text>
+<text x="16.00" y="681.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Missouri</text>
+<rect x="527.500" y="669.000" width="12.482" height="14.000" fill="#d49441"/>
+<text x="984.00" y="681.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$97</text>
+<text x="16.00" y="703.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Montana</text>
+<rect x="527.500" y="691.500" width="72.901" height="14.000" fill="#d49441"/>
+<text x="984.00" y="703.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$565</text>
+<text x="16.00" y="726.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Nebraska</text>
+<rect x="527.500" y="714.000" width="105.736" height="14.000" fill="#d49441"/>
+<text x="984.00" y="726.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$820</text>
+<text x="16.00" y="748.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Nevada</text>
+<rect x="521.161" y="736.500" width="6.339" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="748.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$49</text>
+<text x="16.00" y="771.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">New Hampshire</text>
+<rect x="517.147" y="759.000" width="10.353" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="771.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$80</text>
+<text x="16.00" y="793.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">New Jersey</text>
+<rect x="511.248" y="781.500" width="16.252" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="793.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$126</text>
+<text x="16.00" y="816.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">New Mexico</text>
+<rect x="527.500" y="804.000" width="9.072" height="14.000" fill="#d49441"/>
+<text x="984.00" y="816.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$70</text>
+<text x="16.00" y="838.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">New York</text>
+<rect x="511.439" y="826.500" width="16.061" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="838.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$125</text>
+<text x="16.00" y="861.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">North Carolina</text>
+<rect x="525.459" y="849.000" width="2.041" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="861.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$16</text>
+<text x="16.00" y="883.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">North Dakota</text>
+<rect x="527.500" y="871.500" width="322.084" height="14.000" fill="#d49441"/>
+<text x="984.00" y="883.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$2,497</text>
+<text x="16.00" y="906.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Ohio</text>
+<rect x="522.095" y="894.000" width="5.405" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="906.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$42</text>
+<text x="16.00" y="928.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Oklahoma</text>
+<rect x="527.500" y="916.500" width="20.376" height="14.000" fill="#d49441"/>
+<text x="984.00" y="928.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$158</text>
+<text x="16.00" y="951.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Oregon</text>
+<rect x="527.500" y="939.000" width="1.282" height="14.000" fill="#d49441"/>
+<text x="984.00" y="951.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$10</text>
+<text x="16.00" y="973.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Pennsylvania</text>
+<rect x="517.407" y="961.500" width="10.093" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="973.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$78</text>
+<text x="16.00" y="996.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Rhode Island</text>
+<rect x="514.435" y="984.000" width="13.065" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="996.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$101</text>
+<text x="16.00" y="1018.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">South Carolina</text>
+<rect x="526.313" y="1006.500" width="1.187" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="1018.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$9</text>
+<text x="16.00" y="1041.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">South Dakota</text>
+<rect x="527.500" y="1029.000" width="234.242" height="14.000" fill="#d49441"/>
+<text x="984.00" y="1041.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$1,816</text>
+<text x="16.00" y="1063.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Tennessee</text>
+<rect x="523.937" y="1051.500" width="3.563" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="1063.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$28</text>
+<text x="16.00" y="1086.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Texas</text>
+<rect x="527.258" y="1074.000" width="0.242" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="1086.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$2</text>
+<text x="16.00" y="1108.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Utah</text>
+<rect x="519.966" y="1096.500" width="7.534" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="1108.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$58</text>
+<text x="16.00" y="1131.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Vermont</text>
+<rect x="522.683" y="1119.000" width="4.817" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="1131.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$37</text>
+<text x="16.00" y="1153.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Virginia</text>
+<rect x="518.624" y="1141.500" width="8.876" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="1153.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$69</text>
+<text x="16.00" y="1176.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Washington</text>
+<rect x="521.100" y="1164.000" width="6.400" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="1176.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$50</text>
+<text x="16.00" y="1198.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">West Virginia</text>
+<rect x="526.066" y="1186.500" width="1.434" height="14.000" fill="#7955a5"/>
+<text x="984.00" y="1198.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">−$11</text>
+<text x="16.00" y="1221.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Wisconsin</text>
+<rect x="527.500" y="1209.000" width="6.007" height="14.000" fill="#d49441"/>
+<text x="984.00" y="1221.00" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$47</text>
+<text x="16.00" y="1243.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Wyoming</text>
+<rect x="527.500" y="1231.500" width="23.957" height="14.000" fill="#d49441"/>
+<text x="984.00" y="1243.50" font-size="16" font-weight="600" text-anchor="end" fill="#32283f">+$186</text>
+<line x1="16.00" y1="1259.00" x2="984.00" y2="1259.00" stroke="#aaa1b0" stroke-width="1"/>
+<text x="16.00" y="1280.00" font-size="15" font-weight="400" text-anchor="start" fill="#62586a">Net = recorded receipts − (state gross tax share × national program pool), divided by population.</text>
+<text x="16.00" y="1300.00" font-size="15" font-weight="400" text-anchor="start" fill="#62586a">Sources: KFF [5,7]; EWG [2]; population [8]. National gross collections: $5.314 trillion.</text>
+</svg>

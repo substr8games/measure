@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1320" viewBox="0 0 1000 1320" role="img" font-family="DejaVu Sans, Arial, sans-serif">
+<text x="16.00" y="32.00" font-size="27" font-weight="700" text-anchor="start" fill="#4c326e">SNAP and agricultural assistance by state</text>
+<text x="16.00" y="60.00" font-size="16" font-weight="400" text-anchor="start" fill="#62586a">2025 · dollars per resident · all 50 states</text>
+<rect x="16.000" y="74.000" width="16.000" height="16.000" fill="#7955a5"/>
+<text x="39.00" y="87.00" font-size="16" font-weight="400" text-anchor="start" fill="#32283f">SNAP</text>
+<rect x="155.000" y="74.000" width="16.000" height="16.000" fill="#d49441"/>
+<text x="178.00" y="87.00" font-size="16" font-weight="400" text-anchor="start" fill="#32283f">Agricultural subsidies</text>
+<line x1="205.00" y1="123.00" x2="205.00" y2="1251.00" stroke="#aaa1b0" stroke-width="1"/>
+<text x="205.00" y="113.00" font-size="15" font-weight="400" text-anchor="middle" fill="#62586a">$0</text>
+<line x1="326.25" y1="123.00" x2="326.25" y2="1251.00" stroke="#aaa1b0" stroke-width="1"/>
+<text x="326.25" y="113.00" font-size="15" font-weight="400" text-anchor="middle" fill="#62586a">$750</text>
+<line x1="447.50" y1="123.00" x2="447.50" y2="1251.00" stroke="#aaa1b0" stroke-width="1"/>
+<text x="447.50" y="113.00" font-size="15" font-weight="400" text-anchor="middle" fill="#62586a">$1,500</text>
+<line x1="568.75" y1="123.00" x2="568.75" y2="1251.00" stroke="#aaa1b0" stroke-width="1"/>
+<text x="568.75" y="113.00" font-size="15" font-weight="400" text-anchor="middle" fill="#62586a">$2,250</text>
+<line x1="690.00" y1="123.00" x2="690.00" y2="1251.00" stroke="#aaa1b0" stroke-width="1"/>
+<text x="690.00" y="113.00" font-size="15" font-weight="400" text-anchor="middle" fill="#62586a">$3,000</text>
+<text x="785.00" y="113.00" font-size="14" font-weight="700" text-anchor="end" fill="#7955a5">SNAP</text>
+<text x="880.00" y="113.00" font-size="14" font-weight="700" text-anchor="end" fill="#9b5e25">FARM</text>
+<text x="984.00" y="113.00" font-size="14" font-weight="700" text-anchor="end" fill="#32283f">TOTAL</text>
+<text x="16.00" y="141.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Alabama</text>
+<rect x="205.000" y="129.000" width="53.856" height="14.000" fill="#7955a5"/>
+<rect x="258.856" y="129.000" width="9.000" height="14.000" fill="#d49441"/>
+<text x="785.00" y="141.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$333</text>
+<text x="880.00" y="141.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$56</text>
+<text x="984.00" y="141.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$389</text>
+<text x="16.00" y="163.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Alaska</text>
+<rect x="205.000" y="151.500" width="54.091" height="14.000" fill="#7955a5"/>
+<rect x="259.091" y="151.500" width="0.415" height="14.000" fill="#d49441"/>
+<text x="785.00" y="163.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$335</text>
+<text x="880.00" y="163.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$3</text>
+<text x="984.00" y="163.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$337</text>
+<text x="16.00" y="186.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Arizona</text>
+<rect x="205.000" y="174.000" width="41.478" height="14.000" fill="#7955a5"/>
+<rect x="246.478" y="174.000" width="3.733" height="14.000" fill="#d49441"/>
+<text x="785.00" y="186.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$257</text>
+<text x="880.00" y="186.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$23</text>
+<text x="984.00" y="186.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$280</text>
+<text x="16.00" y="208.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Arkansas</text>
+<rect x="205.000" y="196.500" width="26.300" height="14.000" fill="#7955a5"/>
+<rect x="231.300" y="196.500" width="33.767" height="14.000" fill="#d49441"/>
+<text x="785.00" y="208.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$163</text>
+<text x="880.00" y="208.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$209</text>
+<text x="984.00" y="208.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$372</text>
+<text x="16.00" y="231.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">California</text>
+<rect x="205.000" y="219.000" width="51.562" height="14.000" fill="#7955a5"/>
+<rect x="256.562" y="219.000" width="6.592" height="14.000" fill="#d49441"/>
+<text x="785.00" y="231.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$319</text>
+<text x="880.00" y="231.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$41</text>
+<text x="984.00" y="231.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$360</text>
+<text x="16.00" y="253.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Colorado</text>
+<rect x="205.000" y="241.500" width="38.185" height="14.000" fill="#7955a5"/>
+<rect x="243.185" y="241.500" width="14.646" height="14.000" fill="#d49441"/>
+<text x="785.00" y="253.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$236</text>
+<text x="880.00" y="253.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$91</text>
+<text x="984.00" y="253.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$327</text>
+<text x="16.00" y="276.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Connecticut</text>
+<rect x="205.000" y="264.000" width="37.251" height="14.000" fill="#7955a5"/>
+<rect x="242.251" y="264.000" width="0.821" height="14.000" fill="#d49441"/>
+<text x="785.00" y="276.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$230</text>
+<text x="880.00" y="276.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$5</text>
+<text x="984.00" y="276.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$235</text>
+<text x="16.00" y="298.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Delaware</text>
+<rect x="205.000" y="286.500" width="39.717" height="14.000" fill="#7955a5"/>
+<rect x="244.717" y="286.500" width="5.043" height="14.000" fill="#d49441"/>
+<text x="785.00" y="298.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$246</text>
+<text x="880.00" y="298.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$31</text>
+<text x="984.00" y="298.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$277</text>
+<text x="16.00" y="321.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Florida</text>
+<rect x="205.000" y="309.000" width="41.918" height="14.000" fill="#7955a5"/>
+<rect x="246.918" y="309.000" width="3.975" height="14.000" fill="#d49441"/>
+<text x="785.00" y="321.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$259</text>
+<text x="880.00" y="321.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$25</text>
+<text x="984.00" y="321.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$284</text>
+<text x="16.00" y="343.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Georgia</text>
+<rect x="205.000" y="331.500" width="50.228" height="14.000" fill="#7955a5"/>
+<rect x="255.228" y="331.500" width="14.072" height="14.000" fill="#d49441"/>
+<text x="785.00" y="343.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$311</text>
+<text x="880.00" y="343.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$87</text>
+<text x="984.00" y="343.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$398</text>
+<text x="16.00" y="366.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Hawaii</text>
+<rect x="205.000" y="354.000" width="77.510" height="14.000" fill="#7955a5"/>
+<rect x="282.510" y="354.000" width="2.644" height="14.000" fill="#d49441"/>
+<text x="785.00" y="366.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$479</text>
+<text x="880.00" y="366.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$16</text>
+<text x="984.00" y="366.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$496</text>
+<text x="16.00" y="388.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Idaho</text>
+<rect x="205.000" y="376.500" width="22.813" height="14.000" fill="#7955a5"/>
+<rect x="227.813" y="376.500" width="27.089" height="14.000" fill="#d49441"/>
+<text x="785.00" y="388.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$141</text>
+<text x="880.00" y="388.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$168</text>
+<text x="984.00" y="388.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$309</text>
+<text x="16.00" y="411.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Illinois</text>
+<rect x="205.000" y="399.000" width="56.636" height="14.000" fill="#7955a5"/>
+<rect x="261.636" y="399.000" width="23.526" height="14.000" fill="#d49441"/>
+<text x="785.00" y="411.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$350</text>
+<text x="880.00" y="411.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$146</text>
+<text x="984.00" y="411.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$496</text>
+<text x="16.00" y="433.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Indiana</text>
+<rect x="205.000" y="421.500" width="32.258" height="14.000" fill="#7955a5"/>
+<rect x="237.258" y="421.500" width="20.623" height="14.000" fill="#d49441"/>
+<text x="785.00" y="433.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$200</text>
+<text x="880.00" y="433.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$128</text>
+<text x="984.00" y="433.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$327</text>
+<text x="16.00" y="456.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Iowa</text>
+<rect x="205.000" y="444.000" width="27.009" height="14.000" fill="#7955a5"/>
+<rect x="232.009" y="444.000" width="131.157" height="14.000" fill="#d49441"/>
+<text x="785.00" y="456.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$167</text>
+<text x="880.00" y="456.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$811</text>
+<text x="984.00" y="456.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$978</text>
+<text x="16.00" y="478.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Kansas</text>
+<rect x="205.000" y="466.500" width="21.726" height="14.000" fill="#7955a5"/>
+<rect x="226.726" y="466.500" width="133.037" height="14.000" fill="#d49441"/>
+<text x="785.00" y="478.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$134</text>
+<text x="880.00" y="478.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$823</text>
+<text x="984.00" y="478.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$957</text>
+<text x="16.00" y="501.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Kentucky</text>
+<rect x="205.000" y="489.000" width="44.609" height="14.000" fill="#7955a5"/>
+<rect x="249.609" y="489.000" width="15.049" height="14.000" fill="#d49441"/>
+<text x="785.00" y="501.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$276</text>
+<text x="880.00" y="501.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$93</text>
+<text x="984.00" y="501.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$369</text>
+<text x="16.00" y="523.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Louisiana</text>
+<rect x="205.000" y="511.500" width="64.438" height="14.000" fill="#7955a5"/>
+<rect x="269.438" y="511.500" width="14.425" height="14.000" fill="#d49441"/>
+<text x="785.00" y="523.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$399</text>
+<text x="880.00" y="523.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$89</text>
+<text x="984.00" y="523.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$488</text>
+<text x="16.00" y="546.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Maine</text>
+<rect x="205.000" y="534.000" width="39.796" height="14.000" fill="#7955a5"/>
+<rect x="244.796" y="534.000" width="3.833" height="14.000" fill="#d49441"/>
+<text x="785.00" y="546.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$246</text>
+<text x="880.00" y="546.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$24</text>
+<text x="984.00" y="546.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$270</text>
+<text x="16.00" y="568.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Maryland</text>
+<rect x="205.000" y="556.500" width="38.044" height="14.000" fill="#7955a5"/>
+<rect x="243.044" y="556.500" width="3.091" height="14.000" fill="#d49441"/>
+<text x="785.00" y="568.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$235</text>
+<text x="880.00" y="568.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$19</text>
+<text x="984.00" y="568.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$254</text>
+<text x="16.00" y="591.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Massachusetts</text>
+<rect x="205.000" y="579.000" width="59.128" height="14.000" fill="#7955a5"/>
+<rect x="264.128" y="579.000" width="0.441" height="14.000" fill="#d49441"/>
+<text x="785.00" y="591.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$366</text>
+<text x="880.00" y="591.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$3</text>
+<text x="984.00" y="591.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$368</text>
+<text x="16.00" y="613.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Michigan</text>
+<rect x="205.000" y="601.500" width="49.888" height="14.000" fill="#7955a5"/>
+<rect x="254.888" y="601.500" width="8.687" height="14.000" fill="#d49441"/>
+<text x="785.00" y="613.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$309</text>
+<text x="880.00" y="613.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$54</text>
+<text x="984.00" y="613.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$362</text>
+<text x="16.00" y="636.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Minnesota</text>
+<rect x="205.000" y="624.000" width="23.993" height="14.000" fill="#7955a5"/>
+<rect x="228.993" y="624.000" width="71.066" height="14.000" fill="#d49441"/>
+<text x="785.00" y="636.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$148</text>
+<text x="880.00" y="636.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$440</text>
+<text x="984.00" y="636.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$588</text>
+<text x="16.00" y="658.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Mississippi</text>
+<rect x="205.000" y="646.500" width="43.066" height="14.000" fill="#7955a5"/>
+<rect x="248.066" y="646.500" width="26.848" height="14.000" fill="#d49441"/>
+<text x="785.00" y="658.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$266</text>
+<text x="880.00" y="658.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$166</text>
+<text x="984.00" y="658.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$432</text>
+<text x="16.00" y="681.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Missouri</text>
+<rect x="205.000" y="669.000" width="40.332" height="14.000" fill="#7955a5"/>
+<rect x="245.332" y="669.000" width="31.700" height="14.000" fill="#d49441"/>
+<text x="785.00" y="681.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$249</text>
+<text x="880.00" y="681.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$196</text>
+<text x="984.00" y="681.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$446</text>
+<text x="16.00" y="703.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Montana</text>
+<rect x="205.000" y="691.500" width="23.223" height="14.000" fill="#7955a5"/>
+<rect x="228.223" y="691.500" width="105.223" height="14.000" fill="#d49441"/>
+<text x="785.00" y="703.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$144</text>
+<text x="880.00" y="703.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$651</text>
+<text x="984.00" y="703.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$795</text>
+<text x="16.00" y="726.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Nebraska</text>
+<rect x="205.000" y="714.000" width="26.297" height="14.000" fill="#7955a5"/>
+<rect x="231.297" y="714.000" width="155.719" height="14.000" fill="#d49441"/>
+<text x="785.00" y="726.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$163</text>
+<text x="880.00" y="726.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$963</text>
+<text x="984.00" y="726.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$1,126</text>
+<text x="16.00" y="748.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Nevada</text>
+<rect x="205.000" y="736.500" width="50.010" height="14.000" fill="#7955a5"/>
+<rect x="255.010" y="736.500" width="4.576" height="14.000" fill="#d49441"/>
+<text x="785.00" y="748.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$309</text>
+<text x="880.00" y="748.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$28</text>
+<text x="984.00" y="748.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$338</text>
+<text x="16.00" y="771.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">New Hampshire</text>
+<rect x="205.000" y="759.000" width="17.515" height="14.000" fill="#7955a5"/>
+<rect x="222.515" y="759.000" width="0.433" height="14.000" fill="#d49441"/>
+<text x="785.00" y="771.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$108</text>
+<text x="880.00" y="771.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$3</text>
+<text x="984.00" y="771.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$111</text>
+<text x="16.00" y="793.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">New Jersey</text>
+<rect x="205.000" y="781.500" width="32.705" height="14.000" fill="#7955a5"/>
+<rect x="237.705" y="781.500" width="0.967" height="14.000" fill="#d49441"/>
+<text x="785.00" y="793.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$202</text>
+<text x="880.00" y="793.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$6</text>
+<text x="984.00" y="793.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$208</text>
+<text x="16.00" y="816.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">New Mexico</text>
+<rect x="205.000" y="804.000" width="75.774" height="14.000" fill="#7955a5"/>
+<rect x="280.774" y="804.000" width="18.304" height="14.000" fill="#d49441"/>
+<text x="785.00" y="816.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$469</text>
+<text x="880.00" y="816.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$113</text>
+<text x="984.00" y="816.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$582</text>
+<text x="16.00" y="838.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">New York</text>
+<rect x="205.000" y="826.500" width="62.129" height="14.000" fill="#7955a5"/>
+<rect x="267.129" y="826.500" width="1.681" height="14.000" fill="#d49441"/>
+<text x="785.00" y="838.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$384</text>
+<text x="880.00" y="838.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$10</text>
+<text x="984.00" y="838.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$395</text>
+<text x="16.00" y="861.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">North Carolina</text>
+<rect x="205.000" y="849.000" width="44.312" height="14.000" fill="#7955a5"/>
+<rect x="249.312" y="849.000" width="9.553" height="14.000" fill="#d49441"/>
+<text x="785.00" y="861.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$274</text>
+<text x="880.00" y="861.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$59</text>
+<text x="984.00" y="861.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$333</text>
+<text x="16.00" y="883.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">North Dakota</text>
+<rect x="205.000" y="871.500" width="26.121" height="14.000" fill="#7955a5"/>
+<rect x="231.121" y="871.500" width="417.289" height="14.000" fill="#d49441"/>
+<text x="785.00" y="883.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$162</text>
+<text x="880.00" y="883.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$2,581</text>
+<text x="984.00" y="883.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$2,743</text>
+<text x="16.00" y="906.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Ohio</text>
+<rect x="205.000" y="894.000" width="43.635" height="14.000" fill="#7955a5"/>
+<rect x="248.635" y="894.000" width="11.957" height="14.000" fill="#d49441"/>
+<text x="785.00" y="906.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$270</text>
+<text x="880.00" y="906.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$74</text>
+<text x="984.00" y="906.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$344</text>
+<text x="16.00" y="928.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Oklahoma</text>
+<rect x="205.000" y="916.500" width="61.570" height="14.000" fill="#7955a5"/>
+<rect x="266.570" y="916.500" width="35.604" height="14.000" fill="#d49441"/>
+<text x="785.00" y="928.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$381</text>
+<text x="880.00" y="928.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$220</text>
+<text x="984.00" y="928.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$601</text>
+<text x="16.00" y="951.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Oregon</text>
+<rect x="205.000" y="939.000" width="63.726" height="14.000" fill="#7955a5"/>
+<rect x="268.726" y="939.000" width="12.902" height="14.000" fill="#d49441"/>
+<text x="785.00" y="951.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$394</text>
+<text x="880.00" y="951.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$80</text>
+<text x="984.00" y="951.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$474</text>
+<text x="16.00" y="973.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Pennsylvania</text>
+<rect x="205.000" y="961.500" width="52.559" height="14.000" fill="#7955a5"/>
+<rect x="257.559" y="961.500" width="2.691" height="14.000" fill="#d49441"/>
+<text x="785.00" y="973.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$325</text>
+<text x="880.00" y="973.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$17</text>
+<text x="984.00" y="973.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$342</text>
+<text x="16.00" y="996.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Rhode Island</text>
+<rect x="205.000" y="984.000" width="49.586" height="14.000" fill="#7955a5"/>
+<rect x="254.586" y="984.000" width="0.521" height="14.000" fill="#d49441"/>
+<text x="785.00" y="996.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$307</text>
+<text x="880.00" y="996.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$3</text>
+<text x="984.00" y="996.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$310</text>
+<text x="16.00" y="1018.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">South Carolina</text>
+<rect x="205.000" y="1006.500" width="41.029" height="14.000" fill="#7955a5"/>
+<rect x="246.029" y="1006.500" width="6.992" height="14.000" fill="#d49441"/>
+<text x="785.00" y="1018.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$254</text>
+<text x="880.00" y="1018.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$43</text>
+<text x="984.00" y="1018.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$297</text>
+<text x="16.00" y="1041.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">South Dakota</text>
+<rect x="205.000" y="1029.000" width="30.950" height="14.000" fill="#7955a5"/>
+<rect x="235.950" y="1029.000" width="309.897" height="14.000" fill="#d49441"/>
+<text x="785.00" y="1041.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$191</text>
+<text x="880.00" y="1041.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$1,917</text>
+<text x="984.00" y="1041.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$2,108</text>
+<text x="16.00" y="1063.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Tennessee</text>
+<rect x="205.000" y="1051.500" width="37.781" height="14.000" fill="#7955a5"/>
+<rect x="242.781" y="1051.500" width="9.210" height="14.000" fill="#d49441"/>
+<text x="785.00" y="1063.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$234</text>
+<text x="880.00" y="1063.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$57</text>
+<text x="984.00" y="1063.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$291</text>
+<text x="16.00" y="1086.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Texas</text>
+<rect x="205.000" y="1074.000" width="38.530" height="14.000" fill="#7955a5"/>
+<rect x="243.530" y="1074.000" width="15.733" height="14.000" fill="#d49441"/>
+<text x="785.00" y="1086.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$238</text>
+<text x="880.00" y="1086.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$97</text>
+<text x="984.00" y="1086.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$336</text>
+<text x="16.00" y="1108.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Utah</text>
+<rect x="205.000" y="1096.500" width="18.666" height="14.000" fill="#7955a5"/>
+<rect x="223.666" y="1096.500" width="3.447" height="14.000" fill="#d49441"/>
+<text x="785.00" y="1108.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$115</text>
+<text x="880.00" y="1108.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$21</text>
+<text x="984.00" y="1108.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$137</text>
+<text x="16.00" y="1131.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Vermont</text>
+<rect x="205.000" y="1119.000" width="37.589" height="14.000" fill="#7955a5"/>
+<rect x="242.589" y="1119.000" width="4.576" height="14.000" fill="#d49441"/>
+<text x="785.00" y="1131.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$233</text>
+<text x="880.00" y="1131.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$28</text>
+<text x="984.00" y="1131.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$261</text>
+<text x="16.00" y="1153.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Virginia</text>
+<rect x="205.000" y="1141.500" width="32.289" height="14.000" fill="#7955a5"/>
+<rect x="237.289" y="1141.500" width="3.917" height="14.000" fill="#d49441"/>
+<text x="785.00" y="1153.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$200</text>
+<text x="880.00" y="1153.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$24</text>
+<text x="984.00" y="1153.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$224</text>
+<text x="16.00" y="1176.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Washington</text>
+<rect x="205.000" y="1164.000" width="40.458" height="14.000" fill="#7955a5"/>
+<rect x="245.458" y="1164.000" width="14.816" height="14.000" fill="#d49441"/>
+<text x="785.00" y="1176.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$250</text>
+<text x="880.00" y="1176.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$92</text>
+<text x="984.00" y="1176.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$342</text>
+<text x="16.00" y="1198.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">West Virginia</text>
+<rect x="205.000" y="1186.500" width="51.089" height="14.000" fill="#7955a5"/>
+<rect x="256.089" y="1186.500" width="3.812" height="14.000" fill="#d49441"/>
+<text x="785.00" y="1198.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$316</text>
+<text x="880.00" y="1198.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$24</text>
+<text x="984.00" y="1198.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$340</text>
+<text x="16.00" y="1221.00" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Wisconsin</text>
+<rect x="205.000" y="1209.000" width="36.835" height="14.000" fill="#7955a5"/>
+<rect x="241.835" y="1209.000" width="21.088" height="14.000" fill="#d49441"/>
+<text x="785.00" y="1221.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$228</text>
+<text x="880.00" y="1221.00" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$130</text>
+<text x="984.00" y="1221.00" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$358</text>
+<text x="16.00" y="1243.50" font-size="16" font-weight="600" text-anchor="start" fill="#32283f">Wyoming</text>
+<rect x="205.000" y="1231.500" width="16.568" height="14.000" fill="#7955a5"/>
+<rect x="221.568" y="1231.500" width="45.462" height="14.000" fill="#d49441"/>
+<text x="785.00" y="1243.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$102</text>
+<text x="880.00" y="1243.50" font-size="16" font-weight="400" text-anchor="end" fill="#32283f">$281</text>
+<text x="984.00" y="1243.50" font-size="16" font-weight="700" text-anchor="end" fill="#32283f">$384</text>
+<line x1="16.00" y1="1259.00" x2="984.00" y2="1259.00" stroke="#aaa1b0" stroke-width="1"/>
+<text x="16.00" y="1280.00" font-size="15" font-weight="400" text-anchor="start" fill="#62586a">Sources: KFF FY2025 SNAP [7]; EWG calendar-year farm subsidies [2]; population [8].</text>
+</svg>

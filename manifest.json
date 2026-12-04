@@ -1,7 +1,7 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-04T07:42:59.511Z",
+  "updatedAt": "2026-12-04T08:50:36.960Z",
   "items": [
     {
       "schema": "phi-labs.media.v1",
@@ -72,6 +72,39 @@
         "image": "images/media/we-are-pathetic-b51ffa9c-72bcbf15df7e969c.png"
       },
       "updatedAt": "2026-12-04T05:29:53.302Z"
+    },
+    {
+      "id": "an-honest-treatment-of-the-modern-welfare-state",
+      "type": "article",
+      "title": "An Honest Treatment of the Modern Welfare State",
+      "subtitle": "Where economic value is produced, who finances public assistance, and who receives it.",
+      "summary": "Public economic assistance is a familiar feature of American life. It pays for food, housing and medical care. It also protects agricultural revenue, subsidizes insurance premiums, finances business development and reduces the tax obligations of profitable enterprises. These functions belong in the same examination of the welfare state.",
+      "section": "humanities",
+      "sections": [
+        "humanities"
+      ],
+      "tags": [
+        "welfare",
+        "economics",
+        "gratitude",
+        "california",
+        "conservative"
+      ],
+      "doi": "",
+      "author": "Phi Labs Investigates",
+      "published": "2026-12-03",
+      "date": "2026-12-03",
+      "updatedAt": "2026-12-04T08:50:29.714Z",
+      "readingMinutes": 11,
+      "classification": "investigation",
+      "content": "articles/an-honest-treatment-of-the-modern-welfare-state.json",
+      "url": "#/article/an-honest-treatment-of-the-modern-welfare-state",
+      "pdf": "",
+      "attachments": [],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/an-honest-treatment-of-the-modern-welfare-state/corn-convoy-med-1x-f1d1d0f7-.png"
+      }
     },
     {
       "id": "phi-labs-nominates-project-manager-atla-for-supreme-leader-in-apparent-act-of-ad",
