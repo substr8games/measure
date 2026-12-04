@@ -16,7 +16,7 @@
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let ready=null,api='',mode='practice',puzzle={...SAMPLE},token='',state=null,waiting=false,muted=true;
   let previousFocus=null,previousBodyOverflow='',previousDocOverflow='',clockJob=0,bursts=0,settleTimer=0,drag=null,helpReturn=null;
-  let observer=null,fx=null,pendingDrag=null,strings={game:{}};
+  let observer=null,fx=null,pendingDrag=null,strings={game:{"leaderboard_title":"DAILY LEADERBOARD","leaderboard_unlisted":"YOUR TIME WAS NOT SUBMITTED","leaderboard_no_scores":"No public times recorded yet.","leaderboard_handle_error":"Choose a valid investigator alias.","leaderboard_opt_in":"Submit my time to the public leaderboard","leaderboard_handle":"Investigator alias","leaderboard_handle_hint":"Random alias, not your real name.","leaderboard_reroll":"REROLL"}};
   const out=(message,error=false)=>{const el=$('boardTip');if(el){el.textContent=String(message);el.classList.toggle('wire-error',error);}};
   const getStr=(key,vars={})=>{
     let value=strings;for(const part of key.split('.'))value=value?.[part];
@@ -371,7 +371,7 @@
   }
   function helpOpen(){helpReturn=root.activeElement;$('helpLayer').hidden=false;$('helpClose').focus();}
   function helpClose(){if($('helpLayer').hidden)return;$('helpLayer').hidden=true;helpReturn?.focus({preventScroll:true});}
-  function close(){helpClose();closeArchive();if(dialog.open)dialog.close();}
+  function close(){if($('helpLayer'))helpClose();if($('wireArchiveLayer'))closeArchive();if(dialog.open)dialog.close();}
   function onClose(){
     clearInterval(clockJob);clockJob=0;fx?.reset();clearTimeout(bursts);clearTimeout(settleTimer);
     document.body.classList.remove('measure-wire-active');
@@ -379,10 +379,14 @@
     if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});
   }
   async function mount(){
-    const fragment=await fetch(BASE+'wire.html').then(r=>{if(!r.ok)throw new Error('Game markup unavailable');return r.text();});
+    const fragment=await fetch(BASE+'wire.html',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Game markup unavailable');return r.text();});
     const style=document.createElement('link');style.rel='stylesheet';style.href=BASE+'wire.css';root.append(style);
     const surface=document.createElement('div');surface.innerHTML=fragment;while(surface.firstChild)root.append(surface.firstChild);
-    try{strings=await fetch(BASE+'resources/strings.json',{cache:'no-store'}).then(r=>r.ok?r.json():strings);}catch{}
+    // Older cached templates may lack the leaderboard controls.
+    if(!$('wireOptInPanel'))$('beginButton').insertAdjacentHTML('beforebegin',"<div id=\"wireOptInPanel\" hidden style=\"width:100%;max-width:420px;margin:10px auto;color:var(--ink);font-size:12px;text-align:left\"><label style=\"display:flex;align-items:center;gap:8px;cursor:pointer\"><input type=\"checkbox\" id=\"wireOptIn\"><span id=\"wireOptInLabel\">Submit my time to the public leaderboard</span></label><div id=\"wireHandleWrap\" hidden style=\"padding:9px 0\"><div id=\"wireHandleLabel\" style=\"color:var(--gold)\">Investigator alias</div><div style=\"display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0\"><strong id=\"wireHandleValue\"></strong><button type=\"button\" id=\"wireHandleReroll\" class=\"icon-button\">REROLL</button></div><small id=\"wireHandleHint\">Random alias, not your real name.</small></div></div><p id=\"wireOptStatus\" class=\"wire-error\" role=\"status\" hidden style=\"font-size:12px;max-width:420px;margin:6px auto\"></p>");
+    const required=['wireOptInPanel','wireOptIn','wireOptInLabel','wireHandleWrap','wireHandleLabel','wireHandleValue','wireHandleReroll','wireHandleHint','wireOptStatus'];
+    const missing=required.filter(id=>!$(id));if(missing.length)throw Error('Incomplete Wire controls: '+missing.join(', '));
+    try{const loaded=await fetch(BASE+'resources/strings.json',{cache:'no-store'}).then(r=>r.ok?r.json():{});strings={...loaded,game:{...strings.game,...loaded.game}};}catch{}
     fx=createEffects();
     $('wireOptInLabel').textContent=getStr('game.leaderboard_opt_in');$('wireHandleLabel').textContent=getStr('game.leaderboard_handle');$('wireHandleHint').textContent=getStr('game.leaderboard_handle_hint');$('wireHandleReroll').textContent=getStr('game.leaderboard_reroll');
     controlValue($('wireHandleValue'),savedHandle());
@@ -413,11 +417,22 @@
     previousFocus=trigger||document.activeElement;
     previousBodyOverflow=document.body.style.overflow;previousDocOverflow=document.documentElement.style.overflow;
     document.body.classList.add('measure-wire-active');document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden';
-    try{dialog.showModal();if(!ready)ready=mount();await ready;await configure();
-      const restored=await resume();if(restored===false)presentIntro();
+    try{dialog.showModal();if(!ready)ready=mount();await ready;if(!dialog.open)return;await configure();if(!dialog.open)return;
+      const restored=await resume();if(!dialog.open)return;if(restored===false)presentIntro();
       else if(restored==='unavailable'){$('welcomeLayer').hidden=false;$('beginButton').disabled=true;$('practiceButton').hidden=false;}
       $('wireClose').focus({preventScroll:true});fx?.resize();requestAnimationFrame(drawWire);
-    }catch(err){console.error('THE WIRE modal failed',err);close();}
+    }catch(err){
+      console.error('THE WIRE modal failed',err);
+      if(!dialog.open)return;
+      // Keep the failure visible rather than silently dismissing the dialog.
+      const notice=document.createElement('div');notice.setAttribute('role','alert');
+      notice.style.cssText='position:absolute;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#0c1018;color:#e5e9ee;text-align:center;font:15px system-ui';
+      const heading=document.createElement('strong');heading.textContent='THE WIRE / LOAD FAILED';
+      const detail=document.createElement('p');detail.textContent=String(err?.message||err);
+      const retry=document.createElement('button');retry.type='button';retry.textContent='RELOAD PAGE';retry.onclick=()=>window.location.reload();
+      const dismiss=document.createElement('button');dismiss.type='button';dismiss.textContent='CLOSE';dismiss.onclick=close;
+      notice.append(heading,detail,retry,dismiss);root.append(notice);retry.focus();
+    }
   }
   dialog.addEventListener('cancel',e=>{if($('helpLayer')&&!$('helpLayer').hidden){e.preventDefault();helpClose();}else if($('wireArchiveLayer')&&!$('wireArchiveLayer').hidden){e.preventDefault();closeArchive();}});
   dialog.addEventListener('close',onClose);
