@@ -1413,6 +1413,43 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 
 @media(prefers-reduced-motion:reduce){.tm-hive-workspace,.tm-hive-index-body,.tm-hive-module,.tm-hive-control,.tm-hive-index tr{animation:none!important;transition:none!important}}
 @media print{.tm-hive-open .tm-hive-workspace{display:block;height:auto;width:100%;max-width:none}.tm-hive-open .reading-column{height:auto;overflow:visible;border:0;padding:0}.tm-hive-panel,.tm-hive-index{display:none!important}}
+
+/* Surface depth: shared Measure / Hivemind treatment. */
+:root {
+  --background: #303f4c;
+  --background-deep: rgba(22, 32, 43, .88);
+  --background-raised: rgba(51, 67, 81, .78);
+  --tm-surface: rgba(29, 41, 52, .56);
+  --tm-shadow-text: 1px 2px 3px rgba(0,0,0,.72);
+  --tm-shadow-heading: 1px 3px 5px rgba(0,0,0,.76);
+  --tm-shadow-panel: 0 4px 8px rgba(0,0,0,.32), 0 9px 20px rgba(0,0,0,.27);
+  --tm-shadow-image: 2px 4px 5px rgba(0,0,0,.55);
+}
+body {
+  background-color: #0a1220;
+  background-image:
+    linear-gradient(rgba(6,12,19,.68),rgba(6,12,19,.76)),
+    url("images/the-measure-background.png");
+  text-shadow: var(--tm-shadow-text);
+}
+button,input,select,textarea { text-shadow: var(--tm-shadow-text); }
+:is(h1,h2,h3,h4,h5,h6,.brand-wordmark,.rail-topline,.section-bar a) { text-shadow: var(--tm-shadow-heading); }
+img { filter: drop-shadow(var(--tm-shadow-image)); }
+:is(.section-bar,.right-rail,.left-rail-info,.article-toc,.article-content,.article-list,.hero,.special-feature,.series-card,.series-installment,.dispatch-section,.dispatch-tile,.gallery-public-card,.article-inline-toc,.class-browser,.class-comment,.recourse-card,.tm-hive-panel,.tm-hive-module,.tm-hive-index,.tm-reader-frame) {
+  box-shadow: var(--tm-shadow-panel);
+}
+:is(.article-list,.hero,.series-card,.series-installment,.gallery-public-card,.class-comment,.tm-hive-panel,.tm-hive-module,.tm-hive-index) { background-color: var(--tm-surface); }
+.article-row { box-shadow: 0 3px 6px rgba(0,0,0,.22); }
+.article-row:hover { background-color: var(--background-raised); }
+.tm-hive-open .section-bar { background: var(--background-deep); }
+.tm-hive-open .tm-reader-frame { background: var(--background-deep); }
+.tm-hive-open .tm-reader-frame .reading-column { background-color: transparent; }
+.recourse-publication [data-recourse-workspace] { background: var(--background-deep); }
+.section-bar .nav-wire { text-shadow: var(--tm-shadow-heading),0 0 5px #96703866; }
+@media print {
+  body,body * { text-shadow:none!important;box-shadow:none!important; }
+  body img { filter:none!important; }
+}
   </style>
 </head>
 <body>
