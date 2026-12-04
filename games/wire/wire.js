@@ -5,7 +5,7 @@
   'use strict';
   const BASE='games/wire/';
   const ROLES=['entity','authority','action','consequence','beneficiary'];
-  const SAMPLE={id:'wire-practice',date:'',title:'Who profits from displacement?',brief:'A fictional structural exercise.',classification:'fictional',article_id:''};
+  const SAMPLE={id:'wire-practice',date:'',title:'Who profits from displacement?',brief:'A fictional company uses a zoning exemption to convert housing. Trace who acts, who is affected, and who benefits.',classification:'fictional',article_id:''};
   const SAMPLE_ANSWERS={entity:'Acme Holdings',authority:'Zoning exemption',action:'Housing conversion',consequence:'Tenant displacement',beneficiary:'Property owners'};
   const DEFAULT_CONNECTORS={authority:'by way of',action:'enacted',consequence:'resulting in',beneficiary:'benefiting'};
   const dialog=document.getElementById('measureWireDialog');
@@ -97,7 +97,7 @@
     for(const side of ['L','R']){
       const column=$(side==='L'?'leftNodes':'rightNodes');column.replaceChildren();
       nodes.filter(n=>n.side===side).sort((a,b)=>a.position-b.position).forEach((n,i)=>{
-        const button=document.createElement('button');button.type='button';button.className='node';button.dataset.token=n.id;
+        const button=document.createElement('button');button.type='button';button.className='node';button.dataset.token=n.id;button.dataset.side=side;button.dataset.label=n.label;
         button.setAttribute('aria-label',(side==='L'?'Structural role':'Concrete answer')+': '+n.label);
         const numeral=document.createElement('span');numeral.className='node-index';numeral.textContent=side+'–0'+(i+1);
         const label=document.createElement('span');label.className='node-label';label.textContent=n.label;
@@ -114,6 +114,8 @@
     for(const button of boardNodes()){
       const linked=accepted.includes(button.dataset.token),current=accepted.at(-1)===button.dataset.token;
       button.classList.toggle('is-linked',linked);button.classList.toggle('is-current',current&&inRun());
+      const first=state?.status==='active'&&!accepted.length&&button.dataset.side==='L'&&String(button.dataset.label).trim().toUpperCase()==='ENTITY';
+      button.classList.toggle('is-start',first);if(first)button.setAttribute('aria-describedby','instruction');else button.removeAttribute('aria-describedby');
       button.setAttribute('aria-disabled',String(state?.status!=='active'||waiting));
     }
   }
@@ -190,12 +192,12 @@
     if(!(board.rows||[]).length){const empty=document.createElement('p');empty.textContent=getStr('game.leaderboard_no_scores');box.append(empty);}
     else box.append(table);
   }
-  function linkArticle(){
-    const box=$('wirePublication');if(!box)return;
-    box.replaceChildren();box.hidden=false;
+  function linkArticle(boxId='wirePublication'){
+    const box=$(boxId);if(!box)return;
+    box.replaceChildren();box.hidden=true;
     if(puzzle.article_id && typeof window.measureWireArticleAvailable === "function" && window.measureWireArticleAvailable(puzzle.article_id)){
-      const link=document.createElement('a');link.href='#/article/'+encodeURIComponent(puzzle.article_id);link.textContent='READ THE INVESTIGATION';
-      link.addEventListener('click',e=>{e.preventDefault();close();window.location.hash=link.getAttribute('href');});box.append(link);
+      const link=document.createElement('a');link.href='#/article/'+encodeURIComponent(puzzle.article_id);link.textContent='READ THE INVESTIGATION ↗';
+      link.addEventListener('click',e=>{e.preventDefault();close();window.location.hash=link.getAttribute('href');});box.append(link);box.hidden=false;
     }
   }
   async function finish(result,reveal,board,animate){
@@ -251,8 +253,12 @@
   }
   function setPuzzle(p){puzzle=p||SAMPLE;
     const flag=root.querySelector('.fiction-flag');if(flag)flag.textContent=puzzle.classification==='documented'?'DOCUMENTED CASE':'FICTIONAL CASE';
-    const title=$('caseOpen')?.querySelector('h2');if(title)title.textContent=puzzle.title;
-    const brief=$('caseOpen')?.querySelector('.case-open > p');if(brief)brief.textContent=puzzle.brief||'Trace five connected structural roles.';
+    const title=puzzle.title||'Daily investigation';
+    const clue=puzzle.clue||puzzle.brief||'Trace five connected structural roles.';
+    controlValue($('caseOpen')?.querySelector('h2'),title);
+    controlValue($('caseOpen')?.querySelector('.case-open > p'),clue);
+    controlValue($('wireIntroTitle'),title);controlValue($('wireIntroClue'),clue);
+    linkArticle('wireCasePublication');linkArticle('wireIntroPublication');
     const label=root.querySelector('.case-topline');if(label)label.textContent=puzzle.classification==='documented'?'SOURCE-BACKED INVESTIGATION':'FICTIONAL CASE STUDY';
   }
   function presentIntro(){
@@ -369,11 +375,27 @@
       }box.append(table);
     }catch(e){box.textContent=e.message;}
   }
-  function helpOpen(){helpReturn=root.activeElement;$('helpLayer').hidden=false;$('helpClose').focus();}
-  function helpClose(){if($('helpLayer').hidden)return;$('helpLayer').hidden=true;helpReturn?.focus({preventScroll:true});}
+  // Isolated fictional demonstration: never touches the daily state, token or Worker.
+  const DEMO_PATH=['ENTITY','Acme Holdings','AUTHORITY','Zoning exemption','ACTION','Housing conversion','CONSEQUENCE','Tenant displacement','BENEFICIARY','Property owners'];
+  let demoIndex=0,demoTimer=0;
+  function demoStop(){clearInterval(demoTimer);demoTimer=0;controlValue($('wireDemoPlay'),demoIndex===DEMO_PATH.length?'↻ REPLAY':'▶ PLAY');}
+  function demoRender(){
+    const nodes=[...$('wireDemoSvg').querySelectorAll('.demo-node')];
+    for(const n of nodes){const i=DEMO_PATH.indexOf(n.dataset.demoLabel);n.classList.toggle('demo-linked',i<demoIndex);n.classList.toggle('demo-current',i===demoIndex);}
+    const points=DEMO_PATH.slice(0,demoIndex).map(label=>{const dot=nodes.find(n=>n.dataset.demoLabel===label).querySelector('circle');return dot.getAttribute('cx')+','+dot.getAttribute('cy');});
+    $('wireDemoPath').setAttribute('points',points.join(' '));
+    const last=DEMO_PATH[demoIndex-1],next=DEMO_PATH[demoIndex];
+    const message=demoIndex===0?'Start at the highlighted ENTITY.':demoIndex===DEMO_PATH.length?'Structure exposed: 10 nodes, 9 segments, 5 verified matches.':demoIndex%2===1?last+' → '+next+': connect the role to its answer.':last+' → '+next+': return to the next structural role.';
+    controlValue($('wireDemoStatus'),message);$('wireDemoNext').disabled=demoIndex===DEMO_PATH.length;
+  }
+  function demoStep(){if(demoIndex<DEMO_PATH.length)demoIndex++;demoRender();if(demoIndex===DEMO_PATH.length)demoStop();}
+  function demoReset(){demoStop();demoIndex=0;demoRender();controlValue($('wireDemoPlay'),'▶ PLAY');}
+  function demoPlay(){if(demoTimer){demoStop();return;}if(demoIndex===DEMO_PATH.length)demoReset();controlValue($('wireDemoPlay'),'Ⅱ PAUSE');demoTimer=setInterval(demoStep,850);}
+  function helpOpen(play=false){helpReturn=root.activeElement;$('helpLayer').hidden=false;demoReset();$('helpClose').focus();if(play&&!reduced.matches)demoPlay();}
+  function helpClose(){if($('helpLayer').hidden)return;demoStop();$('helpLayer').hidden=true;helpReturn?.focus({preventScroll:true});}
   function close(){if($('helpLayer'))helpClose();if($('wireArchiveLayer'))closeArchive();if(dialog.open)dialog.close();}
   function onClose(){
-    clearInterval(clockJob);clockJob=0;fx?.reset();clearTimeout(bursts);clearTimeout(settleTimer);
+    demoStop();clearInterval(clockJob);clockJob=0;fx?.reset();clearTimeout(bursts);clearTimeout(settleTimer);
     document.body.classList.remove('measure-wire-active');
     document.documentElement.style.overflow=previousDocOverflow;document.body.style.overflow=previousBodyOverflow;
     if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});
@@ -400,7 +422,11 @@
     });
     $('wireClose').addEventListener('click',close);
     $('wireArchiveButton').addEventListener('click',openArchive);$('wireArchiveClose').addEventListener('click',closeArchive);$('wireArchiveLoad').addEventListener('click',()=>void loadArchive());
-    $('helpButton').addEventListener('click',helpOpen);
+    $('helpButton').addEventListener('click',()=>helpOpen());
+    $('wireDemoButton').addEventListener('click',()=>helpOpen(true));
+    $('wireDemoPlay').addEventListener('click',demoPlay);
+    $('wireDemoNext').addEventListener('click',()=>{demoStop();demoStep();});
+    $('wireDemoReset').addEventListener('click',demoReset);
     $('helpClose').addEventListener('click',helpClose);$('helpDone').addEventListener('click',helpClose);
     $('helpLayer').addEventListener('click',e=>{if(e.target===$('helpLayer'))helpClose();});
     $('soundButton').addEventListener('click',()=>{muted=!muted;controlValue($('soundState'),muted?'OFF':'ON');$('soundButton').setAttribute('aria-pressed',String(!muted));});
