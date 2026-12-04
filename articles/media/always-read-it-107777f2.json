@@ -1,0 +1,36 @@
+{
+  "schema": "phi-labs.media.v1",
+  "id": "always-read-it-107777f2",
+  "type": "media",
+  "mediaType": "image",
+  "mediaKind": "funny",
+  "title": "always read it",
+  "summary": "",
+  "blurb": "",
+  "advertiser": "",
+  "galleryId": "",
+  "viewerImage": "",
+  "viewerCaption": "",
+  "tags": [
+    "coercion",
+    "dark-pattern",
+    "deceptive"
+  ],
+  "section": "curiosities",
+  "sections": [
+    "curiosities"
+  ],
+  "date": "2026-12-04",
+  "published": "2026-12-04",
+  "url": "images/media/always-read-it-107777f2-ca1af861507d2e41.png",
+  "image": "images/media/always-read-it-107777f2-ca1af861507d2e41.png",
+  "pdf": "",
+  "file": "images/media/always-read-it-107777f2-ca1af861507d2e41.png",
+  "originalFilename": "descartes-hobbes-02.png",
+  "mimeType": "image/png",
+  "directory": {
+    "style": "thumbnail",
+    "image": "images/media/always-read-it-107777f2-ca1af861507d2e41.png"
+  },
+  "updatedAt": "2026-12-04T20:19:14.132Z"
+}
