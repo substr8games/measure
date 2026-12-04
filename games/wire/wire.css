@@ -49,3 +49,65 @@
 .app-shell{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-color:#4b566a #0a0d13}
 @media(max-height:790px){.game-layout{flex:none}.title-strip{padding-block:18px}.board-panel{min-height:490px}}
 @media(prefers-reduced-motion:reduce){.burst-label.active,.accountability.active,.node.is-wrong{animation:none}.thermo-fill,.stage-dots span,.node{transition:none}}
+
+/* Desktop fit: the modal is shorter than the browser viewport.
+   Allocate the actual remaining height to the board, not a fixed minimum. */
+@media (min-width:1021px) and (min-height:600px) {
+  .app-shell {
+    height:100%; min-height:0; overflow:hidden;
+    padding-inline:clamp(12px,1.6vw,30px);
+  }
+  .masthead {flex:0 0 auto;height:clamp(44px,6.5vh,75px);min-height:0;}
+  .title-strip {flex:0 0 auto;padding-block:clamp(7px,1.6vh,22px);}
+  .title-strip h1 {font-size:clamp(36px,6.6vh,75px);margin:5px 0 6px;}
+  .global-footer {flex:0 0 auto;height:clamp(26px,4.5vh,50px);min-height:0;}
+  .game-layout {
+    flex:1 1 0; min-height:0; max-height:none;
+    grid-template-rows:minmax(0,1fr);
+  }
+  .game-layout > .panel {min-height:0;}
+  .board-panel {min-height:0;}
+  .board-heading,.board-footer {
+    flex:0 0 auto;min-height:0;
+    padding-block:clamp(7px,1.25vh,15px);
+  }
+  .board-inner {flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr);}
+  .board-column {min-height:0;}
+  .column-caption {flex:0 0 auto;padding-block:clamp(5px,1.2vh,16px) 4px;}
+  .node-stack {
+    flex:1 1 0;min-height:0;display:grid;
+    grid-template-rows:repeat(5,minmax(0,1fr));
+    gap:clamp(4px,.75vh,8px);padding-block:4px 7px;
+  }
+  .node {min-height:0;height:100%;padding-block:3px;align-items:center;}
+  .node .node-index {top:3px;}
+  .node-label {font-size:clamp(10px,1.55vh,13px);line-height:1.2;margin-top:7px;}
+  .outrage-panel .panel-heading,.case-panel .panel-heading {
+    flex:0 0 auto;padding-block:clamp(7px,1.25vh,15px);
+  }
+  .thermo-wrap {flex:1 1 0;min-height:0;margin-top:clamp(5px,1.6vh,23px);max-height:380px;}
+  .thermo-frame {height:auto;min-height:0;flex:1 1 0;max-height:260px;}
+  .thermo-top,.thermo-bottom,.thermo-bulb {flex-shrink:0;}
+  .outrage-number {margin-top:clamp(5px,1.3vh,15px);}
+  .outrage-number strong {font-size:clamp(27px,4.8vh,43px);}
+  .outrage-label {min-height:0;}
+  .meter-foot {margin:6px 0 9px;padding-top:0;}
+  /* A long source-backed brief or result may scroll independently.
+     The board, timer, meter and footer never move with it. */
+  .case-open,.case-complete {flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-block:clamp(10px,1.8vh,22px);}
+  .case-panel h2 {margin:clamp(9px,1.6vh,22px) 0 clamp(8px,1.4vh,18px);}
+  .mission-divider {margin:clamp(9px,1.7vh,25px) 0;}
+  .mission-copy {margin-top:clamp(6px,1vh,13px);}
+  .chain-list {margin:clamp(8px,1.5vh,20px) 0;gap:clamp(2px,.5vh,5px);}
+  .chain-list i {height:clamp(3px,.85vh,8px);}
+  .case-note {margin-top:clamp(8px,1.6vh,22px);}
+}
+.welcome-panel,.help-card {max-height:100%;min-height:0;}
+@media (max-height:850px) {
+  .welcome-panel {padding-block:12px;}
+  .welcome-hex {height:clamp(62px,12vh,100px);}
+  .welcome-hex svg {height:100%;width:auto;}
+  .welcome-panel h2 {font-size:clamp(49px,10vh,85px);margin:9px 0;}
+  .welcome-panel p {margin:10px 0;}
+  .begin-button {margin:12px 0;padding-block:10px;}
+}
