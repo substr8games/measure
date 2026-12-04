@@ -2469,14 +2469,14 @@ function recourseWorkspace(record, expanded=false, publicationCard=false){
   return '<div class="recourse-card'+(publicationCard?' recourse-publication':'')+(urgent?' is-urgent':'')+'" data-recourse>'+banner+header+
     '<section id="recourse-workspace" data-recourse-workspace '+(expanded?'':'hidden')+' aria-label="Correspondence workspace">'+
     '<h2 tabindex="-1" data-recourse-heading>Prepare your correspondence</h2>'+
-    '<p>Review and edit the message below. Copy it, then use the appropriate congressional contact form. Nothing is sent automatically.</p>'+
+    '<p>Review and edit your correspondence. Select an office below. Direct email is available for verified public office addresses when the relay is active; other offices use their contact forms. Nothing is sent automatically.</p>'+
     '<label for="recourse-subject">Subject</label><input id="recourse-subject" data-recourse-subject type="text" autocomplete="off" value="'+escapeHTML(subject)+'">'+
     '<label for="recourse-message">Message</label><textarea id="recourse-message" data-recourse-message rows="9" autocomplete="off">'+escapeHTML(message)+'</textarea>'+
-    '<div class="recourse-actions"><button type="button" data-recourse-copy="subject">Copy subject</button><button type="button" data-recourse-copy="message">Copy message</button><button type="button" data-recourse-copy="both">Copy both</button><button type="button" data-recourse-copy="both">Copy email draft to clipboard</button></div><p>No email address is requested. Copy your draft and submit it through your own email client or the congressional contact form.</p>'+
+    '<div class="recourse-actions"><button type="button" data-recourse-copy="subject">Copy subject</button><button type="button" data-recourse-copy="message">Copy message</button><button type="button" data-recourse-copy="both">Copy both</button></div><p>Copy your draft when using an external contact form.</p>'+
     '<p role="status" aria-live="polite" data-recourse-status></p>'+
-    '<h3>Find your congressional offices</h3><p>Enter your ZIP code to identify potential representatives and senators. The lookup runs entirely on this device; your ZIP code is neither transmitted nor retained.</p><label for="recourse-zip">ZIP code</label><div class="recourse-actions"><input id="recourse-zip" data-recourse-zip type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="Five digits"><button type="button" data-recourse-find>Find my representatives</button></div><div data-recourse-results aria-live="polite"></div><p class="recourse-directory-note">119th Congress · ZIP-area crosswalk and member directory from <a href="https://github.com/OpenSourceActivismTech/us-zipcodes-congress" rel="noreferrer">OpenSourceActivismTech</a> and <a href="https://github.com/unitedstates/congress-legislators" rel="noreferrer">the United States project</a>. ZIP areas can overlap districts. Office contact details may change. Copy your draft before opening a contact channel in this tab.</p><h3>Official lookup / fallback</h3>'+ 
+    '<h3>Find your congressional offices</h3><p>Enter your ZIP code to identify potential representatives and senators. The initial lookup runs on this device. When sending directly, the relay checks your ZIP and selected office.</p><label for="recourse-zip">ZIP code</label><div class="recourse-actions"><input id="recourse-zip" data-recourse-zip type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="Five digits"><button type="button" data-recourse-find>Find my representatives</button></div><div data-recourse-results aria-live="polite"></div><p data-recourse-availability role="status"></p><section data-recourse-relay hidden aria-label="Send correspondence"><h3>Send correspondence</h3><p data-recourse-recipient></p><label for="recourse-email">Your email address (Reply-To)</label><input id="recourse-email" data-recourse-email type="email" autocomplete="email" maxlength="254"><div class="recourse-actions"><button type="button" data-recourse-verify>Send verification code</button></div><div data-recourse-challenge hidden><label for="recourse-code">Verification code</label><input id="recourse-code" data-recourse-code inputmode="numeric" autocomplete="one-time-code" maxlength="6"><div class="recourse-actions"><button type="button" data-recourse-send>VERIFY AND SEND</button></div></div><p role="status" aria-live="polite" data-recourse-relay-status></p></section><p class="recourse-directory-note">119th Congress · ZIP-area crosswalk and member directory from <a href="https://github.com/OpenSourceActivismTech/us-zipcodes-congress" rel="noreferrer">OpenSourceActivismTech</a> and <a href="https://github.com/unitedstates/congress-legislators" rel="noreferrer">the United States project</a>. ZIP areas can overlap districts. Office contact details may change. Copy your draft before opening a contact channel in this tab.</p><h3>Official lookup / fallback</h3>'+ 
     '<div class="recourse-actions"><a href="https://www.house.gov/representatives/find-your-representative" rel="noreferrer">Find your House representative ↗</a><a href="https://www.senate.gov/senators/senators-contact.htm" rel="noreferrer">Find your senators ↗</a></div>'+
-    '<div class="recourse-privacy"><h3>Privacy by architecture</h3><p>This instrument does not collect, transmit or retain your correspondence or personal information. Preparation takes place within this page; no registration, tracking, cookies, local storage or submission records are used by this instrument. We have no separate privacy policy for this instrument because it maintains no user-information repository.</p><p>Ordinary hosting request logs may exist. External contact websites operate independently and have their own policies. The browser or operating system may retain clipboard content. Copy your draft before leaving the page.</p></div>'+
+    '<div class="recourse-privacy"><h3>Privacy by architecture</h3><p>Drafting and lookup take place locally. Direct sending transmits your selected office, ZIP, email address and draft to the relay and mail service for verification and delivery. Phi Labs does not persist plaintext visitor addresses or message bodies. Keyed verification and abuse-control records expire. The mail service and recipient may retain their copies.</p><p>Ordinary hosting request logs may exist. External contact websites operate independently and have their own policies. The browser or operating system may retain clipboard content. Copy your draft before leaving the page.</p></div>'+
     '<div class="recourse-actions"><button type="button" data-recourse-close>Close correspondence workspace</button></div></section></div>';
 }
 function recoursePage(){
@@ -2503,7 +2503,9 @@ function mountRecourseLookup(card){
   const input=card.querySelector('[data-recourse-zip]'),output=card.querySelector('[data-recourse-results]'),button=card.querySelector('[data-recourse-find]');
   if(!input||!output||!button)return;
   let version=0;
+  const relay=mountRecourseRelay(card);
   async function find(){
+    relay.clear();
     const zip=input.value.trim(),run=++version;
     output.replaceChildren();
     if(!/^\d{5}$/.test(zip)){output.textContent='Enter a five-digit ZIP code.';return;}
@@ -2524,6 +2526,7 @@ function mountRecourseLookup(card){
         const url=recourseOfficeUrl(member.contact)||recourseOfficeUrl(member.site);
         if(url){const a=document.createElement('a');a.href=url;a.rel='noreferrer';a.textContent=recourseOfficeUrl(member.contact)?'Open contact form':'Open individual office website';actions.append(a);}
         if(/^\d{3}-\d{3}-\d{4}$/.test(member.phone||'')){const p=document.createElement('a');p.href='tel:'+member.phone;p.textContent=member.phone;actions.append(p);}
+        relay.offer(member,zip,actions);
         if(!actions.children.length)actions.textContent='No contact channel listed. Use the official lookup below.';
         office.append(actions);output.append(office);
       }
@@ -2532,10 +2535,29 @@ function mountRecourseLookup(card){
     }catch(e){if(run===version)output.textContent='The local directory could not load. Use the official lookup links below.';}
   }
   button.addEventListener('click',find);
-  input.addEventListener('input',()=>{version++;output.replaceChildren();});
+  input.addEventListener('input',()=>{version++;output.replaceChildren();relay.clear();});
   input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();find();}});
 }
 
+function mountRecourseRelay(card){
+  const panel=card.querySelector('[data-recourse-relay]'),availability=card.querySelector('[data-recourse-availability]');
+  const email=card.querySelector('[data-recourse-email]'),code=card.querySelector('[data-recourse-code]'),challengePanel=card.querySelector('[data-recourse-challenge]');
+  const verify=card.querySelector('[data-recourse-verify]'),send=card.querySelector('[data-recourse-send]'),status=card.querySelector('[data-recourse-relay-status]');
+  const subject=card.querySelector('[data-recourse-subject]'),message=card.querySelector('[data-recourse-message]');
+  let selected=null,challenge='',revision=0,working=false;
+  async function request(path,body){const r=await fetch('/api/recourse/'+path,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Relay unavailable.');return d;}
+  const ready=request('status').then(d=>{availability.textContent=d.enabled?'Direct email is available where listed.':'Direct email is not enabled. Use the office contact forms.';return d.enabled?new Set(d.offices):new Set();}).catch(()=>{availability.textContent='Direct email is not enabled. Use the office contact forms.';return new Set();});
+  function invalidate(){revision++;challenge='';challengePanel.hidden=true;code.value='';status.textContent='';}
+  function clear(){invalidate();selected=null;panel.hidden=true;email.value='';}
+  const draft=()=>({office:selected.id,zip:selected.zip,email:email.value.trim(),subject:subject.value.trim(),message:message.value.trim()});
+  for(const el of [email,subject,message])el.addEventListener('input',invalidate);
+  function offer(member,zip,actions){if(!member.email||Date.now()>=Date.parse(member.emailExpires))return;
+    const addr=document.createElement('span');addr.textContent=member.email;actions.append(addr);
+    void ready.then(ids=>{if(!actions.isConnected||!ids.has(member.id))return;const b=document.createElement('button');b.type='button';b.textContent='Send email';b.addEventListener('click',()=>{invalidate();selected={id:member.id,zip};card.querySelector('[data-recourse-recipient]').textContent='To: '+member.name+' <'+member.email+'>';panel.hidden=false;email.focus();});actions.append(b);});}
+  verify.addEventListener('click',async()=>{if(!selected||working)return;if(!email.checkValidity()||!email.value.trim()){email.reportValidity();return;}const p=draft();if(!p.subject||!p.message){status.textContent='Enter a subject and message.';return;}invalidate();const rev=revision;working=true;verify.disabled=send.disabled=true;try{const r=await request('verify',p);if(rev!==revision)return;challenge=r.challenge;challengePanel.hidden=false;status.textContent='Verification code sent. Enter it to authorize this exact draft.';code.focus();}catch(e){if(rev===revision)status.textContent=e.message;}finally{working=false;verify.disabled=send.disabled=false;}});
+  send.addEventListener('click',async()=>{if(!selected||!challenge||working||!/^\d{6}$/.test(code.value))return;const rev=revision,p={...draft(),challenge,code:code.value};working=true;verify.disabled=send.disabled=true;try{await request('send',p);if(rev===revision){clear();availability.textContent='Mail accepted by the relay provider. Final delivery is not confirmed.';}}catch(e){if(rev===revision){invalidate();status.textContent=e.message;}}finally{working=false;verify.disabled=send.disabled=false;}});
+  return {clear,offer};
+}
 function mountRecourse(){
   const card=main.querySelector('[data-recourse]');if(!card)return;
   mountRecourseLookup(card);
