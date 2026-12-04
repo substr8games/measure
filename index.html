@@ -3613,7 +3613,7 @@ window.addEventListener('hashchange', () => render());
 })();
   </script>
   <script>
-/* Ambient glass: randomized depth, shadow / garnet / plum. */
+/* Ambient glass: regular flat-top hexagons, randomized depth and spin / shadow, garnet, plum. */
 (function measureAmbientGlass(){
   'use strict';
   const canvas=document.getElementById('tm-ambient-glass');
@@ -3634,6 +3634,17 @@ window.addEventListener('hashchange', () => render());
   };
   let width=0,height=0,scale=1,panes=[],frame=null,last=0,elapsed=0;
   let meteor=null,meteorDelay=random(8,18);
+  // At zero rotation the top and bottom edges are horizontal.
+  function fillHex(x,y,size,rotation){
+    const radius=size*.5;
+    ctx.beginPath();
+    for(let i=0;i<6;i++){
+      const angle=rotation+i*Math.PI/3;
+      const px=x+radius*Math.cos(angle),py=y+radius*Math.sin(angle);
+      if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+    }
+    ctx.closePath();ctx.fill();
+  }
   function newPane(initial=false){
     const depth=Math.random(),color=chooseColor();
     const size=random(8,13)+35*Math.pow(depth,1.35);
@@ -3643,7 +3654,9 @@ window.addEventListener('hashchange', () => render());
       tintAlpha:color.alpha,
       blur:Math.max(0,(depth-.30)*3.6),
       speed:random(2.5,4.5)+depth*8,
-      drift:random(-.65,.65),
+      drift:random(-.9,.9),
+      rotation:random(0,Math.PI*2),
+      spin:(Math.random()<.5?-1:1)*random(.045,.70),
       x:random(-size,width),y:initial?random(-size,height):-size-random(0,Math.min(160,height*.2))
     };
   }
@@ -3671,26 +3684,26 @@ window.addEventListener('hashchange', () => render());
       const x=random(width*.12,width*.88),direction=x<width*.5?1:-1;
       const garnet=Math.random()<.5;
       meteor={x,y:-24,vx:direction*random(190,330),vy:random(390,570),
-        size:random(9,16),age:0,glow:garnet?'#d86d8f':'#bd92d2',
+        size:random(9,16),rotation:random(0,Math.PI*2),spin:random(-5,5),age:0,glow:garnet?'#d86d8f':'#bd92d2',
         core:garnet?'#f3b9cb':'#e6c8f2'};
     }
     const m=meteor;
-    m.x+=m.vx*dt;m.y+=m.vy*dt;m.age+=dt;
+    m.x+=m.vx*dt;m.y+=m.vy*dt;m.rotation+=m.spin*dt;m.age+=dt;
     if(m.y>height+120||m.x<-120||m.x>width+120){
       meteor=null;meteorDelay=random(18,40);return;
     }
     const fade=Math.min(1,m.age/.16);
     ctx.save();
-    // A short fading sequence of square afterimages, not a continuous neon line.
+    // A short fading sequence of spinning hexagonal afterimages, not a continuous neon line.
     ctx.fillStyle=m.glow;
     for(let i=7;i>=1;i--){
       const lag=i*.024,s=m.size*(1-i*.065);
       ctx.globalAlpha=fade*.23*(1-i/8);
-      ctx.fillRect(m.x-m.vx*lag-s/2,m.y-m.vy*lag-s/2,s,s);
+      fillHex(m.x-m.vx*lag,m.y-m.vy*lag,s,m.rotation-m.spin*lag);
     }
     ctx.shadowColor=m.glow;ctx.shadowBlur=14*scale;
     ctx.fillStyle=m.core;ctx.globalAlpha=.72*fade;
-    ctx.fillRect(m.x-m.size/2,m.y-m.size/2,m.size,m.size);
+    fillHex(m.x,m.y,m.size,m.rotation);
     ctx.restore();
   }
   function paint(dt){
@@ -3698,8 +3711,8 @@ window.addEventListener('hashchange', () => render());
     let changed=false;
     for(let i=0;i<panes.length;i++){
       const p=panes[i];
-      p.x+=p.drift*dt;p.y+=p.speed*dt;
-      if(p.y>height+p.blur+2){panes[i]=newPane();changed=true;}
+      p.x+=p.drift*dt;p.y+=p.speed*dt;p.rotation=(p.rotation+p.spin*dt)%(Math.PI*2);
+      if(p.y-p.size*.5>height+p.blur+2){panes[i]=newPane();changed=true;}
       else if(p.x>width+p.size)p.x=-p.size;
       else if(p.x<-p.size*2)p.x=width;
     }
@@ -3709,7 +3722,7 @@ window.addEventListener('hashchange', () => render());
       ctx.globalAlpha=p.alpha*p.tintAlpha;
       ctx.fillStyle=p.color;
       if('filter' in ctx)ctx.filter=p.blur>.15?'blur('+((p.blur*scale).toFixed(2))+'px)':'none';
-      ctx.fillRect(p.x,p.y,p.size,p.size);
+      fillHex(p.x,p.y,p.size,p.rotation);
     }
     ctx.globalAlpha=1;
     if('filter' in ctx)ctx.filter='none';
