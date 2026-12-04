@@ -1492,9 +1492,21 @@ img { filter: drop-shadow(var(--tm-shadow-image)); }
 .tm-math-display .katex-display { margin:.3em 0; }
 .tm-math-display .katex-display > .katex { min-width:max-content; }
 @media print {.tm-math-display{overflow:visible;break-inside:avoid}}
+
+/* Ambient glass: a single inert layer above the wallpaper, below the interface. */
+body { isolation:isolate; }
+#tm-ambient-glass {
+  position:fixed; inset:0; width:100%; height:100%;
+  z-index:-1; display:block; pointer-events:none;
+  user-select:none; background:transparent; border:0;
+}
+@media print, (prefers-reduced-motion:reduce) {
+  #tm-ambient-glass { display:none!important; }
+}
   </style>
 </head>
 <body>
+  <canvas id="tm-ambient-glass" aria-hidden="true"></canvas>
   <div class="site-shell">
     <header class="masthead" aria-label="The Measure masthead">
       <a class="brand-link" href="#/" aria-label="The Measure — front page">
@@ -3513,6 +3525,105 @@ window.addEventListener('hashchange', () => render());
       if(event.key==='Enter'||event.key===' ') {event.preventDefault();posterExpand();}
     });
   }
+})();
+  </script>
+  <script>
+/* Ambient glass: randomized depth, shadow / garnet / plum. */
+(function measureAmbientGlass(){
+  'use strict';
+  const canvas=document.getElementById('tm-ambient-glass');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d',{alpha:true});
+  if(!ctx)return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const palette=[
+    {color:'#111820',weight:.60,alpha:1.28},
+    {color:'#863b52',weight:.20,alpha:1},
+    {color:'#604366',weight:.20,alpha:1}
+  ];
+  const random=(min,max)=>min+(max-min)*Math.random();
+  const chooseColor=()=>{
+    let n=Math.random();
+    for(const entry of palette){n-=entry.weight;if(n<0)return entry;}
+    return palette[palette.length-1];
+  };
+  let width=0,height=0,scale=1,panes=[],frame=null,last=0,elapsed=0;
+  function newPane(initial=false){
+    const depth=Math.random(),color=chooseColor();
+    const size=random(8,13)+35*Math.pow(depth,1.35);
+    return {
+      depth,size,color:color.color,
+      alpha:random(.035,.065)+depth*.065,
+      tintAlpha:color.alpha,
+      blur:Math.max(0,(depth-.30)*3.6),
+      speed:random(2.5,4.5)+depth*8,
+      drift:random(-.65,.65),
+      x:random(-size,width),y:initial?random(-size,height):-size-random(0,Math.min(160,height*.2))
+    };
+  }
+  function resize(){
+    const nextWidth=Math.max(1,canvas.clientWidth||window.innerWidth);
+    const nextHeight=Math.max(1,canvas.clientHeight||window.innerHeight);
+    const nextScale=Math.min(1.5,Math.max(1,window.devicePixelRatio||1),Math.sqrt(3000000/(nextWidth*nextHeight)));
+    if(width===nextWidth&&height===nextHeight&&scale===nextScale&&panes.length)return;
+    const oldWidth=width,oldHeight=height;
+    width=nextWidth;height=nextHeight;scale=nextScale;
+    canvas.width=Math.max(1,Math.round(width*scale));
+    canvas.height=Math.max(1,Math.round(height*scale));
+    ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
+    const count=Math.max(8,Math.min(44,Math.round(width*height/52000)));
+    for(const p of panes){p.x*=oldWidth?width/oldWidth:1;p.y*=oldHeight?height/oldHeight:1;}
+    panes=panes.slice(0,count);
+    while(panes.length<count)panes.push(newPane(true));
+    panes.sort((a,b)=>a.depth-b.depth);
+  }
+  function paint(dt){
+    ctx.clearRect(0,0,width,height);
+    let changed=false;
+    for(let i=0;i<panes.length;i++){
+      const p=panes[i];
+      p.x+=p.drift*dt;p.y+=p.speed*dt;
+      if(p.y>height+p.blur+2){panes[i]=newPane();changed=true;}
+      else if(p.x>width+p.size)p.x=-p.size;
+      else if(p.x<-p.size*2)p.x=width;
+    }
+    if(changed)panes.sort((a,b)=>a.depth-b.depth);
+    for(const p of panes){
+      // No outlines, glow, trails or foreground overlay.
+      ctx.globalAlpha=p.alpha*p.tintAlpha;
+      ctx.fillStyle=p.color;
+      if('filter' in ctx)ctx.filter=p.blur>.15?'blur('+((p.blur*scale).toFixed(2))+'px)':'none';
+      ctx.fillRect(p.x,p.y,p.size,p.size);
+    }
+    ctx.globalAlpha=1;
+    if('filter' in ctx)ctx.filter='none';
+  }
+  function stop(){
+    if(frame!==null)window.cancelAnimationFrame(frame);
+    frame=null;last=0;elapsed=0;
+  }
+  function tick(now){
+    frame=null;
+    if(document.hidden||reduced.matches){stop();return;}
+    if(last)elapsed+=Math.min(.12,Math.max(0,(now-last)/1000));
+    last=now;
+    // Drawing is capped at about 30 fps; position remains time-based.
+    if(elapsed>=1/30){paint(elapsed);elapsed=0;}
+    frame=window.requestAnimationFrame(tick);
+  }
+  function sync(){
+    if(document.hidden||reduced.matches){
+      stop();ctx.clearRect(0,0,width,height);return;
+    }
+    resize();paint(0);
+    if(frame===null)frame=window.requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize',()=>{if(!document.hidden&&!reduced.matches){resize();paint(0);}}, {passive:true});
+  document.addEventListener('visibilitychange',sync);
+  reduced.addEventListener('change',sync);
+  window.addEventListener('pagehide',stop);
+  window.addEventListener('pageshow',sync);
+  sync();
 })();
   </script>
   <script src="games/wire/wire.js" defer></script>
