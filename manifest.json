@@ -1,7 +1,7 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-04T08:54:23.037Z",
+  "updatedAt": "2026-12-04T12:55:14.189Z",
   "items": [
     {
       "schema": "phi-labs.media.v1",
@@ -95,7 +95,7 @@
       "author": "Phi Labs Investigates",
       "published": "2026-12-03",
       "date": "2026-12-03",
-      "updatedAt": "2026-12-04T08:54:19.661Z",
+      "updatedAt": "2026-12-04T12:55:11.492Z",
       "readingMinutes": 11,
       "classification": "investigation",
       "content": "articles/an-honest-treatment-of-the-modern-welfare-state.json",
