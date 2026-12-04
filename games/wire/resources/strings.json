@@ -28,6 +28,14 @@
     "outrage_80": "INSTITUTIONAL PANIC",
     "outrage_100": "MAXIMUM OUTRAGE",
     "outrage_threat": "YOU ARE NOW CONSIDERED A THREAT TO BUSINESS AS USUAL.",
-    "demo_notice": "LOCAL DEMO // NOT AN OFFICIAL RESULT"
+    "demo_notice": "LOCAL DEMO // NOT AN OFFICIAL RESULT",
+    "leaderboard_title": "DAILY LEADERBOARD",
+    "leaderboard_unlisted": "YOUR TIME WAS NOT SUBMITTED",
+    "leaderboard_no_scores": "No public times recorded yet.",
+    "leaderboard_handle_error": "Choose a valid investigator alias.",
+    "leaderboard_opt_in": "Submit my time to the public leaderboard",
+    "leaderboard_handle": "Investigator alias",
+    "leaderboard_handle_hint": "Random alias, not your real name.",
+    "leaderboard_reroll": "REROLL"
   }
 }
