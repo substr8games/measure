@@ -1,0 +1,32 @@
+{
+  "schema": "phi-labs.article.v1",
+  "profileId": "article",
+  "id": "ordnance-3",
+  "type": "article",
+  "title": "03 — The Legacy",
+  "subtitle": "ORDNANCE · Rev01 / Working edition",
+  "summary": "We enter a world already occupied by structures. Its languages, institutions, methods of administration, instruments of exchange and conditions of participation existed before our arrival. They supply the means through which we learn to interpret the world, and they simultaneously determine many of the relationships available to us within it.",
+  "section": "humanities",
+  "sections": [
+    "humanities"
+  ],
+  "tags": [
+    "ordnance"
+  ],
+  "doi": "",
+  "author": "Phi Labs Research",
+  "published": "2026-12-04",
+  "date": "2026-12-04",
+  "updatedAt": "2026-12-04T15:08:12Z",
+  "readingMinutes": 3,
+  "classification": "deep-dive",
+  "content": "articles/ordnance-3.json",
+  "url": "#/article/ordnance-3",
+  "pdf": "",
+  "attachments": [],
+  "directory": {
+    "style": "text"
+  },
+  "showToc": true,
+  "markdown": "We enter a world already occupied by structures. Its languages, institutions, methods of administration, instruments of exchange and conditions of participation existed before our arrival. They supply the means through which we learn to interpret the world, and they simultaneously determine many of the relationships available to us within it.\n\nWe call the aggregate of these inherited arrangements **the Legacy**.\n\nLegacy is a structural classification. It is not a synonym for evil, antiquity or uselessness. An inherited method of recording information may remain useful for centuries. A newly introduced system may reproduce an inherited defect without carrying any of its original outward characteristics. Neither the age of the instrument nor the modernity of its presentation establishes its legitimacy.\n\nThe problem of inheritance is that its conditions can become indistinguishable from the environment in which they operate. A convention is experienced as a necessity. A historically contingent arrangement is treated as a natural property of the world. An institution that administers a capability comes to be perceived as the source of that capability.\n\n## The transmission of structure\n\nThe Legacy is transmitted through more than formal institutions. Language carries inherited classifications. Education transmits established methods of examination. Law preserves and modifies prior allocations of authority. Technologies embody assumptions about what a user may do and which relationships require an intermediary.\n\nAn arrangement can persist after the circumstances that produced it have disappeared. Its administrative machinery may acquire additional functions, or the preservation of the machinery may become a function in its own right. These developments can be examined without assuming a common intention among the individuals participating in the arrangement.\n\nInstitutional persistence amplifies this effect. A persistent institution can inherit records, obligations, reputations and procedures across generations of operators. The replacement of its operators does not necessarily change its operative architecture. Conversely, the correction of an architecture need not require the rejection of every participant or every useful capability associated with it.\n\n## The inherited and the necessary\n\nTo examine a legacy structure, distinguish its original purpose, present function, conditions of operation and material consequences. Ask which relationships would survive if the inherited administrative arrangement were replaced. Ask which parties require its continued existence and which parties merely require the function it performs.\n\nThe point is not to discard history. History is the record through which the provenance of an inherited arrangement can be examined. The point is to prevent provenance from being mistaken for justification.\n\nThere is useful material within the Legacy. It can be extracted, examined and reconciled into structures that do not reproduce the defects of its original arrangement. The process through which we accomplish that will be introduced in the fifth text. First, we need to identify two recurring architectural mechanisms of inherited authority: control and denial.\n\n[Collection index](#/series/series-ordnance) · [Next: Control and Denial](#/article/ordnance-4)\n"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "phi-labs.article.v1",
+  "profileId": "article",
+  "id": "ordnance-7",
+  "type": "article",
+  "title": "07 — Capture and Enclosure",
+  "subtitle": "ORDNANCE · Rev01 / Working edition",
+  "summary": "A capability can become easier to exercise at the same time that the individual exercising it loses control over its conditions of operation. A useful service can lower the cost of participation, attract participants and eventually occupy a governing position within the activity it originally facilitated. These are separate developments. The usefulness of the service does not establish the legitimacy of the resulting governing relationship.",
+  "section": "humanities",
+  "sections": [
+    "humanities"
+  ],
+  "tags": [
+    "ordnance"
+  ],
+  "doi": "",
+  "author": "Phi Labs Research",
+  "published": "2026-12-04",
+  "date": "2026-12-04",
+  "updatedAt": "2026-12-04T15:08:12Z",
+  "readingMinutes": 3,
+  "classification": "deep-dive",
+  "content": "articles/ordnance-7.json",
+  "url": "#/article/ordnance-7",
+  "pdf": "",
+  "attachments": [],
+  "directory": {
+    "style": "text"
+  },
+  "showToc": true,
+  "markdown": "A capability can become easier to exercise at the same time that the individual exercising it loses control over its conditions of operation. A useful service can lower the cost of participation, attract participants and eventually occupy a governing position within the activity it originally facilitated. These are separate developments. The usefulness of the service does not establish the legitimacy of the resulting governing relationship.\n\n**Capture** is the incorporation of an existing capability, process or relationship into an externally governed architecture. **Enclosure** is the conversion of a previously accessible domain into one whose access and conditions of use are controlled by an administering party.\n\nCapture concerns the relationship incorporated into the architecture. Enclosure concerns the boundary and the conditions of access that surround it. They frequently operate together, but neither is a necessary consequence of the other in every case.\n\n## From service to dependency\n\nConsider an independently usable document format. Its users can create documents, retain their own copies and exchange them through compatible instruments. A service offering convenient collaborative editing can improve that arrangement without becoming a necessary condition of its existence.\n\nIf documents can subsequently be created, inspected or transferred only through that service, a different relationship has been established. The activity has not disappeared. Its conditions of operation have changed. The service now administers a capability previously available independently of it.\n\nIf the participants' records, collaborators and necessary workflows are accessible only through the same system, the practical cost of leaving may become substantial. An alternative that cannot recover the required records or maintain the necessary relationships may not be viable.\n\nThis is the point at which an assessment of convenience becomes an assessment of power. What can the operator still accomplish independently? Which conditions can the intermediary change? Who can inspect those changes? What recourse exists when an exercise of power produces a defective outcome?\n\n## The relationship to control and denial\n\nCapture and enclosure can amplify the mechanisms described in the fourth text. Control is exercised through the conditions of the enclosed domain. Denial becomes possible when the same domain also administers the evidence, channels or procedures required to contest its decisions.\n\nThe governing relationship does not have to be expressed through a prohibition. It can exist through the absence of an independently usable route. The continued presence of a service, a complaint channel or an advertised alternative does not settle the structural question.\n\nThe counter-architecture is evaluated by what it preserves: independent possession of records, compatible interfaces, inspectable conditions, meaningful alternatives and effective recourse. A service can remain useful without acquiring exclusive control over the activity it supports.\n\nThe Baseline does not require that every form of mediation be eliminated. It requires that the governing relationships created by mediation be made available for examination. The relevant distinction is between an intermediary that performs a useful function and one whose position makes participation conditional upon its discretionary approval.\n\nThe final text examines what occurs when an agent's participation itself becomes the object of an operative decision.\n\n[Collection index](#/series/series-ordnance) · [Next: Derezzolution and Deprecation](#/article/ordnance-8)\n"
+}

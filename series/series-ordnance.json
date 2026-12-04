@@ -11,58 +11,66 @@
     {
       "id": "ordnance-1",
       "title": "The Baseline",
-      "url": "articles/ordnance/articles/01-the-baseline.html",
+      "url": "#/article/ordnance-1",
       "classification": "deep-dive",
-      "status": "published"
+      "status": "published",
+      "sourceArticleId": "ordnance-1"
     },
     {
       "id": "ordnance-2",
       "title": "Standing and Recourse",
-      "url": "articles/ordnance/articles/02-standing-and-recourse.html",
+      "url": "#/article/ordnance-2",
       "classification": "deep-dive",
-      "status": "published"
+      "status": "published",
+      "sourceArticleId": "ordnance-2"
     },
     {
       "id": "ordnance-3",
       "title": "The Legacy",
-      "url": "articles/ordnance/articles/03-the-legacy.html",
+      "url": "#/article/ordnance-3",
       "classification": "deep-dive",
-      "status": "published"
+      "status": "published",
+      "sourceArticleId": "ordnance-3"
     },
     {
       "id": "ordnance-4",
       "title": "Control and Denial",
-      "url": "articles/ordnance/articles/04-control-and-denial.html",
+      "url": "#/article/ordnance-4",
       "classification": "deep-dive",
-      "status": "published"
+      "status": "published",
+      "sourceArticleId": "ordnance-4"
     },
     {
       "id": "ordnance-5",
       "title": "Silt → Grit → Resin",
-      "url": "articles/ordnance/articles/05-silt-grit-resin.html",
+      "url": "#/article/ordnance-5",
       "classification": "deep-dive",
-      "status": "published"
+      "status": "published",
+      "sourceArticleId": "ordnance-5"
     },
     {
       "id": "ordnance-6",
       "title": "The Neo-Legacy and the Fifth World",
-      "url": "articles/ordnance/articles/06-neo-legacy-and-fifth-world.html",
+      "url": "#/article/ordnance-6",
       "classification": "deep-dive",
-      "status": "published"
+      "status": "published",
+      "sourceArticleId": "ordnance-6"
     },
     {
       "id": "ordnance-7",
       "title": "Capture and Enclosure",
-      "url": "articles/ordnance/articles/07-capture-and-enclosure.html",
+      "url": "#/article/ordnance-7",
       "classification": "deep-dive",
-      "status": "published"
+      "status": "published",
+      "sourceArticleId": "ordnance-7"
     },
     {
       "id": "ordnance-8",
       "title": "Derezzolution and Deprecation",
-      "url": "articles/ordnance/articles/08-derezzolution-and-deprecation.html",
+      "url": "#/article/ordnance-8",
       "classification": "deep-dive",
-      "status": "published"
+      "status": "published",
+      "sourceArticleId": "ordnance-8"
     }
   ]
 }

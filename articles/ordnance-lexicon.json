@@ -1,0 +1,32 @@
+{
+  "schema": "phi-labs.article.v1",
+  "profileId": "article",
+  "id": "ordnance-lexicon",
+  "type": "article",
+  "title": "ORDNANCE — Terminology register",
+  "subtitle": "ORDNANCE · Rev01 / Working edition",
+  "summary": "Terms are grouped by their first substantive introduction in the collection. These are the working definitions used by this edition, not a claim to supersede other published definitions.",
+  "section": "humanities",
+  "sections": [
+    "humanities"
+  ],
+  "tags": [
+    "ordnance"
+  ],
+  "doi": "",
+  "author": "Phi Labs Research",
+  "published": "2026-12-04",
+  "date": "2026-12-04",
+  "updatedAt": "2026-12-04T15:08:12Z",
+  "readingMinutes": 3,
+  "classification": "explainer",
+  "content": "articles/ordnance-lexicon.json",
+  "url": "#/article/ordnance-lexicon",
+  "pdf": "",
+  "attachments": [],
+  "directory": {
+    "style": "text"
+  },
+  "showToc": true,
+  "markdown": "Terms are grouped by their first substantive introduction in the collection. These are the working definitions used by this edition, not a claim to supersede other published definitions.\n\n| Term | Definition | Text |\n|---|---|---|\n| Reference frame | Position and operative conditions from which relationships are examined or exercised. | 01 |\n| Baseline | Independent, declared, inspectable reference configuration for examining architectures of authority. | 01 |\n| Operator | Entity capable of acting through one or more operative presences. | 01 |\n| Agent | Operative presence within a reference frame. | 01 |\n| Institution | Persistent, recognizable operative identity spanning reference frames. | 01 |\n| Structural error | Demonstrable incompatibility, contradiction or failure assessed against declared conditions. | 01 |\n| Power | Capacity to impose or determine an outcome. | 02 |\n| Authority | Justified exercise of power within the scope of a structural function. | 02 |\n| Standing | Position of those subject to the exercise of power without a viable alternative. | 02 |\n| Recourse | Operative means of challenging an exercise of power and obtaining a material remedy for a substantiated challenge. | 02 |\n| Accountability | Architectural capacity to identify, examine and correct the consequences of an exercise of power. | 02 |\n| Legacy | Aggregate of previously existing and inherited arrangements. | 03 |\n| Control | Architectural determination of available actions, conditions and attainable outcomes. | 04 |\n| Denial | Obstruction of recognition, standing or effective recourse. | 04 |\n| Inversion | Reversal of an operative relationship, such as transferring responsibility for accountability to the party subject to power. | 04 |\n| Silt | Accumulated informational residue not established as part of the validated core. | 05 |\n| Grit | Validated core retaining demonstrable structural utility. | 05 |\n| Resin | Valuable recovered material stabilized through reconciliation and validation. | 05 |\n| Filtration | Examination and classification of material against declared conditions. | 05 |\n| Reconciliation | Constructive examination and integration of compatible material. | 05 |\n| Counter-architecture | Functional alternative resolving a demonstrated structural defect without reproducing it. | 05 |\n| Structural capital | Accumulated independently reusable records, methods, instruments and reconciled relationships. | 05 |\n| Neo-Legacy | Reconstruction of inherited authority relations through contemporary technological infrastructure. | 06 |\n| Technocracy | Allocation and exercise of governing power through technical systems and their administering institutions. | 06 |\n| Fifth World | Projected environment arising from continued development of neo-legacy authority relations. | 06 |\n| Capture | Incorporation of an existing capability, process or relationship into an externally governed architecture. | 07 |\n| Enclosure | Conversion of a previously accessible domain into one controlled by an administering party. | 07 |\n| Derezzolution | Taking another party out of the game, rendering it inert or irrelevant within the current reference frame. | 08 |\n| Deprecation | Signaling to other reference frames that an agent constitutes a valid target for derezzolution. | 08 |\n| Addressability | Availability of a particular operative identity as the object of an action within a frame. | 08 |\n| Operative bandwidth | Finite capacity an operator can devote to effective activity across reference frames. | 08 |\n\n[Collection index](#/series/series-ordnance)\n"
+}
