@@ -1503,6 +1503,48 @@ body { isolation:isolate; }
 @media print, (prefers-reduced-motion:reduce) {
   #tm-ambient-glass { display:none!important; }
 }
+
+/* Reference tree and restrained navigation feedback. */
+.left-rail-info .canon-tree { padding:4px 0 8px; }
+.left-rail-info .canon-folder.info-slot { padding:7px 0 5px; border-top:1px solid var(--gold-subtle); }
+.left-rail-info .canon-folder > summary {
+  display:flex; align-items:flex-start; gap:5px; cursor:pointer; list-style:none;
+  color:var(--gold); font-size:11px; line-height:1.5; font-weight:700; padding:4px 3px;
+}
+.left-rail-info .canon-folder > summary::-webkit-details-marker {display:none}
+.left-rail-info .canon-folder > summary::before {
+  content:'▸'; flex:0 0 9px; color:var(--gold); font-size:10px; line-height:1.6;
+}
+.left-rail-info .canon-folder[open] > summary::before { content:'▾'; }
+.left-rail-info .canon-folder > .canon-links {
+  margin:3px 0 3px 7px; padding:0 5px 0 8px;
+  border-left:1px solid var(--gold-subtle);
+}
+.left-rail-info .canon-links li {margin:0; position:relative;}
+.left-rail-info .canon-links li:not(.canon-subfolder)::before {
+  content:''; position:absolute; left:-8px; top:10px; width:5px;
+  border-top:1px solid var(--gold-subtle); pointer-events:none;
+}
+.left-rail-info .canon-links a,.left-rail-info .canon-links li > span {
+  display:block; padding:3px 0; line-height:1.45; overflow-wrap:anywhere;
+}
+.left-rail-info .canon-links a {text-decoration:none;}
+.left-rail-info .canon-subfolder > details {padding:2px 0;}
+:is(.canon-tree a,.canon-tree summary,.section-bar a,.timeline-entry,.directory-archive,.directory-series,.article-toc-list a,.article-end > a,.inline-link) {
+  transition:transform .14s ease,color .14s ease,text-decoration-color .14s ease;
+}
+:is(.canon-tree a,.canon-tree summary,.section-bar a,.timeline-entry,.directory-archive,.directory-series,.article-toc-list a,.article-end > a,.inline-link):hover {
+  transform:translateX(4px);
+}
+:is(.canon-tree a,.section-bar a,.timeline-entry,.directory-archive,.directory-series,.article-toc-list a,.article-end > a,.inline-link)[aria-current],
+:is(.canon-tree a,.section-bar a,.timeline-entry,.directory-archive,.directory-series,.article-toc-list a,.article-end > a,.inline-link):active {
+  text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:3px;
+}
+.article-body a:active {text-decoration:underline; text-underline-offset:3px;}
+.article-body a:hover {color:var(--gold);}
+@media(prefers-reduced-motion:reduce) {
+  :is(.canon-tree a,.canon-tree summary,.section-bar a,.timeline-entry,.directory-archive,.directory-series,.article-toc-list a,.article-end > a,.inline-link) {transition:none}
+}
   </style>
 </head>
 <body>
@@ -1544,11 +1586,13 @@ body { isolation:isolate; }
     <aside class="left-rail-info" id="left-rail-info" aria-label="Phi Labs canon">
       <div class="rail-topline"><span class="small-gold-square" aria-hidden="true"></span> REFERENCE</div>
       <div class="directory-subline">THE CANON</div>
-      <section class="info-slot"><h2><a href="#/series/series-the-structure-of-things" style="color:inherit;text-decoration:underline;text-underline-offset:2px">The Structure of Things</a></h2><ul class="canon-links"><li><a href="#/article/structuralism-an-introduction-and-deep-dive">1. An Introduction and Deep Dive into Structuralism</a></li><li><a href="#/article/2-6-the-structure-of-things-the-connections-have-rules">2. The Connections Have Rules</a></li><li><a href="#/article/3-6-the-structure-of-things-when-the-parts-become-a-whole">3. When the Parts Become a Whole</a></li><li><a href="#/article/4-6-the-structure-of-things-who-gets-to-decide">4. Who Gets to Decide?</a></li><li><a href="#/article/5-6-the-structure-of-things-when-different-things-work-the-same-way">5. When Different Things Work the Same Way</a></li><li><a href="#/article/6-6-the-structure-of-things-learning-to-see-structure">6. Learning to See Structure</a></li></ul></section>
-      <section class="info-slot"><h2>Foundations</h2><ul class="canon-links"><li><a href="https://doi.org/10.5281/zenodo.24708446">The Baseline</a></li><li><a href="#/article/structuralist-methodology-foundations-for-actionable-discourse-in-contemporary-p">Structuralist Methodology</a></li><li><span>Standing and Recourse <small>— pending link</small></span></li></ul></section>
-      <section class="info-slot"><h2>Structural Diagnosis</h2><ul class="canon-links"><li><a href="https://doi.org/10.5281/zenodo.24061671">The Architecture of Control</a></li><li><a href="#/article/the-architecture-of-power-vol-ii-the-architecture-of-denial">The Architecture of Denial</a></li></ul></section>
-      <section class="info-slot"><h2>Counterarchitecture</h2><ul class="canon-links"><li><a href="#/article/first-strike-denied-the-epistemic-vaccine">The Vaccine</a></li><li><a href="#/series/series-ordnance">ORDNANCE — Collection index</a></li><li><a href="articles/ordnance/articles/01-the-baseline.html">1. The Baseline</a></li><li><a href="articles/ordnance/articles/02-standing-and-recourse.html">2. Standing and Recourse</a></li><li><a href="articles/ordnance/articles/03-the-legacy.html">3. The Legacy</a></li><li><a href="articles/ordnance/articles/04-control-and-denial.html">4. Control and Denial</a></li><li><a href="articles/ordnance/articles/05-silt-grit-resin.html">5. Silt → Grit → Resin</a></li><li><a href="articles/ordnance/articles/06-neo-legacy-and-fifth-world.html">6. The Neo-Legacy and the Fifth World</a></li><li><a href="articles/ordnance/articles/07-capture-and-enclosure.html">7. Capture and Enclosure</a></li><li><a href="articles/ordnance/articles/08-derezzolution-and-deprecation.html">8. Derezzolution and Deprecation</a></li><li><a href="articles/ordnance/lexicon.html">Terminology register</a></li></ul></section>
-      <section class="info-slot"><h2>Reconstruction</h2><ul class="canon-links"><li><span>Policy <small>— pending link</small></span></li><li><span>Specifications <small>— pending link</small></span></li><li><a href="#/article/r-a-i-d-license">R.A.I.D. License</a></li></ul></section>
+      <nav class="canon-tree" aria-label="Canon folders">
+      <details class="info-slot canon-folder" open><summary>The Structure of Things</summary><ul class="canon-links"><li><a href="#/series/series-the-structure-of-things">Collection index</a></li><li><a href="#/article/structuralism-an-introduction-and-deep-dive">1. An Introduction and Deep Dive into Structuralism</a></li><li><a href="#/article/2-6-the-structure-of-things-the-connections-have-rules">2. The Connections Have Rules</a></li><li><a href="#/article/3-6-the-structure-of-things-when-the-parts-become-a-whole">3. When the Parts Become a Whole</a></li><li><a href="#/article/4-6-the-structure-of-things-who-gets-to-decide">4. Who Gets to Decide?</a></li><li><a href="#/article/5-6-the-structure-of-things-when-different-things-work-the-same-way">5. When Different Things Work the Same Way</a></li><li><a href="#/article/6-6-the-structure-of-things-learning-to-see-structure">6. Learning to See Structure</a></li></ul></details>
+      <details class="info-slot canon-folder" open><summary>Foundations</summary><ul class="canon-links"><li><a href="https://doi.org/10.5281/zenodo.24708446">The Baseline</a></li><li><a href="#/article/structuralist-methodology-foundations-for-actionable-discourse-in-contemporary-p">Structuralist Methodology</a></li><li><span>Standing and Recourse <small>— pending link</small></span></li></ul></details>
+      <details class="info-slot canon-folder" open><summary>Structural Diagnosis</summary><ul class="canon-links"><li><a href="https://doi.org/10.5281/zenodo.24061671">The Architecture of Control</a></li><li><a href="#/article/the-architecture-of-power-vol-ii-the-architecture-of-denial">The Architecture of Denial</a></li></ul></details>
+      <details class="info-slot canon-folder" open><summary>Counterarchitecture</summary><ul class="canon-links"><li><a href="#/article/first-strike-denied-the-epistemic-vaccine">The Vaccine</a></li><li class="canon-subfolder"><details class="canon-folder" open><summary>ORDNANCE</summary><ul class="canon-links"><li><a href="#/series/series-ordnance">Collection index</a></li><li><a href="articles/ordnance/articles/01-the-baseline.html">1. The Baseline</a></li><li><a href="articles/ordnance/articles/02-standing-and-recourse.html">2. Standing and Recourse</a></li><li><a href="articles/ordnance/articles/03-the-legacy.html">3. The Legacy</a></li><li><a href="articles/ordnance/articles/04-control-and-denial.html">4. Control and Denial</a></li><li><a href="articles/ordnance/articles/05-silt-grit-resin.html">5. Silt → Grit → Resin</a></li><li><a href="articles/ordnance/articles/06-neo-legacy-and-fifth-world.html">6. The Neo-Legacy and the Fifth World</a></li><li><a href="articles/ordnance/articles/07-capture-and-enclosure.html">7. Capture and Enclosure</a></li><li><a href="articles/ordnance/articles/08-derezzolution-and-deprecation.html">8. Derezzolution and Deprecation</a></li><li><a href="articles/ordnance/lexicon.html">Terminology register</a></li></ul></details></li></ul></details>
+      <details class="info-slot canon-folder" open><summary>Reconstruction</summary><ul class="canon-links"><li><span>Policy <small>— pending link</small></span></li><li><span>Specifications <small>— pending link</small></span></li><li><a href="#/article/r-a-i-d-license">R.A.I.D. License</a></li></ul></details>
+      </nav>
     </aside>
 
     <div class="tm-hive-workspace" id="tm-hive-workspace">
@@ -2583,6 +2627,19 @@ function mountSectionNav() {
   links.push('<a href="hivemind/index.html" class="nav-hivemind" data-tm-hive-toggle aria-controls="tm-hive-panel" aria-expanded="false">THE HIVEMIND</a>');
   nav.innerHTML = links.join('');
 }
+function updateReferenceLinks(r) {
+  const expected=r.type==='article'?'#/article/'+encodeURIComponent(r.id):r.type==='series'?'#/series/'+encodeURIComponent(r.id):r.type==='gallery'?'#/gallery/'+encodeURIComponent(r.id):r.type==='section'?sectionUrl(r.id):'';
+  document.querySelectorAll('.canon-tree a,.right-rail .timeline-entry').forEach(link=>{
+    const match=Boolean(expected&&link.getAttribute('href')===expected);
+    if(match){
+      link.setAttribute('aria-current','page');
+      if(link.closest('.canon-tree')){
+        let branch=link.closest('details.canon-folder');
+        while(branch){branch.open=true;branch=branch.parentElement.closest('details.canon-folder');}
+      }
+    }else link.removeAttribute('aria-current');
+  });
+}
 function updateNavigation(r) {
   let active = r.type === 'section' ? r.id : r.type === 'classified' ? 'classifieds' : null;
   if (r.type === 'article' || r.type === 'gallery') {
@@ -2996,6 +3053,7 @@ async function render(preserveScroll = false) {
     }
   } else main.innerHTML = notFound();
   renderDirectory(r);
+  updateReferenceLinks(r);
   mountRecourse();
   if (r.type === 'article') {
     const entry=content.articles.find(a=>a.id===r.id);
