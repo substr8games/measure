@@ -1,7 +1,7 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-04T08:50:36.960Z",
+  "updatedAt": "2026-12-04T08:54:23.037Z",
   "items": [
     {
       "schema": "phi-labs.media.v1",
@@ -81,7 +81,8 @@
       "summary": "Public economic assistance is a familiar feature of American life. It pays for food, housing and medical care. It also protects agricultural revenue, subsidizes insurance premiums, finances business development and reduces the tax obligations of profitable enterprises. These functions belong in the same examination of the welfare state.",
       "section": "humanities",
       "sections": [
-        "humanities"
+        "humanities",
+        "public-discourse"
       ],
       "tags": [
         "welfare",
@@ -94,7 +95,7 @@
       "author": "Phi Labs Investigates",
       "published": "2026-12-03",
       "date": "2026-12-03",
-      "updatedAt": "2026-12-04T08:50:29.714Z",
+      "updatedAt": "2026-12-04T08:54:19.661Z",
       "readingMinutes": 11,
       "classification": "investigation",
       "content": "articles/an-honest-treatment-of-the-modern-welfare-state.json",
