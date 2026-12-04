@@ -1,0 +1,60 @@
+{
+  "schema": "phi-labs.series.v1",
+  "version": 1,
+  "id": "series-the-structure-of-things",
+  "visibility": "public",
+  "title": "The Structure of Things",
+  "subtitle": "An introduction and deep dive into structuralism",
+  "description": "Why do systems behave in ways their individual parts cannot explain? From traffic intersections to institutional accountability, The Structure of Things introduces structuralism as a method for understanding how relationships, organization, and constraints determine the behavior of complex systems.",
+  "section": "humanities",
+  "entries": [
+    {
+      "id": "structuralism-an-introduction-and-deep-dive",
+      "title": "An Introduction and Deep Dive into Structuralism",
+      "sourceArticleId": "structuralism-an-introduction-and-deep-dive",
+      "url": "#/article/structuralism-an-introduction-and-deep-dive",
+      "classification": "deep-dive",
+      "status": "published"
+    },
+    {
+      "id": "2-6-the-structure-of-things-the-connections-have-rules",
+      "title": "The Connections Have Rules",
+      "sourceArticleId": "2-6-the-structure-of-things-the-connections-have-rules",
+      "url": "#/article/2-6-the-structure-of-things-the-connections-have-rules",
+      "classification": "deep-dive",
+      "status": "published"
+    },
+    {
+      "id": "3-6-the-structure-of-things-when-the-parts-become-a-whole",
+      "title": "When the Parts Become a Whole",
+      "sourceArticleId": "3-6-the-structure-of-things-when-the-parts-become-a-whole",
+      "url": "#/article/3-6-the-structure-of-things-when-the-parts-become-a-whole",
+      "classification": "deep-dive",
+      "status": "published"
+    },
+    {
+      "id": "4-6-the-structure-of-things-who-gets-to-decide",
+      "title": "Who Gets to Decide?",
+      "sourceArticleId": "4-6-the-structure-of-things-who-gets-to-decide",
+      "url": "#/article/4-6-the-structure-of-things-who-gets-to-decide",
+      "classification": "deep-dive",
+      "status": "published"
+    },
+    {
+      "id": "5-6-the-structure-of-things-when-different-things-work-the-same-way",
+      "title": "When Different Things Work the Same Way",
+      "sourceArticleId": "5-6-the-structure-of-things-when-different-things-work-the-same-way",
+      "url": "#/article/5-6-the-structure-of-things-when-different-things-work-the-same-way",
+      "classification": "deep-dive",
+      "status": "published"
+    },
+    {
+      "id": "6-6-the-structure-of-things-learning-to-see-structure",
+      "title": "Learning to See Structure",
+      "sourceArticleId": "6-6-the-structure-of-things-learning-to-see-structure",
+      "url": "#/article/6-6-the-structure-of-things-learning-to-see-structure",
+      "classification": "deep-dive",
+      "status": "published"
+    }
+  ]
+}

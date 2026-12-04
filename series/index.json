@@ -10,6 +10,15 @@
       "section": "humanities",
       "installments": 8,
       "content": "series/series-ordnance.json"
+    },
+    {
+      "id": "series-the-structure-of-things",
+      "visibility": "public",
+      "title": "The Structure of Things",
+      "subtitle": "An introduction and deep dive into structuralism",
+      "section": "humanities",
+      "installments": 6,
+      "content": "series/series-the-structure-of-things.json"
     }
   ]
 }
