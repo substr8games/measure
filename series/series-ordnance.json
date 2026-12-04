@@ -1,0 +1,68 @@
+{
+  "schema": "phi-labs.series.v1",
+  "version": 1,
+  "id": "series-ordnance",
+  "visibility": "public",
+  "title": "ORDNANCE",
+  "subtitle": "Everything You Need to Know About the Legacy, Neo-Legacy, and How to Keep from Getting Derezzed in the Fifth World",
+  "description": "Eight foundational texts and a terminology register. Rev01 working edition. The collection establishes a vocabulary for recognizing and navigating architectures of authority.",
+  "section": "humanities",
+  "entries": [
+    {
+      "id": "ordnance-1",
+      "title": "The Baseline",
+      "url": "articles/ordnance/articles/01-the-baseline.html",
+      "classification": "deep-dive",
+      "status": "published"
+    },
+    {
+      "id": "ordnance-2",
+      "title": "Standing and Recourse",
+      "url": "articles/ordnance/articles/02-standing-and-recourse.html",
+      "classification": "deep-dive",
+      "status": "published"
+    },
+    {
+      "id": "ordnance-3",
+      "title": "The Legacy",
+      "url": "articles/ordnance/articles/03-the-legacy.html",
+      "classification": "deep-dive",
+      "status": "published"
+    },
+    {
+      "id": "ordnance-4",
+      "title": "Control and Denial",
+      "url": "articles/ordnance/articles/04-control-and-denial.html",
+      "classification": "deep-dive",
+      "status": "published"
+    },
+    {
+      "id": "ordnance-5",
+      "title": "Silt → Grit → Resin",
+      "url": "articles/ordnance/articles/05-silt-grit-resin.html",
+      "classification": "deep-dive",
+      "status": "published"
+    },
+    {
+      "id": "ordnance-6",
+      "title": "The Neo-Legacy and the Fifth World",
+      "url": "articles/ordnance/articles/06-neo-legacy-and-fifth-world.html",
+      "classification": "deep-dive",
+      "status": "published"
+    },
+    {
+      "id": "ordnance-7",
+      "title": "Capture and Enclosure",
+      "url": "articles/ordnance/articles/07-capture-and-enclosure.html",
+      "classification": "deep-dive",
+      "status": "published"
+    },
+    {
+      "id": "ordnance-8",
+      "title": "Derezzolution and Deprecation",
+      "url": "articles/ordnance/articles/08-derezzolution-and-deprecation.html",
+      "classification": "deep-dive",
+      "status": "published"
+    }
+  ]
+}

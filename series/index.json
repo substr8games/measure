@@ -1,0 +1,15 @@
+{
+  "schema": "phi-labs.series-index.v1",
+  "version": 1,
+  "items": [
+    {
+      "id": "series-ordnance",
+      "visibility": "public",
+      "title": "ORDNANCE",
+      "subtitle": "Everything You Need to Know About the Legacy, Neo-Legacy, and How to Keep from Getting Derezzed in the Fifth World",
+      "section": "humanities",
+      "installments": 8,
+      "content": "series/series-ordnance.json"
+    }
+  ]
+}
