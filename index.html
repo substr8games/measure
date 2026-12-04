@@ -2575,7 +2575,7 @@ function renderDirectory(r) {
 }
 function mountSectionNav() {
   // Rev60: Explicit public navigation. Archived section routes remain readable.
-  const links = ['humanities','technology','public-discourse','internal'].map(id =>
+  const links = ['humanities','technology','public-discourse','internal','curiosities'].map(id =>
     `<a href="${sectionUrl(id)}" data-nav="${id}">${escapeHTML(section(id).name)}</a>`
   );
   links.push('<a href="#/" class="nav-wire" data-open-wire aria-haspopup="dialog">THE WIRE</a>');
