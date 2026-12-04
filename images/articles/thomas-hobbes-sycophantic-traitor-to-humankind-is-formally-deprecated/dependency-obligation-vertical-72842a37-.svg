@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 970" role="img" aria-labelledby="title desc">
+
+
+<defs>
+<style>
+text{font-family:system-ui,sans-serif;fill:#f2edf5}.eyebrow{font-size:13px;font-weight:700;letter-spacing:2px;fill:#b293e5}.title{font-size:34px;font-weight:700}.sub{font-size:17px;fill:#b9afbf}.card{fill:#201a25;stroke:#756184;stroke-width:1.8}.focus{fill:#241d2b;stroke:#b293e5;stroke-width:2}.h{font-size:25px;font-weight:700}.body{font-size:19px;fill:#d7cedd}.tag{font-size:13px;font-weight:700;letter-spacing:1px;fill:#e0a353}.label{font-size:14px;font-weight:600;fill:#d8c7ec}.line{fill:none;stroke:#b293e5;stroke-width:2.5;stroke-linecap:round}.note{font-size:17px;fill:#b9afbf}.rule{stroke:#685578;stroke-width:1}
+</style>
+<marker id="arrow" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L11 5.5L0 11Z" fill="#b293e5"/></marker>
+</defs>
+<text class="eyebrow" x="36" y="29">THE MEASURE / PHI LABS RESEARCH</text>
+<text class="title" x="36" y="73">From Dependency to Obligation</text>
+<text class="sub" x="36" y="103">How material dependency can be converted into</text>
+<text class="sub" x="36" y="125">an administratively recognizable obligation.</text>
+<rect class="focus" x="36" y="155" width="648" height="140" rx="12"/>
+<text class="tag" x="62" y="183">01 / CONDITION</text>
+<text class="h" x="62" y="217">Material dependency</text>
+<text class="body" x="62" y="248">Survival, subsistence, safety, mobility or livelihood</text>
+<text class="body" x="62" y="273">depend upon another party or institution.</text>
+<path class="line" d="M360 295V337" marker-end="url(#arrow)"/>
+<text class="label" x="375" y="320">Narrows</text>
+<rect class="card" x="36" y="343" width="648" height="140" rx="12"/>
+<text class="tag" x="62" y="371">02 / CHOICE</text>
+<text class="h" x="62" y="405">Constrained alternatives</text>
+<text class="body" x="62" y="436">The subject faces a limited choice set in which</text>
+<text class="body" x="62" y="461">refusal may carry intolerable consequences.</text>
+<path class="line" d="M360 483V525" marker-end="url(#arrow)"/>
+<text class="label" x="375" y="508">Records</text>
+<rect class="card" x="36" y="531" width="648" height="140" rx="12"/>
+<text class="tag" x="62" y="559">03 / RECORD</text>
+<text class="h" x="62" y="593">Recorded consent</text>
+<text class="body" x="62" y="624">Submission is documented as agreement, covenant,</text>
+<text class="body" x="62" y="649">contract or formally recognized assent.</text>
+<path class="line" d="M360 671V713" marker-end="url(#arrow)"/>
+<text class="label" x="375" y="696">Enables</text>
+<rect class="focus" x="36" y="719" width="648" height="140" rx="12"/>
+<text class="tag" x="62" y="747">04 / ENFORCEMENT</text>
+<text class="h" x="62" y="781">Enforceable obligation</text>
+<text class="body" x="62" y="812">The record of consent becomes a basis for enforcing</text>
+<text class="body" x="62" y="837">labor, obedience or compliance.</text>
+<path class="rule" d="M36 887H684"/>
+<text class="tag" x="36" y="911">STRUCTURAL PROPOSITION</text>
+<text class="note" x="36" y="936">The coercive condition need not disappear when</text>
+<text class="note" x="36" y="958">submission is recorded as consent.</text>
+</svg>

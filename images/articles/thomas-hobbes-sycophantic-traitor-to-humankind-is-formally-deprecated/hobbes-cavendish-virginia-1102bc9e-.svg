@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 740" role="img" aria-labelledby="title desc">
+
+
+<defs>
+<style>
+text{font-family:system-ui,sans-serif;fill:#f2edf5} .eyebrow{font-size:13px;font-weight:700;letter-spacing:2px;fill:#b293e5}.title{font-size:31px;font-weight:700}.sub{font-size:16px;fill:#b9afbf}.card{fill:#201a25;stroke:#756184;stroke-width:1.8}.focus{fill:#241d2b;stroke:#b293e5;stroke-width:2}.h{font-size:23px;font-weight:700}.body{font-size:16px;fill:#d7cedd}.tag{font-size:13px;font-weight:700;letter-spacing:.6px;fill:#e0a353}.label{font-size:14px;font-weight:600;fill:#d8c7ec}.gold{fill:#e0a353}.line{fill:none;stroke:#b293e5;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.line-gold{stroke:#e0a353}.note{font-size:15px;fill:#b9afbf}.rule{stroke:#685578;stroke-width:1}
+</style>
+<marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#b293e5"/></marker>
+<marker id="arrow-gold" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#e0a353"/></marker>
+</defs>
+
+<text class="eyebrow" x="36" y="30">THE MEASURE / PHI LABS RESEARCH</text>
+<text class="title" x="36" y="72">Hobbes, the Cavendish Family, and the Virginia Company</text>
+<text class="sub" x="36" y="101">Institutional relationships · 1622–1624</text>
+
+<rect class="card" x="280" y="136" width="520" height="190" rx="12"/>
+<text class="tag" x="304" y="164">ARISTOCRATIC PATRONAGE</text>
+<text class="h" x="304" y="195">The Cavendish family</text>
+<text class="body" x="304" y="224">Employment, intellectual access and protection.</text>
+<path class="rule" d="M304 240H776"/>
+<text class="h" x="304" y="269" style="font-size:20px">William Cavendish</text>
+<text class="body" x="304" y="295">2nd Earl of Devonshire</text>
+
+<path class="line" d="M280 202H153V463" marker-end="url(#arrow)"/>
+<text class="label" x="165" y="351">Patronage</text>
+<text class="label" x="165" y="370">and employment</text>
+<path class="line line-gold" d="M350 326V463" marker-end="url(#arrow-gold)"/>
+<text class="label gold" x="362" y="382">Company interest</text>
+<text class="label gold" x="362" y="402">19 June 1622</text>
+
+<rect class="focus" x="36" y="464" width="380" height="183" rx="12"/>
+<text class="tag" x="60" y="494">PHILOSOPHER / ADMINISTRATOR</text>
+<text class="h" x="60" y="526">Thomas Hobbes</text>
+<text class="body" x="60" y="555">Tutor and participant in aristocratic</text>
+<text class="body" x="60" y="578">and colonial corporate environments.</text>
+<text class="body" x="60" y="614">Company interest received in 1622.</text>
+<rect class="card" x="650" y="464" width="394" height="183" rx="12"/>
+<text class="tag" x="674" y="494">COLONIAL CORPORATE APPARATUS</text>
+<text class="h" x="674" y="526">Virginia Company of London</text>
+<text class="body" x="674" y="555">Investment, territorial administration</text>
+<text class="body" x="674" y="578">and organization of dependent labor.</text>
+<text class="body" x="674" y="614">Charter terminated in 1624.</text>
+<path class="line" d="M416 550H650" marker-end="url(#arrow)"/>
+<text class="label" x="533" y="507" text-anchor="middle">Administrative</text>
+<text class="label" x="533" y="525" text-anchor="middle">participation</text>
+<text class="label" x="533" y="575" text-anchor="middle">Meetings and documents</text>
+<text class="label" x="533" y="595" text-anchor="middle">1622–1623</text>
+<path class="rule" d="M36 679H1044"/>
+<text class="tag" x="36" y="705">STRUCTURAL SIGNIFICANCE</text>
+<text class="note" x="36" y="728">Hobbes encountered aristocratic patronage and colonial corporate administration before publishing Leviathan in 1651.</text>
+</svg>
