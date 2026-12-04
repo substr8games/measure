@@ -3548,6 +3548,7 @@ window.addEventListener('hashchange', () => render());
     return palette[palette.length-1];
   };
   let width=0,height=0,scale=1,panes=[],frame=null,last=0,elapsed=0;
+  let meteor=null,meteorDelay=random(8,18);
   function newPane(initial=false){
     const depth=Math.random(),color=chooseColor();
     const size=random(8,13)+35*Math.pow(depth,1.35);
@@ -3571,11 +3572,41 @@ window.addEventListener('hashchange', () => render());
     canvas.width=Math.max(1,Math.round(width*scale));
     canvas.height=Math.max(1,Math.round(height*scale));
     ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
-    const count=Math.max(8,Math.min(44,Math.round(width*height/52000)));
+    const count=Math.round(2.5*Math.max(8,Math.min(44,Math.round(width*height/52000))));
+    if(meteor){meteor.x*=oldWidth?width/oldWidth:1;meteor.y*=oldHeight?height/oldHeight:1;}
     for(const p of panes){p.x*=oldWidth?width/oldWidth:1;p.y*=oldHeight?height/oldHeight:1;}
     panes=panes.slice(0,count);
     while(panes.length<count)panes.push(newPane(true));
     panes.sort((a,b)=>a.depth-b.depth);
+  }
+  function paintMeteor(dt){
+    if(!meteor){
+      meteorDelay-=dt;
+      if(meteorDelay>0)return;
+      const x=random(width*.12,width*.88),direction=x<width*.5?1:-1;
+      const garnet=Math.random()<.5;
+      meteor={x,y:-24,vx:direction*random(190,330),vy:random(390,570),
+        size:random(9,16),age:0,glow:garnet?'#d86d8f':'#bd92d2',
+        core:garnet?'#f3b9cb':'#e6c8f2'};
+    }
+    const m=meteor;
+    m.x+=m.vx*dt;m.y+=m.vy*dt;m.age+=dt;
+    if(m.y>height+120||m.x<-120||m.x>width+120){
+      meteor=null;meteorDelay=random(18,40);return;
+    }
+    const fade=Math.min(1,m.age/.16);
+    ctx.save();
+    // A short fading sequence of square afterimages, not a continuous neon line.
+    ctx.fillStyle=m.glow;
+    for(let i=7;i>=1;i--){
+      const lag=i*.024,s=m.size*(1-i*.065);
+      ctx.globalAlpha=fade*.23*(1-i/8);
+      ctx.fillRect(m.x-m.vx*lag-s/2,m.y-m.vy*lag-s/2,s,s);
+    }
+    ctx.shadowColor=m.glow;ctx.shadowBlur=14*scale;
+    ctx.fillStyle=m.core;ctx.globalAlpha=.72*fade;
+    ctx.fillRect(m.x-m.size/2,m.y-m.size/2,m.size,m.size);
+    ctx.restore();
   }
   function paint(dt){
     ctx.clearRect(0,0,width,height);
@@ -3589,7 +3620,7 @@ window.addEventListener('hashchange', () => render());
     }
     if(changed)panes.sort((a,b)=>a.depth-b.depth);
     for(const p of panes){
-      // No outlines, glow, trails or foreground overlay.
+      // Ordinary panes remain unlit; only the occasional meteor glows.
       ctx.globalAlpha=p.alpha*p.tintAlpha;
       ctx.fillStyle=p.color;
       if('filter' in ctx)ctx.filter=p.blur>.15?'blur('+((p.blur*scale).toFixed(2))+'px)':'none';
@@ -3597,6 +3628,7 @@ window.addEventListener('hashchange', () => render());
     }
     ctx.globalAlpha=1;
     if('filter' in ctx)ctx.filter='none';
+    paintMeteor(dt);
   }
   function stop(){
     if(frame!==null)window.cancelAnimationFrame(frame);
