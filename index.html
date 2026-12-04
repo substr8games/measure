@@ -1484,6 +1484,14 @@ img { filter: drop-shadow(var(--tm-shadow-image)); }
   .article-row, .article-row .row-cover { transition: none; }
   .article-row:hover .row-cover, .article-row:focus-visible .row-cover { transform: none; }
 }
+
+/* Equations follow the reader's color and scroll independently at narrow widths. */
+.tm-math { color: inherit; }
+.tm-math-display { display:block; max-width:100%; overflow-x:auto; overflow-y:hidden; padding:.35em .15em .5em; margin:.8em 0; text-align:center; white-space:pre-wrap; scrollbar-width:thin; scrollbar-color:var(--gold-soft) transparent; }
+.tm-math .katex { color:inherit; font-size:1.08em; text-shadow:none; white-space:normal; }
+.tm-math-display .katex-display { margin:.3em 0; }
+.tm-math-display .katex-display > .katex { min-width:max-content; }
+@media print {.tm-math-display{overflow:visible;break-inside:avoid}}
   </style>
 </head>
 <body>
@@ -1909,8 +1917,92 @@ const hrefSafe = raw => {
   if (/^(?:https?:\/\/|mailto:|#|images\/|articles\/|\.\/|\.\.\/|\/)/i.test(url) && !/[\s<>"']/.test(url) && !url.includes('..\\')) return url;
   return '';
 };
-function inlineMarkdown(text) {
-  let out = esc(text);
+/* Preserve TeX before Markdown interprets underscores, stars and line breaks. */
+function tmMathMarkup(tex,display,raw){
+  return '<span class="tm-math'+(display?' tm-math-display':'')+'" data-tm-tex="'+esc(tex)+'" data-tm-display="'+String(display)+'">'+esc(raw)+'</span>';
+}
+function tmProtectMath(text){
+  const source=String(text??'');
+  let marker='\uE000TMATH';
+  while(source.includes(marker))marker+='X';
+  const saved=[];
+  const token=(raw,tex,display,code=false)=>{
+    const key=marker+saved.length+'\uE001';
+    saved.push({key,raw,html:code?'<code>'+esc(tex)+'</code>':tmMathMarkup(tex,display,raw)});
+    return key;
+  };
+  const pattern=/\x60([^\x60\n]+)\x60|(?<!\\)\\\[([\s\S]+?)\\\]|(?<!\\)\\\((.+?)\\\)|(?<![\\$])\$\$([\s\S]+?)\$\$(?!\$)|(?<![\\$])\$(?![\s$])((?:\\.|[^$\n\\])+?)(?<!\s)\$(?![\d$])/g;
+  const protectedText=source.replace(pattern,(raw,code,bracket,paren,double,single)=>{
+    if(code!==undefined)return token(raw,code,false,true);
+    const tex=bracket??paren??double??single;
+    return tex.trim()?token(raw,tex,bracket!==undefined||double!==undefined):raw;
+  });
+  const literal=out=>saved.reduce((v,x)=>v.split(x.key).join(esc(x.raw)),out);
+  return {text:protectedText.replace(/\\\$/g,'$'),restore(html){
+    // Attributes get escaped original text, never generated markup.
+    return html.replace(/<[^>]*>|[^<]+/g,part=>part.startsWith('<')?literal(part):saved.reduce((v,x)=>v.split(x.key).join(x.html),part));
+  }};
+}
+function tmMathPlain(text){const p=tmProtectMath(text);return p.restore(esc(p.text))}
+function tmDisplayBlock(lines,start){
+  const line=lines[start].trim();
+  const delimiter=line.startsWith('$$')?'$$':line.startsWith('\\[')?'\\[':'';
+  if(!delimiter)return null;
+  const close=delimiter==='$$'?'$$':'\\]';
+  const rest=line.slice(delimiter.length);
+  if(rest.endsWith(close)&&rest.slice(0,-close.length).trim()){
+    const tex=rest.slice(0,-close.length);
+    return {tex,raw:line,next:start+1};
+  }
+  if(rest.trim())return null;
+  for(let i=start+1;i<lines.length;i++){
+    if(lines[i].trim()===close){
+      const tex=lines.slice(start+1,i).join('\n');
+      return tex.trim()?{tex,raw:lines.slice(start,i+1).join('\n'),next:i+1}:null;
+    }
+  }
+  return null;
+}
+let tmMathEnginePromise=null;
+function tmMathEngine(){
+  if(tmMathEnginePromise)return tmMathEnginePromise;
+  const assets=[
+    {tag:'link',url:'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css',integrity:'sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG'},
+    {tag:'script',url:'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js',integrity:'sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE'}
+  ];
+  const nodes=[];
+  tmMathEnginePromise=Promise.all(assets.map(asset=>new Promise((resolve,reject)=>{
+    const node=document.createElement(asset.tag);nodes.push(node);
+    node.integrity=asset.integrity;node.crossOrigin='anonymous';node.referrerPolicy='no-referrer';
+    node.onload=resolve;node.onerror=()=>reject(new Error('Math asset unavailable'));
+    if(asset.tag==='link'){node.rel='stylesheet';node.href=asset.url}else{node.src=asset.url;node.async=true}
+    document.head.append(node);
+  }))).then(()=>{
+    if(!window.katex||typeof window.katex.render!=='function')throw Error('Math engine unavailable');
+    return window.katex;
+  }).catch(error=>{nodes.forEach(n=>n.remove());tmMathEnginePromise=null;throw error});
+  return tmMathEnginePromise;
+}
+async function tmTypesetMath(root){
+  if(!root)return;
+  const nodes=[...root.querySelectorAll('.tm-math[data-tm-tex]')];
+  if(!nodes.length)return;
+  let engine;
+  try{engine=await tmMathEngine()}catch(error){console.warn('Measure math: source retained',error.message);return}
+  if(!root.isConnected)return;
+  for(const node of nodes){
+    if(!node.isConnected||node.dataset.tmRendered)continue;
+    const fallback=node.textContent;
+    try{
+      engine.render(node.dataset.tmTex,node,{displayMode:node.dataset.tmDisplay==='true',throwOnError:true,trust:false,strict:'warn',maxExpand:1000,maxSize:30,output:'htmlAndMathml'});
+      node.dataset.tmRendered='true';
+    }catch(error){node.textContent=fallback;node.title='Equation could not be typeset; source retained';console.warn('Measure math:',error.message)}
+  }
+}
+
+function inlineMarkdown(text,lineBreaks=false) {
+  const protectedMath=tmProtectMath(text);
+  let out = esc(protectedMath.text);
   out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (_,alt,url) => {
     const path = hrefSafe(url); return path ? `<img src="${esc(path)}" alt="${alt}" loading="lazy">` : alt;
   });
@@ -1922,7 +2014,7 @@ function inlineMarkdown(text) {
     .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g,'<em>$1</em>')
     .replace(/~~([^~\n]+)~~/g,'<del>$1</del>')
     .replace(/`([^`\n]+)`/g,'<code>$1</code>');
-  return out;
+  return protectedMath.restore(lineBreaks?out.replace(/\n/g,'<br>'):out);
 }
 // Editorial grid extension: {[| first cell / | next cell |] [| next row ... |]}
 // A standalone [| ... |] is also valid as one row. Only line-leading | creates a column.
@@ -1973,7 +2065,7 @@ function tokenizeMarkdown(md) {
   const lines = String(md || '').replace(/\r\n?/g,'\n').split('\n');
   const blocks = [];
   let i=0;
-  const begins = s => /^(?:\s*$|#{1,6} |```|~~~|>\s?|\s*[-*+] |\s*\d+\. |\s*(?:---|___|\*\*\*)\s*$)/.test(s);
+  const begins = s => /^(?:\s*$|#{1,6} |```|~~~|>\s?|\s*[-*+] |\s*\d+\. |\s*(?:---|___|\*\*\*)\s*$|\s*\$\$|\s*\\\[)/.test(s);
   while(i<lines.length){
     const line=lines[i];
     if(/^[ ]{0,3}<!--[ \t]*pagebreak[ \t]*-->[ \t]*$/i.test(line)){blocks.push({type:"pagebreak"});i++;continue;}
@@ -1982,6 +2074,8 @@ function tokenizeMarkdown(md) {
     if(!line.trim()){i++;continue;}
     let m=line.match(/^ {0,3}(`{3,}|~{3,})\s*([^\s`]*)/);
     if(m){const fence=m[1],lang=m[2]||'';i++;const body=[];while(i<lines.length&&!new RegExp('^ {0,3}'+fence[0]+'{'+fence.length+',}\\s*$').test(lines[i]))body.push(lines[i++]);if(i<lines.length)i++;blocks.push({type:'code',lang,text:body.join('\n')});continue;}
+    const equation=tmDisplayBlock(lines,i);
+    if(equation){blocks.push({type:'math',tex:equation.tex,raw:equation.raw});i=equation.next;continue;}
     m=line.match(/^(#{1,6})\s+(.+)$/);
     if(m){blocks.push({type:'heading',depth:m[1].length,text:m[2]});i++;continue;}
     if(/^\s*(?:---|___|\*\*\*)\s*$/.test(line)){blocks.push({type:'hr'});i++;continue;}
@@ -2019,8 +2113,9 @@ function renderMarkdown(md){
   return tokenizeMarkdown(md).map(b=>{
     if(b.type==='pagebreak')return '<div class="print-pagebreak" aria-hidden="true"></div>';
     switch(b.type){
+      case 'math':return tmMathMarkup(b.tex,true,b.raw);
       case 'heading':return `<h${b.depth}>${inlineMarkdown(b.text)}</h${b.depth}>`;
-      case 'paragraph':return `<p>${inlineMarkdown(b.text).replace(/\n/g,'<br>')}</p>`;
+      case 'paragraph':return `<p>${inlineMarkdown(b.text,true)}</p>`;
       case 'blockquote':return `<blockquote>${inlineMarkdown(b.text)}</blockquote>`;
       case 'list':return `<${b.ordered?'ol':'ul'}>${b.items.map(x=>`<li>${inlineMarkdown(x.text)}</li>`).join('')}</${b.ordered?'ol':'ul'}>`;
       case 'code':return `<pre><code class="language-${esc(b.lang)}">${esc(b.text)}</code></pre>`;
@@ -2184,10 +2279,10 @@ function sectionListing(id) {
 function renderBlocks(blocks = []) {
   if (!Array.isArray(blocks)) return '';
   return blocks.map(block => {
-    if (block.type === 'heading') return `<h2>${escapeHTML(block.text)}</h2>`;
-    if (block.type === 'paragraph') return `<p>${escapeHTML(block.text)}</p>`;
-    if (block.type === 'quote') return `<blockquote>${escapeHTML(block.text)}</blockquote>`;
-    if (block.type === 'list' && Array.isArray(block.items)) return `<${block.ordered ? 'ol' : 'ul'}>${block.items.map(s => `<li>${escapeHTML(s)}</li>`).join('')}</${block.ordered ? 'ol' : 'ul'}>`;
+    if (block.type === 'heading') return `<h2>${tmMathPlain(block.text)}</h2>`;
+    if (block.type === 'paragraph') return `<p>${tmMathPlain(block.text)}</p>`;
+    if (block.type === 'quote') return `<blockquote>${tmMathPlain(block.text)}</blockquote>`;
+    if (block.type === 'list' && Array.isArray(block.items)) return `<${block.ordered ? 'ol' : 'ul'}>${block.items.map(s => `<li>${tmMathPlain(s)}</li>`).join('')}</${block.ordered ? 'ol' : 'ul'}>`;
     if (block.type === 'code') return `<pre><code>${escapeHTML(block.text)}</code></pre>`;
     if (block.type === 'rule') return '<hr>';
     if (block.type === 'image') { const src = safeResource(block.src); return src ? `<figure><img loading="lazy" src="${escapeHTML(src)}" alt="${escapeHTML(block.alt || '')}"></figure>` : ''; }
@@ -2894,6 +2989,7 @@ async function render(preserveScroll = false) {
     MeasureInteractiveMedia.mount(main.querySelector('.article-content'),entry?.interactiveMedia);
   }
   mountArticleToc(r);
+  if(r.type==='article'||r.type==='series')void tmTypesetMath(main);
   const seriesLink = document.getElementById('directory-series');
   if (seriesLink) (r.type === 'series-index' || r.type === 'series') ? seriesLink.setAttribute('aria-current','page') : seriesLink.removeAttribute('aria-current');
   if (!searchPanel.hidden && searchInput.value.trim()) renderSearch();
