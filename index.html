@@ -1334,8 +1334,33 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 .tm-hive-open .reading-column .article-inline-toc{display:block}
 .tm-hive-open .reading-column .article-body img,.tm-hive-open .reading-column iframe,.tm-hive-open .reading-column video{max-width:100%}
 .tm-hive-open .reading-column .article-body pre,.tm-hive-open .reading-column .article-body table{max-width:100%;overflow-x:auto}
-.tm-hive-open .reading-column .article-row{grid-template-columns:minmax(0,1fr);gap:8px}
-.tm-hive-open .reading-column .row-trailing{align-items:flex-start;flex-direction:row;min-width:0}
+/* Reader cards: cover at left, copy and footer at right, regardless of reader dock. */
+.tm-hive-open .reading-column .article-row{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"copy" "trailing";
+  gap:6px 12px;
+  align-items:start;
+  padding-right:8px;
+}
+.tm-hive-open .reading-column .article-row:has(.row-cover){
+  grid-template-columns:clamp(44px,16%,96px) minmax(0,1fr);
+  grid-template-areas:"cover copy" "cover trailing";
+}
+.tm-hive-open .reading-column .article-row .row-cover{
+  grid-area:cover;
+  width:100%;
+  height:auto;
+  aspect-ratio:68/94;
+  object-fit:cover;
+  align-self:start;
+}
+.tm-hive-open .reading-column .article-row .row-copy{grid-area:copy;min-width:0}
+.tm-hive-open .reading-column .row-trailing{
+  grid-area:trailing;
+  align-items:center;
+  flex-direction:row;
+  min-width:0;
+}
 .tm-hive-open .reading-column .edition-marker{flex-wrap:wrap}
 .tm-hive-open .reading-column .article-body :is(h2,h3,h4){scroll-margin-top:12px}
 .tm-hive-panel{min-width:0;min-height:0;border:1px solid var(--gold-soft);display:flex;flex-direction:column;gap:10px;padding:12px;overflow:hidden}
