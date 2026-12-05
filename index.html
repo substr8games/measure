@@ -1571,6 +1571,44 @@ body { isolation:isolate; }
   .left-rail-info .canon-tree :is(a,summary) {transition:none;}
   .left-rail-info .canon-tree :is(a,summary):is(:hover,:focus-visible) {transform:none;}
 }
+
+/* The Record: fixed search controls, independently scrolling article directory. */
+.right-rail {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  max-height: calc(100vh - 38px);
+  max-height: calc(100dvh - 38px);
+}
+.right-rail > :not(.directory-list) { flex: 0 0 auto; }
+.right-rail .rail-tools { position: static; min-width: 0; }
+.right-rail .search-panel { position: static; width: 100%; padding: 0; margin: 0; }
+.right-rail .search-panel input { width: 100%; min-width: 0; font-size: 16px; }
+.right-rail .directory-list {
+  flex: 0 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 60vh;
+  max-height: min(60dvh, 560px);
+  align-content: start;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-soft) transparent;
+  scrollbar-gutter: stable;
+  border-bottom: 1px solid var(--gold-subtle);
+  padding: 0 7px 6px 0;
+}
+.right-rail .directory-list:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+.right-rail .directory-list .search-help { grid-column: 1 / -1; }
+.right-rail .directory-list .timeline-month { margin-top: 9px; }
+.right-rail .directory-list .search-result { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 1141px) {
+  .right-rail .directory-list { max-height: none; }
+}
+@media (max-width: 1140px) {
+  .right-rail { max-height: none; }
+}
   </style>
 </head>
 <body>
@@ -1585,20 +1623,15 @@ body { isolation:isolate; }
     <nav class="section-bar" id="primary-nav" aria-label="Editorial sections"></nav>
 
     <aside class="right-rail" aria-label="Article directory and timeline">
-      <div class="rail-topline"><span class="small-gold-square" aria-hidden="true"></span> THE RECORD <span id="directory-count" class="rail-count">00</span></div>
+      <div class="rail-topline"><span class="small-gold-square" aria-hidden="true"></span> THE RECORD <span id="directory-count" class="rail-count" aria-live="polite">00</span></div>
       <div class="directory-subline" id="directory-subline">PUBLICATION TIMELINE</div>
       <div class="rail-tools">
-        <button id="search-toggle" class="rail-tool" type="button" aria-expanded="false" aria-controls="search-panel">
-          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.7" cy="10.7" r="6.6"/><path d="m15.5 15.5 5 5"/></svg>
-          Search articles
-        </button>
-        <div id="search-panel" class="search-panel" hidden>
+        <div id="search-panel" class="search-panel">
           <label for="search-input">SEARCH THE RECORD</label>
-          <input id="search-input" type="search" autocomplete="off" placeholder="Titles, subjects…">
-          <div id="search-results" class="search-results" aria-live="polite"></div>
+          <input id="search-input" type="search" autocomplete="off" placeholder="Titles, subjects…" aria-controls="directory-list">
         </div>
       </div>
-      <div id="directory-list" class="directory-list" aria-live="polite"></div>
+      <div id="directory-list" class="directory-list" role="region" aria-label="Scrollable article directory" tabindex="0" aria-live="polite"></div>
       <a class="directory-series" id="directory-series" href="#/series" hidden>SERIES <span aria-hidden="true">↗</span></a>
       <a class="directory-archive" href="#/archive">COMPLETE ARCHIVE <span aria-hidden="true">↗</span></a>
       <div class="rail-bottom"><span class="tiny-gold-rule"></span><span>PHI LABS / PUBLIC INTEREST RESEARCH</span><span>EST. 28 OCT 2026</span></div>
@@ -2232,10 +2265,7 @@ const nav = document.getElementById('primary-nav');
 const directory = document.getElementById('directory-list');
 const directoryCount = document.getElementById('directory-count');
 const directorySubline = document.getElementById('directory-subline');
-const searchToggle = document.getElementById('search-toggle');
-const searchPanel = document.getElementById('search-panel');
 const searchInput = document.getElementById('search-input');
-const searchResults = document.getElementById('search-results');
 let content = {
   publication: {
     name: 'The Measure', publisher: 'Phi Labs', volume: '01', issue: '001',
@@ -2656,6 +2686,7 @@ function timelineEntry(a) {
     ${a.title ? `<strong>${depthDot(cls)}${escapeHTML(a.title)}</strong>` : ''}<span class="timeline-category">${escapeHTML(categoryLabel(a))}</span></span></a>`;
 }
 function renderDirectory(r) {
+  if (searchInput.value.trim()) { renderSearch(); return; }
   const { list, label } = routeDirectory(r);
   directoryCount.textContent = String(list.length).padStart(2,'0');
   directorySubline.textContent = label.toUpperCase();
@@ -3111,7 +3142,6 @@ async function render(preserveScroll = false) {
   if(r.type==='article'||r.type==='series')void tmTypesetMath(main);
   const seriesLink = document.getElementById('directory-series');
   if (seriesLink) (r.type === 'series-index' || r.type === 'series') ? seriesLink.setAttribute('aria-current','page') : seriesLink.removeAttribute('aria-current');
-  if (!searchPanel.hidden && searchInput.value.trim()) renderSearch();
   const a = r.type === 'article' ? content.articles.find(x => x.id === r.id) : null;
   const gallery = r.type === 'gallery' ? galleryRecords.get(r.id) : null;
   const record = r.type === 'series' ? seriesRecords.get(r.id) : null;
@@ -3133,23 +3163,26 @@ async function render(preserveScroll = false) {
 function renderSearch() {
   if (!content) return;
   const term = searchInput.value.toLowerCase().trim();
-  if (!term) { searchResults.innerHTML = '<p class="search-help">Search titles, summaries, categories, tags, or series.</p>'; return; }
+  if (!term) { renderDirectory(route()); updateReferenceLinks(route()); return; }
   const hits = allArticles().filter(a => [a.title,a.subtitle,a.summary,a.category,...(a.tags||[]),...articleSections(a)].join(' ').toLowerCase().includes(term));
   const foundSeries = publicSeries.filter(s => [s.title,s.subtitle,s.section].join(' ').toLowerCase().includes(term));
-  searchResults.innerHTML = hits.map(timelineEntry).join('') + foundSeries.map(s =>
+  directoryCount.textContent = String(hits.length + foundSeries.length).padStart(2,'0');
+  directorySubline.textContent = 'SEARCH RESULTS';
+  directory.innerHTML = hits.map(timelineEntry).join('') + foundSeries.map(s =>
     `<a class="search-result" href="${seriesUrl(s.id)}"><span>SERIES</span>${escapeHTML(s.title)}</a>`).join('');
-  if (!hits.length && !foundSeries.length) searchResults.innerHTML = '<p class="search-help">No matching articles or series.</p>';
+  if (!hits.length && !foundSeries.length) directory.innerHTML = '<p class="search-help">No matching articles or series.</p>';
+  updateReferenceLinks(route());
 }
-searchToggle.addEventListener('click', () => {
-  const opened = searchPanel.hidden;
-  searchPanel.hidden = !opened;
-  directory.hidden = opened;
-  searchToggle.setAttribute('aria-expanded', String(opened));
-  if (opened) { renderSearch(); searchInput.focus(); }
+searchInput.addEventListener('input', () => {
+  renderSearch();
+  directory.scrollTop = 0;
 });
-searchInput.addEventListener('input', renderSearch);
-searchResults.addEventListener('click', event => {
-  if (event.target.closest('a')) { searchPanel.hidden = true; directory.hidden = false; searchToggle.setAttribute('aria-expanded','false'); }
+searchInput.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && searchInput.value) {
+    searchInput.value = '';
+    renderSearch();
+    directory.scrollTop = 0;
+  }
 });
 
 function manifestMediaToRail(item) {
