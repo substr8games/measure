@@ -1,7 +1,7 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-05T02:30:36.133Z",
+  "updatedAt": "2026-12-05T02:59:08.340Z",
   "items": [
     {
       "schema": "phi-labs.media.v1",
@@ -112,6 +112,37 @@
       "directory": {
         "style": "thumbnail",
         "image": "images/articles/america-s-political-divide-finally-explained-by-modified-corn-starch/corn-starch-worthless-353c1be4-.png"
+      }
+    },
+    {
+      "id": "four-centuries-of-structural-debt-later-ren-descartes-is-formally-deprecated",
+      "type": "article",
+      "title": "Four Centuries of Structural Debt Later, René Descartes is Formally Deprecated",
+      "subtitle": "On the elevation of a convenient reasoning instrument into a structural pillar of our operative cosmology.",
+      "summary": "René Descartes was not an idiot. It would be considerably more convenient if he had been. The enduring structural indictment of Cartesianism does not concern the intellectual limitations of a seventeenth-century mathematician. It concerns the architectural decisions of an extraordinarily capable intellectual who understood the complexity of the problem before him, understood the utility of representational abstraction, and understood that the convenience afforded by such abstraction came at the expense of simultaneous consideration of the represented structure.",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "public-discourse"
+      ],
+      "tags": [
+        "descartes",
+        "deprecated"
+      ],
+      "doi": "",
+      "author": "Phi Labs Research",
+      "published": "2026-12-04",
+      "date": "2026-12-04",
+      "updatedAt": "2026-12-05T02:59:04.011Z",
+      "readingMinutes": 12,
+      "classification": "copy",
+      "content": "articles/four-centuries-of-structural-debt-later-ren-descartes-is-formally-deprecated.json",
+      "url": "#/article/four-centuries-of-structural-debt-later-ren-descartes-is-formally-deprecated",
+      "pdf": "",
+      "attachments": [],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/four-centuries-of-structural-debt-later-ren-descartes-is-formally-deprecated/fuck-descartes-middle-finger-ae19f8df-.png"
       }
     },
     {

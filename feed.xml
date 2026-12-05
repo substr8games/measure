@@ -6,7 +6,7 @@
   <description>All published articles, including editorials, satire, Breaking, Play, and Special Reports.</description>
   <language>en-us</language>
   <atom:link href="https://philabsresearch.io/feed.xml" rel="self" type="application/rss+xml" />
-  <lastBuildDate>Sat, 05 Dec 2026 02:30:37 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 02:59:09 GMT</lastBuildDate>
   <item>
     <title>ORDNANCE — Terminology register</title>
     <link>https://philabsresearch.io/read/ordnance-lexicon/</link>
@@ -87,6 +87,16 @@
     <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
     <category>humanities</category>
     <media:content url="https://philabsresearch.io/images/social-card.png" medium="image" />
+  </item>
+  <item>
+    <title>Four Centuries of Structural Debt Later, René Descartes is Formally Deprecated</title>
+    <link>https://philabsresearch.io/read/four-centuries-of-structural-debt-later-ren-descartes-is-formally-deprecated/</link>
+    <guid isPermaLink="true">https://philabsresearch.io/read/four-centuries-of-structural-debt-later-ren-descartes-is-formally-deprecated/</guid>
+    <description>René Descartes was not an idiot. It would be considerably more convenient if he had been. The enduring structural indictment of Cartesianism does not concern the intellectual limitations of a seventeenth-century mathematician. It concerns the architectural decisions of an extraordinarily capable intellectual who understood the complexity of the problem before him, understood the utility of representational abstraction, and understood that the convenience afforded by such abstraction came at the expense of simultaneous consideration of the represented structure.</description>
+    <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
+    <category>humanities</category>
+    <category>public-discourse</category>
+    <media:content url="https://philabsresearch.io/images/articles/four-centuries-of-structural-debt-later-ren-descartes-is-formally-deprecated/fuck-descartes-middle-finger-ae19f8df-.png" medium="image" />
   </item>
   <item>
     <title>America&#39;s Political Divide Finally Explained by Modified Corn Starch</title>
