@@ -377,20 +377,35 @@
   }
   // Isolated fictional demonstration: never touches the daily state, token or Worker.
   const DEMO_PATH=['ENTITY','Acme Holdings','AUTHORITY','Zoning exemption','ACTION','Housing conversion','CONSEQUENCE','Tenant displacement','BENEFICIARY','Property owners'];
+  // Each caption describes the NEXT selection, before the wire moves.
+  const DEMO_STEPS=[
+    ['START HERE','Begin with ENTITY on the left. It asks who is responsible for the action.',5200],
+    ['WHO ACTS?','Acme Holdings is the company in our case. Select it on the right to make the first match.',5600],
+    ['RETURN TO THE LEFT','Now select AUTHORITY. The wire always returns to the next role on the left.',4600],
+    ['WHAT ENABLES IT?','The zoning exemption gives the company permission to act. Connect AUTHORITY to Zoning exemption.',5200],
+    ['NEXT ROLE','Return to ACTION on the left. What did the company actually do?',3800],
+    ['WHAT HAPPENED?','The company converted housing. Connect ACTION to Housing conversion.',4500],
+    ['NEXT ROLE','Return to CONSEQUENCE. Look for the effect of the action.',3600],
+    ['WHO IS AFFECTED?','Tenants were displaced. Connect CONSEQUENCE to Tenant displacement.',4500],
+    ['NEXT ROLE','Return to BENEFICIARY. Ask who gains from the outcome.',3600],
+    ['WHO BENEFITS?','Property owners benefit. Select Property owners to complete the final match.',4600],
+    ['CASE CLOSED','Five verified matches, connected by one continuous wire. Both columns shuffle in the real game.',0]
+  ];
   let demoIndex=0,demoTimer=0;
-  function demoStop(){clearInterval(demoTimer);demoTimer=0;controlValue($('wireDemoPlay'),demoIndex===DEMO_PATH.length?'↻ REPLAY':'▶ PLAY');}
+  function demoStop(){clearTimeout(demoTimer);demoTimer=0;controlValue($('wireDemoPlay'),demoIndex===DEMO_PATH.length?'↻ REPLAY':'▶ PLAY');}
   function demoRender(){
     const nodes=[...$('wireDemoSvg').querySelectorAll('.demo-node')];
-    for(const n of nodes){const i=DEMO_PATH.indexOf(n.dataset.demoLabel);n.classList.toggle('demo-linked',i<demoIndex);n.classList.toggle('demo-current',i===demoIndex);}
+    for(const n of nodes){const i=DEMO_PATH.indexOf(n.dataset.demoLabel);n.classList.toggle('demo-linked',i<demoIndex);n.classList.toggle('demo-current',i===demoIndex);n.classList.toggle('demo-source',i===demoIndex-1&&demoIndex<DEMO_PATH.length);}
     const points=DEMO_PATH.slice(0,demoIndex).map(label=>{const dot=nodes.find(n=>n.dataset.demoLabel===label).querySelector('circle');return dot.getAttribute('cx')+','+dot.getAttribute('cy');});
     $('wireDemoPath').setAttribute('points',points.join(' '));
-    const last=DEMO_PATH[demoIndex-1],next=DEMO_PATH[demoIndex];
-    const message=demoIndex===0?'Start at the highlighted ENTITY.':demoIndex===DEMO_PATH.length?'Structure exposed: 10 nodes, 9 segments, 5 verified matches.':demoIndex%2===1?last+' → '+next+': connect the role to its answer.':last+' → '+next+': return to the next structural role.';
+    const [heading,message]=DEMO_STEPS[demoIndex];
+    controlValue($('wireDemoStep'),(demoIndex===DEMO_PATH.length?'05 / 05 MATCHES':String(Math.floor(demoIndex/2)).padStart(2,'0')+' / 05 MATCHES')+'  ·  '+heading);
     controlValue($('wireDemoStatus'),message);$('wireDemoNext').disabled=demoIndex===DEMO_PATH.length;
   }
   function demoStep(){if(demoIndex<DEMO_PATH.length)demoIndex++;demoRender();if(demoIndex===DEMO_PATH.length)demoStop();}
   function demoReset(){demoStop();demoIndex=0;demoRender();controlValue($('wireDemoPlay'),'▶ PLAY');}
-  function demoPlay(){if(demoTimer){demoStop();return;}if(demoIndex===DEMO_PATH.length)demoReset();controlValue($('wireDemoPlay'),'Ⅱ PAUSE');demoTimer=setInterval(demoStep,850);}
+  function demoSchedule(){demoTimer=setTimeout(()=>{demoTimer=0;demoStep();if(demoIndex<DEMO_PATH.length)demoSchedule();},DEMO_STEPS[demoIndex][2]);}
+  function demoPlay(){if(demoTimer){demoStop();return;}if(demoIndex===DEMO_PATH.length)demoReset();controlValue($('wireDemoPlay'),'Ⅱ PAUSE');demoSchedule();}
   function helpOpen(play=false){helpReturn=root.activeElement;$('helpLayer').hidden=false;demoReset();$('helpClose').focus();if(play&&!reduced.matches)demoPlay();}
   function helpClose(){if($('helpLayer').hidden)return;demoStop();$('helpLayer').hidden=true;helpReturn?.focus({preventScroll:true});}
   function close(){if($('helpLayer'))helpClose();if($('wireArchiveLayer'))closeArchive();if(dialog.open)dialog.close();}

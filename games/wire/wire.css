@@ -135,7 +135,7 @@
 .demo-node.demo-current rect{fill:#35291a;stroke:var(--gold-bright);stroke-width:2}
 .demo-node.demo-current text,.demo-node.demo-linked text{fill:#ffdeaa}
 .demo-node.demo-linked circle,.demo-node.demo-current circle{fill:var(--gold);stroke:var(--gold-bright)}
-#wireDemoStatus{min-height:2.9em;margin:8px 0}
+.wire-demo-context{margin:8px 0;color:var(--ink);font-size:12px;line-height:1.55}.wire-demo-context strong{color:var(--gold);font-size:13px}.wire-demo-context p{margin:4px 0}.wire-demo-instruction{padding:10px 12px;background:#191d26;border-left:2px solid var(--gold);margin-top:10px}.wire-demo-instruction #wireDemoStatus{min-height:3em;margin:5px 0 0;font-size:12px;color:#e4e8ef;line-height:1.5}.demo-node.demo-source rect{stroke:var(--gold);stroke-width:1.5}.wire-demo-controls{margin-top:10px}
 .wire-demo-controls{display:flex;gap:6px;flex-wrap:wrap}
 .wire-demo-controls button{flex:1;white-space:nowrap}
 .wire-demo-controls button:disabled{opacity:.45;cursor:default}
