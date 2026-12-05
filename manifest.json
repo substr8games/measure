@@ -1,8 +1,156 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-04T21:57:00Z",
+  "updatedAt": "2026-12-05T02:18:52.570Z",
   "items": [
+    {
+      "schema": "phi-labs.media.v1",
+      "id": "always-read-it-107777f2",
+      "type": "media",
+      "mediaType": "image",
+      "mediaKind": "funny",
+      "title": "always read it",
+      "summary": "",
+      "blurb": "",
+      "advertiser": "",
+      "galleryId": "",
+      "viewerImage": "",
+      "viewerCaption": "",
+      "tags": [
+        "coercion",
+        "dark-pattern",
+        "deceptive"
+      ],
+      "section": "curiosities",
+      "sections": [
+        "curiosities"
+      ],
+      "date": "2026-12-04",
+      "published": "2026-12-04",
+      "url": "images/media/always-read-it-107777f2-ca1af861507d2e41.png",
+      "image": "images/media/always-read-it-107777f2-ca1af861507d2e41.png",
+      "pdf": "",
+      "file": "images/media/always-read-it-107777f2-ca1af861507d2e41.png",
+      "originalFilename": "descartes-hobbes-02.png",
+      "mimeType": "image/png",
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/media/always-read-it-107777f2-ca1af861507d2e41.png"
+      },
+      "updatedAt": "2026-12-04T20:19:14.132Z"
+    },
+    {
+      "id": "america-s-political-divide-finally-explained-by-modified-corn-starch",
+      "type": "article",
+      "title": "America's Political Divide Finally Explained by Modified Corn Starch",
+      "subtitle": "After extensive investigation, Phi Labs Research identifies the underlying structural conditions of American tribalism.",
+      "summary": "After considerable research into the economic, philosophical, and sociopolitical foundations of American red-blue tribalism, Phi Labs Research has arrived at a remarkably uncomplicated explanation.",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "curiosities"
+      ],
+      "tags": [
+        "false",
+        "binary",
+        "political",
+        "theater"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-04",
+      "date": "2026-12-04",
+      "updatedAt": "2026-12-05T02:18:48.751Z",
+      "readingMinutes": 2,
+      "classification": "copy",
+      "content": "articles/america-s-political-divide-finally-explained-by-modified-corn-starch.json",
+      "url": "#/article/america-s-political-divide-finally-explained-by-modified-corn-starch",
+      "pdf": "articles/attachments/america-s-political-divide-finally-explained-by-modified-corn-starch/28307836399b4f9748e717f0ee73a0d65ef14cbb6e8bbfa779d2e61f6a202134.pdf",
+      "attachments": [
+        {
+          "name": "america-s-political-divide-finally-explained-by-modified-corn-starch.pdf",
+          "path": "articles/attachments/america-s-political-divide-finally-explained-by-modified-corn-starch/28307836399b4f9748e717f0ee73a0d65ef14cbb6e8bbfa779d2e61f6a202134.pdf",
+          "mimeType": "application/pdf"
+        }
+      ],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/america-s-political-divide-finally-explained-by-modified-corn-starch/corn-starch-worthless-353c1be4-.png"
+      }
+    },
+    {
+      "schema": "phi-labs.media.v1",
+      "id": "fucking-cursed-gimbal-lock-a91d42ce",
+      "type": "media",
+      "mediaType": "image",
+      "mediaKind": "funny",
+      "title": "fucking cursed gimbal lock",
+      "summary": "",
+      "blurb": "",
+      "advertiser": "",
+      "galleryId": "",
+      "viewerImage": "",
+      "viewerCaption": "",
+      "tags": [
+        "descartes",
+        "caretesia",
+        "hobbes",
+        "funny"
+      ],
+      "section": "curiosities",
+      "sections": [
+        "curiosities"
+      ],
+      "date": "2026-12-04",
+      "published": "2026-12-04",
+      "url": "images/media/fucking-cursed-gimbal-lock-a91d42ce-4b76ddb0605da14d.png",
+      "image": "images/media/fucking-cursed-gimbal-lock-a91d42ce-4b76ddb0605da14d.png",
+      "pdf": "",
+      "file": "images/media/fucking-cursed-gimbal-lock-a91d42ce-4b76ddb0605da14d.png",
+      "originalFilename": "descartes-hobbes-01.png",
+      "mimeType": "image/png",
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/media/fucking-cursed-gimbal-lock-a91d42ce-4b76ddb0605da14d.png"
+      },
+      "updatedAt": "2026-12-04T19:57:28.453Z"
+    },
+    {
+      "schema": "phi-labs.media.v1",
+      "id": "he-can-t-keep-getting-away-with-it-9f7e11ae",
+      "type": "media",
+      "mediaType": "image",
+      "mediaKind": "funny",
+      "title": "he can't keep getting away with it",
+      "summary": "drumf",
+      "blurb": "drumf",
+      "advertiser": "",
+      "galleryId": "",
+      "viewerImage": "",
+      "viewerCaption": "",
+      "tags": [
+        "idiot",
+        "moron",
+        "conservative"
+      ],
+      "section": "curiosities",
+      "sections": [
+        "curiosities"
+      ],
+      "date": "2026-12-04",
+      "published": "2026-12-04",
+      "url": "images/media/he-can-t-keep-getting-away-with-it-9f7e11ae-000701ad6168983b.png",
+      "image": "images/media/he-can-t-keep-getting-away-with-it-9f7e11ae-000701ad6168983b.png",
+      "pdf": "",
+      "file": "images/media/he-can-t-keep-getting-away-with-it-9f7e11ae-000701ad6168983b.png",
+      "originalFilename": "do-not-let-him-beat-us_massive_4x.png",
+      "mimeType": "image/png",
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/media/he-can-t-keep-getting-away-with-it-9f7e11ae-000701ad6168983b.png"
+      },
+      "updatedAt": "2026-12-04T07:42:49.781Z"
+    },
     {
       "id": "ordnance-1",
       "type": "article",
@@ -254,115 +402,6 @@
       "directory": {
         "style": "text"
       }
-    },
-    {
-      "schema": "phi-labs.media.v1",
-      "id": "always-read-it-107777f2",
-      "type": "media",
-      "mediaType": "image",
-      "mediaKind": "funny",
-      "title": "always read it",
-      "summary": "",
-      "blurb": "",
-      "advertiser": "",
-      "galleryId": "",
-      "viewerImage": "",
-      "viewerCaption": "",
-      "tags": [
-        "coercion",
-        "dark-pattern",
-        "deceptive"
-      ],
-      "section": "curiosities",
-      "sections": [
-        "curiosities"
-      ],
-      "date": "2026-12-04",
-      "published": "2026-12-04",
-      "url": "images/media/always-read-it-107777f2-ca1af861507d2e41.png",
-      "image": "images/media/always-read-it-107777f2-ca1af861507d2e41.png",
-      "pdf": "",
-      "file": "images/media/always-read-it-107777f2-ca1af861507d2e41.png",
-      "originalFilename": "descartes-hobbes-02.png",
-      "mimeType": "image/png",
-      "directory": {
-        "style": "thumbnail",
-        "image": "images/media/always-read-it-107777f2-ca1af861507d2e41.png"
-      },
-      "updatedAt": "2026-12-04T20:19:14.132Z"
-    },
-    {
-      "schema": "phi-labs.media.v1",
-      "id": "fucking-cursed-gimbal-lock-a91d42ce",
-      "type": "media",
-      "mediaType": "image",
-      "mediaKind": "funny",
-      "title": "fucking cursed gimbal lock",
-      "summary": "",
-      "blurb": "",
-      "advertiser": "",
-      "galleryId": "",
-      "viewerImage": "",
-      "viewerCaption": "",
-      "tags": [
-        "descartes",
-        "caretesia",
-        "hobbes",
-        "funny"
-      ],
-      "section": "curiosities",
-      "sections": [
-        "curiosities"
-      ],
-      "date": "2026-12-04",
-      "published": "2026-12-04",
-      "url": "images/media/fucking-cursed-gimbal-lock-a91d42ce-4b76ddb0605da14d.png",
-      "image": "images/media/fucking-cursed-gimbal-lock-a91d42ce-4b76ddb0605da14d.png",
-      "pdf": "",
-      "file": "images/media/fucking-cursed-gimbal-lock-a91d42ce-4b76ddb0605da14d.png",
-      "originalFilename": "descartes-hobbes-01.png",
-      "mimeType": "image/png",
-      "directory": {
-        "style": "thumbnail",
-        "image": "images/media/fucking-cursed-gimbal-lock-a91d42ce-4b76ddb0605da14d.png"
-      },
-      "updatedAt": "2026-12-04T19:57:28.453Z"
-    },
-    {
-      "schema": "phi-labs.media.v1",
-      "id": "he-can-t-keep-getting-away-with-it-9f7e11ae",
-      "type": "media",
-      "mediaType": "image",
-      "mediaKind": "funny",
-      "title": "he can't keep getting away with it",
-      "summary": "drumf",
-      "blurb": "drumf",
-      "advertiser": "",
-      "galleryId": "",
-      "viewerImage": "",
-      "viewerCaption": "",
-      "tags": [
-        "idiot",
-        "moron",
-        "conservative"
-      ],
-      "section": "curiosities",
-      "sections": [
-        "curiosities"
-      ],
-      "date": "2026-12-04",
-      "published": "2026-12-04",
-      "url": "images/media/he-can-t-keep-getting-away-with-it-9f7e11ae-000701ad6168983b.png",
-      "image": "images/media/he-can-t-keep-getting-away-with-it-9f7e11ae-000701ad6168983b.png",
-      "pdf": "",
-      "file": "images/media/he-can-t-keep-getting-away-with-it-9f7e11ae-000701ad6168983b.png",
-      "originalFilename": "do-not-let-him-beat-us_massive_4x.png",
-      "mimeType": "image/png",
-      "directory": {
-        "style": "thumbnail",
-        "image": "images/media/he-can-t-keep-getting-away-with-it-9f7e11ae-000701ad6168983b.png"
-      },
-      "updatedAt": "2026-12-04T07:42:49.781Z"
     },
     {
       "schema": "phi-labs.media.v1",
