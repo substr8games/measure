@@ -1,0 +1,36 @@
+{
+  "schema": "phi-labs.media.v1",
+  "id": "the-only-news-that-matters-2d8915ab",
+  "type": "media",
+  "mediaType": "image",
+  "mediaKind": "funny",
+  "title": "the only news that matters",
+  "summary": "",
+  "blurb": "",
+  "advertiser": "",
+  "galleryId": "",
+  "viewerImage": "",
+  "viewerCaption": "",
+  "tags": [
+    "legacy",
+    "collapse",
+    "imminent"
+  ],
+  "section": "curiosities",
+  "sections": [
+    "curiosities"
+  ],
+  "date": "2026-12-05",
+  "published": "2026-12-05",
+  "url": "images/media/the-only-news-that-matters-2d8915ab-58578d9e8c4494e0.png",
+  "image": "images/media/the-only-news-that-matters-2d8915ab-58578d9e8c4494e0.png",
+  "pdf": "",
+  "file": "images/media/the-only-news-that-matters-2d8915ab-58578d9e8c4494e0.png",
+  "originalFilename": "legacy-collapse.png",
+  "mimeType": "image/png",
+  "directory": {
+    "style": "thumbnail",
+    "image": "images/media/the-only-news-that-matters-2d8915ab-58578d9e8c4494e0.png"
+  },
+  "updatedAt": "2026-12-05T02:30:29.992Z"
+}
