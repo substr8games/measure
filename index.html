@@ -1317,7 +1317,17 @@ body.breaking-ticker-visible .breaking-ticker { display:flex; }
 .dispatch-ad-label {white-space:normal;overflow-wrap:anywhere;text-overflow:clip;}
 .bottom-ads {margin-top:8px;}
 
-/* Hivemind: reflow of the existing publication frame, not a second theme. */
+/* HIVEMIND / Reader welcome */
+.tm-hive-guide{max-width:720px;margin:0 auto;padding:0 0 26px;color:var(--text)}
+.tm-hive-guide .hive-bash{display:block;width:min(100%,420px);height:auto;margin:0 auto 14px;object-fit:contain}
+.tm-hive-guide .hive-bash-caption{text-align:center;color:var(--gold);font-size:10px;letter-spacing:.12em;margin:0 0 18px}
+.tm-hive-guide h1{font-size:clamp(25px,4vw,40px);color:var(--white);line-height:1.15;margin:10px 0 12px;letter-spacing:.03em}
+.tm-hive-guide h2{font-size:15px;color:var(--gold);letter-spacing:.08em;margin:24px 0 8px;border-bottom:1px solid var(--gold-soft);padding-bottom:6px}
+.tm-hive-guide p,.tm-hive-guide li{font-size:13px;line-height:1.7;margin:8px 0}
+.tm-hive-guide ul{padding-left:19px}.tm-hive-guide strong{color:var(--white)}
+.tm-hive-guide .hive-stage-note{border-left:2px solid #b39ae8;padding:8px 12px;background:#b39ae810;margin:18px 0}
+.tm-hive-guide .hive-guide-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+ /* Hivemind: reflow of the existing publication frame, not a second theme. */
 .tm-hive-workspace{display:contents}
 /* Preserve the document's horizontal geometry during the two-stage slide. */
 html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
@@ -1687,7 +1697,7 @@ body { isolation:isolate; }
 
     <section class="tm-hive-panel" id="tm-hive-panel" aria-labelledby="tm-hive-title" hidden>
       <header class="tm-hive-head">
-        <h2 id="tm-hive-title">THE HIVEMIND</h2>
+        <h2 id="tm-hive-title">THE HIVEMIND</h2><button class="tm-hive-control" id="tm-hive-guide-button" type="button">HOW IT WORKS</button>
         <button class="tm-hive-control" id="tm-hive-close" type="button">CLOSE ×</button>
         <div class="tm-hive-controls" role="group" aria-label="Discussion register">
           <button class="tm-hive-control" id="tm-hive-publication" type="button" aria-pressed="true">PUBLICATION DISCUSSION</button>
@@ -2690,6 +2700,7 @@ function route() {
   if (path === '/articles' || path === '/archive') return { type: 'archive' };
   if (path === '/about') return { type: 'about' };
   if (path === '/recourse') return {type:'recourse'};
+  if (path === '/hivemind') return {type:'hivemind'};
   if (path === '/front-page') return {type:'home'};
   if (path === '/') return {type:recourseCampaignActive()?'recourse':'home'};
   return { type: 'missing' };
@@ -2728,7 +2739,7 @@ function mountSectionNav() {
   );
   links.push('<a href="#/" class="nav-wire" data-open-wire aria-haspopup="dialog">THE WIRE</a>');
   links.push(`<a href="${sectionUrl('special-reports')}" data-nav="special-reports" class="nav-special">Special Editions</a>`);
-  links.push('<a href="hivemind/index.html" class="nav-hivemind" data-tm-hive-toggle aria-controls="tm-hive-panel" aria-expanded="false">THE HIVEMIND</a>');
+  links.push('<a href="#/hivemind" class="nav-hivemind" data-tm-hive-toggle aria-controls="tm-hive-panel" aria-expanded="false">THE HIVEMIND</a>');
   nav.innerHTML = links.join('');
 }
 function updateReferenceLinks(r) {
@@ -2835,7 +2846,8 @@ const tmHiveSort=document.getElementById('tm-hive-sort');
 const tmHiveRows=document.getElementById('tm-hive-index-rows');
 const tmHiveDraft=document.getElementById('tm-hive-draft');
 const tmHiveStatus=document.getElementById('tm-hive-draft-status');
-let tmHiveOpen=false,tmHiveRegister='publication',tmHiveArticle='',tmHiveDraftKey='',tmHiveDrafts=Object.create(null);
+let tmHiveOpen=false,tmHiveRegister='publication',tmHiveArticle='',tmHiveDraftKey='',tmHiveDrafts=Object.create(null),tmHiveReturnHash='';
+function tmHiveGuide(){return `<article class="tm-hive-guide" aria-label="How HIVEMIND works"><img class="hive-bash" src="hivemind/bash-hypno.png" alt="Bash, the HIVEMIND mascot, wearing 3D glasses" width="1024" height="960" onerror="this.hidden=true"><p class="hive-bash-caption">BASH / THE HIVEMIND</p><div class="eyebrow">THE MEASURE / DISCOURSE</div><h1>WELCOME TO THE HIVEMIND.</h1><p>Read the publication. Examine the evidence. Discuss the argument. HIVEMIND is the discussion apparatus of The Measure: a place to engage with the work without losing the original point of reference.</p><h2>01 / TWO REGISTERS</h2><p><strong>Publication Discussion.</strong> Each article has its own discussion. Select an article from the Publication Index, then use DISCUSS DISPLAYED ARTICLE to associate your response with that publication. New independent topics belong in General Discussion.</p><p><strong>General Discussion.</strong> The open register for questions, ideas, observations and discussions not tied to a particular article. Criticism of Phi Labs is welcome; moderation complaints do not belong in this register.</p><div class="hive-guide-actions"><button class="tm-hive-control" data-hive-guide-action="index" type="button">BROWSE PUBLICATIONS ↓</button><button class="tm-hive-control" data-hive-guide-action="general" type="button">GENERAL DISCUSSION →</button></div><h2>02 / RULES OF ENGAGEMENT</h2><p><strong>Respect.</strong> One warning, then removal.</p><p><strong>Bring the Receipts.</strong> Support factual claims with evidence. Questions, opinions and hypotheses are welcome when identified as such.</p><p><strong>We Are Busy.</strong> Respect the time of other participants. Keep replies relevant to the subject under discussion.</p><p>Bypassing HIVEMIND rate limits through native GitHub is grounds for removal.</p><h2>03 / THE READER</h2><p>The reader and discussion are separate surfaces. Browse the index, select an article and keep it visible while composing a response. Use the reader bar to dock left, right or bottom, pop out the reader, resize it, or maximize it. HOW IT WORKS returns you to this guide.</p><h2>04 / PARTICIPATION AND SIGNALS</h2><p>Public reading is intended to be available without an account. Posting will require GitHub authentication and acceptance of the rules on first registration.</p><ul><li><strong>NEEDS ATTENTION</strong> — flags a matter for attention for three days; an expired flag becomes <strong>FORMALLY IGNORED</strong>.</li><li><strong>ZETA-1 / ZETA-2 / ZETA-3</strong> — progressive discussion slowdown and pause signals.</li><li><strong>AWARDED</strong> — a recognized contribution is locked and visually subdued.</li><li><strong>FUNNY / TRAGIC / IRONY</strong> — expressive signals.</li></ul><div class="hive-stage-note"><strong>Current availability.</strong> The reader, publication index and local draft workspace are operational. Live discussions, registration, posting, awards and moderation signals are not yet enabled. Drafts remain on this browser; no post is transmitted.</div><p>Bring the receipts. Make the discourse worth having.</p></article>`;}
 const tmHiveStorageKey='tm-hivemind-local-drafts-v1';
 let tmHiveStorageOK=true;
 try {
@@ -2979,6 +2991,7 @@ async function tmHiveFinishSlides(animations){
 async function tmHiveToggle(open){
   if(tmHiveOpen===open||tmHiveSliding)return;
   const anchor=tmHiveCapture();
+  const openingRoute=route();
   const toggle=nav.querySelector('[data-tm-hive-toggle]');
   const motion=tmHiveMotion()&&typeof main.animate==='function';
   const animations=[];
@@ -2998,11 +3011,15 @@ async function tmHiveToggle(open){
       readerApply(false);
       if(!tmHiveArticle){const current=tmHiveCurrentArticle();if(current)tmHiveArticle=current.id}
       tmHiveSyncContext();tmHiveBuildIndex();
+      if(openingRoute.type!=='hivemind'){tmHiveReturnHash=location.hash||'#/';history.pushState(null,'','#/hivemind');await render();}
+      else if(!main.querySelector('.tm-hive-guide'))await render();
+      main.scrollTop=0;
       const navTop=window.scrollY+nav.getBoundingClientRect().top;
       window.scrollTo({top:Math.max(0,navTop-5),behavior:'instant'});
-      if(anchor.node?.isConnected)main.scrollTop+=anchor.node.getBoundingClientRect().top-main.getBoundingClientRect().top-anchor.offset;
+      main.scrollTop=0;
     }else{
       tmHiveSaveDraft();
+      if(route().type==='hivemind'){history.replaceState(null,'',tmHiveReturnHash||'#/front-page');await render();}
       if(anchor.node?.isConnected)window.scrollTo({top:Math.max(0,window.scrollY+anchor.node.getBoundingClientRect().top-anchor.offset),behavior:'instant'});
     }
     if(motion&&tmHiveMotion()){
@@ -3074,6 +3091,8 @@ readerApply(false);
 
 nav.addEventListener('click',event=>{if(event.target.closest('[data-tm-hive-toggle]')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();tmHiveToggle(!tmHiveOpen)}});
 document.getElementById('tm-hive-close').addEventListener('click',()=>tmHiveToggle(false));
+document.getElementById('tm-hive-guide-button').addEventListener('click',()=>{if(route().type==='hivemind'){main.scrollTop=0;return;}location.hash='#/hivemind';});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-hive-guide-action]');if(!b)return;if(b.dataset.hiveGuideAction==='index'){tmHiveIndex.open=true;tmHiveIndex.scrollIntoView({block:'nearest'});tmHiveSearch.focus({preventScroll:true});}else if(b.dataset.hiveGuideAction==='general'){document.getElementById('tm-hive-general').click();tmHiveDraft.focus({preventScroll:true});}});
 document.getElementById('tm-hive-publication').addEventListener('click',()=>{tmHiveRegister='publication';if(!tmHiveArticle)tmHiveArticle=tmHiveCurrentArticle()?.id||'';tmHiveSyncContext()});
 document.getElementById('tm-hive-general').addEventListener('click',()=>{tmHiveRegister='general';tmHiveSyncContext()});
 document.getElementById('tm-hive-follow').addEventListener('click',()=>{const current=tmHiveCurrentArticle();if(current){tmHiveArticle=current.id;tmHiveRegister='publication';tmHiveSyncContext()}});
@@ -3141,6 +3160,7 @@ async function render(preserveScroll = false) {
   updateNavigation(r);
   if (r.type === 'home') main.innerHTML = '<div class="recourse-home-entry"><a class="recourse-home-link" href="#/recourse">PUBLIC RECOURSE / FORWARD TO CONGRESS</a></div>' + frontPage();
   else if (r.type === 'recourse') main.innerHTML = recoursePage();
+  else if (r.type === 'hivemind') main.innerHTML = tmHiveGuide();
   else if (r.type === 'section') main.innerHTML = sectionListing(r.id);
   else if (r.type === 'classified') main.innerHTML = classifiedPage(r.id);
   else if (r.type === 'gallery') main.innerHTML = galleryPage(galleryRecords.get(r.id));
@@ -3170,7 +3190,7 @@ async function render(preserveScroll = false) {
   const a = r.type === 'article' ? content.articles.find(x => x.id === r.id) : null;
   const gallery = r.type === 'gallery' ? galleryRecords.get(r.id) : null;
   const record = r.type === 'series' ? seriesRecords.get(r.id) : null;
-  document.title = `${a ? a.title : gallery ? gallery.title : record ? record.title : r.type === 'section' ? section(r.id)?.name || 'Not found' : {home:'Front page',recourse:'Public Recourse',archive:'Archive',about:'About','series-index':'Series',classified:'Classifieds'}[r.type] || 'The Measure'} — The Measure`;
+  document.title = `${a ? a.title : gallery ? gallery.title : record ? record.title : r.type === 'section' ? section(r.id)?.name || 'Not found' : {home:'Front page',recourse:'Public Recourse',hivemind:'HIVEMIND',archive:'Archive',about:'About','series-index':'Series',classified:'Classifieds'}[r.type] || 'The Measure'} — The Measure`;
   const share = document.getElementById('copy-article-link');
   if (share) share.addEventListener('click', async () => {
     const original = share.textContent;
@@ -3184,6 +3204,7 @@ async function render(preserveScroll = false) {
     nativeShare.addEventListener('click',()=>navigator.share({title:a?.title||'The Measure',url:nativeShare.dataset.shareUrl}).catch(()=>{}));
   }
   if (!tmHiveAfterRender(preserveScroll) && !preserveScroll) window.scrollTo({top:0,behavior:'instant'});
+  if(r.type==='hivemind'&&!tmHiveOpen&&!tmHiveSliding)void tmHiveToggle(true);
 }
 function renderSearch() {
   if (!content) return;
