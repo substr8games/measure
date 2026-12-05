@@ -1,8 +1,41 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-05T02:59:08.340Z",
+  "updatedAt": "2026-12-05T19:38:52.039Z",
   "items": [
+    {
+      "id": "the-convenience-of-being-right",
+      "type": "article",
+      "title": "THE CONVENIENCE OF BEING RIGHT",
+      "subtitle": "A Polemic Against Intellectual Fragmentation",
+      "summary": "There is a remarkable convenience in believing that reality is composed of unrelated things.\n\nIt permits us to be right about almost anything.\n\nWe can maintain one understanding of the physical universe, another of consciousness, a third of human behavior, and a fourth of morality. We can subscribe to contradictory philosophies, borrow convenient explanations from incompatible theories, and assemble a worldview whose constituent parts have never been formally introduced to one another.",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "public-discourse"
+      ],
+      "tags": [
+        "architecture",
+        "cooperation",
+        "coordination",
+        "unification"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-05",
+      "date": "2026-12-05",
+      "updatedAt": "2026-12-05T19:38:46.513Z",
+      "readingMinutes": 6,
+      "classification": "copy",
+      "content": "articles/the-convenience-of-being-right.json",
+      "url": "#/article/the-convenience-of-being-right",
+      "pdf": "",
+      "attachments": [],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/the-convenience-of-being-right/01-hero-b41207b9-.png"
+      }
+    },
     {
       "schema": "phi-labs.media.v1",
       "id": "the-only-news-that-matters-2d8915ab",
