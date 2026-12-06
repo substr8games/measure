@@ -1437,6 +1437,7 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 .tm-hive-open .tm-index-frame[data-dock-slot="bottom"]:not([data-float-mode]):has(.tm-hive-index:not([open])){height:auto}
 .tm-hive-open .tm-reader-frame .reading-column{flex:1 1 0;height:auto;min-height:0;border:0}
 .tm-hive-open .tm-dock-bar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:1px 9px;border-bottom:1px solid var(--gold-soft);background:var(--background-deep);cursor:grab;touch-action:none;user-select:none;flex:none;transition:background .15s,border-color .15s;min-width:0}
+.tm-hive-open [data-dock-slot="bottom"]:not([data-float-mode]) .tm-dock-bar,.tm-hive-open [data-dock-slot="bottom"]:not([data-float-mode]) .tm-reader-drag{cursor:default;touch-action:auto}
 .tm-hive-open .tm-dock-bar:hover,.tm-hive-open .tm-dock-bar:focus-within{background:var(--background-raised);border-color:var(--gold)}
 .tm-dock-bar strong{flex:1 0 auto;color:var(--gold);font-size:11px;letter-spacing:.10em}
 .tm-dock-controls{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
@@ -1669,13 +1670,17 @@ body { isolation:isolate; }
   justify-self:end;
   margin:16px 12px 0 0;
   text-align:right;
+  background-color:rgba(218,190,67,.19);
+  border:1px solid var(--gold);
+  padding:8px 6px 5px;
+  box-sizing:border-box;
 }
 .left-rail-info .rail-topline {justify-content:flex-end;}
 .left-rail-info .canon-tree {
   padding:4px 0 8px 0;
-  border-right:1px solid var(--gold-subtle);
+  border-right:1px dashed var(--gold-soft);
 }
-.left-rail-info .canon-folder.info-slot {padding:7px 0 5px;border-top:1px solid var(--gold-subtle);}
+.left-rail-info .canon-folder.info-slot {padding:7px 0 5px;border-top:1px solid var(--gold);}
 .left-rail-info .canon-folder > summary {
   display:grid;grid-template-columns:minmax(0,1fr) 25px;align-items:start;gap:4px;
   cursor:pointer;list-style:none;text-align:right;
@@ -1691,12 +1696,12 @@ body { isolation:isolate; }
 .left-rail-info .canon-folder[open] > summary::after {content:'[ - ]';}
 .left-rail-info .canon-folder > .canon-links {
   margin:3px 10px 3px 0;padding:0 8px 0 0;
-  border-right:1px solid var(--gold-subtle);
+  border-right:1px dashed var(--gold-soft);
 }
 .left-rail-info .canon-links li {margin:0;position:relative;}
 .left-rail-info .canon-links li:not(.canon-subfolder)::after {
   content:'';position:absolute;right:-8px;top:10px;width:5px;
-  border-top:1px solid var(--gold-subtle);pointer-events:none;
+  border-top:1px dashed var(--gold-soft);pointer-events:none;
 }
 .left-rail-info .canon-links a,.left-rail-info .canon-links li > span {
   display:block;padding:4px 3px;line-height:1.45;overflow-wrap:anywhere;text-align:right;
@@ -3455,7 +3460,11 @@ readerSplit.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowU
 for(const [id,p] of Object.entries(dockPanels)){
  p.bar.addEventListener('click',e=>{const b=e.target.closest('[data-dock-action]');if(b)dockMode(id,b.dataset.dockAction);});
  p.bar.addEventListener('dblclick',e=>{if(!e.target.closest('button'))dockMode(id,'restore');});
- readerPointer(p.bar,e=>({x:e.clientX,y:e.clientY,rect:p.frame.getBoundingClientRect(),moved:false,edge:null}),(e,d)=>{
+ readerPointer(p.bar,e=>{
+  // The bottom rail is anchored until explicitly popped out.
+  if(dockState.slots[id]==='bottom'&&dockState.float!==id)return null;
+  return {x:e.clientX,y:e.clientY,rect:p.frame.getBoundingClientRect(),moved:false,edge:null};
+ },(e,d)=>{
   if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5)return;
   const r=dockState.rects[id];
   if(!d.moved){d.moved=true;stopIndexPeek();dockState.float=id;dockState.mode='float';r.w=d.rect.width;r.h=d.rect.height;if(id==='index'){tmHiveIndex.open=true;r.h=Math.max(r.h,300);}}
