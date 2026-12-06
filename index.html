@@ -1667,10 +1667,11 @@ body { isolation:isolate; }
 
 /* Reference tree and restrained navigation feedback. */
 .left-rail-info {
-  justify-self:end;
-  margin:16px 12px 0 0;
+  justify-self:start;
+  width:calc(100% - var(--tm-publication-frame-edge) - 12px);
+  margin:16px 12px 0 var(--tm-publication-frame-edge);
   text-align:right;
-  background-color:rgba(218,190,67,.19);
+  background-color:rgba(255,228,71,.152);
   border:1px solid var(--gold);
   padding:8px 6px 5px;
   box-sizing:border-box;
