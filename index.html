@@ -1424,7 +1424,7 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 .tm-hive-open [data-dock-panel][hidden]{display:none!important}
 .tm-hive-open [data-dock-slot="left"]{grid-area:left}
 .tm-hive-open [data-dock-slot="right"]{grid-area:right}
-.tm-hive-open [data-dock-slot="bottom"]:not([data-float-mode]){position:fixed;z-index:20;left:0;right:0;bottom:0;top:auto;margin-inline:auto;width:min(1240px,calc(100% - 38px));height:var(--bottom-height);max-height:calc(60dvh - env(safe-area-inset-bottom,0px));box-shadow:0 -6px 28px #0009;padding-bottom:env(safe-area-inset-bottom,0px);grid-area:auto}
+.tm-hive-open [data-dock-slot="bottom"]:not([data-float-mode]){position:fixed;z-index:20;left:0;right:0;bottom:0;top:auto;margin-inline:auto;width:min(1240px,calc(100% - 38px));height:var(--bottom-height);max-height:calc(90dvh - env(safe-area-inset-bottom,0px));box-shadow:0 -6px 28px #0009;padding-bottom:env(safe-area-inset-bottom,0px);grid-area:auto}
 .tm-hive-open .tm-index-frame[data-dock-slot="bottom"]:not([data-float-mode])[data-index-peek]{height:auto;max-height:calc(60dvh - env(safe-area-inset-bottom,0px))}
 .tm-hive-open .tm-index-frame[data-index-peek] .tm-hive-index tbody tr:nth-child(n+6){display:none!important}
 .tm-hive-open .tm-index-frame[data-index-peek] .tm-hive-index-body{padding:3px 9px 5px}
@@ -1437,7 +1437,8 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 .tm-hive-open .tm-index-frame[data-dock-slot="bottom"]:not([data-float-mode]):has(.tm-hive-index:not([open])){height:auto}
 .tm-hive-open .tm-reader-frame .reading-column{flex:1 1 0;height:auto;min-height:0;border:0}
 .tm-hive-open .tm-dock-bar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:1px 9px;border-bottom:1px solid var(--gold-soft);background:var(--background-deep);cursor:grab;touch-action:none;user-select:none;flex:none;transition:background .15s,border-color .15s;min-width:0}
-.tm-hive-open [data-dock-slot="bottom"]:not([data-float-mode]) .tm-dock-bar,.tm-hive-open [data-dock-slot="bottom"]:not([data-float-mode]) .tm-reader-drag{cursor:default;touch-action:auto}
+.tm-hive-open [data-dock-slot="bottom"]:not([data-float-mode]) .tm-dock-bar,.tm-hive-open [data-dock-slot="bottom"]:not([data-float-mode]) .tm-reader-drag{cursor:ns-resize;touch-action:none}
+.tm-hive-open [data-dock-slot="bottom"]:not([data-float-mode]) .tm-dock-bar[data-resizing]{background:var(--background-raised);border-color:var(--gold)}
 .tm-hive-open .tm-dock-bar:hover,.tm-hive-open .tm-dock-bar:focus-within{background:var(--background-raised);border-color:var(--gold)}
 .tm-dock-bar strong{flex:1 0 auto;color:var(--gold);font-size:11px;letter-spacing:.10em}
 .tm-dock-controls{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
@@ -3418,11 +3419,11 @@ const dockPanels={
 const readerClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const dockKeys=['left','right','bottom'],panelKeys=Object.keys(dockPanels),indexToggle=document.getElementById('tm-index-toggle');
 const freshRect=()=>({x:80,y:80,w:640,h:560});
-let dockState={slots:{reader:'left',hive:'right',index:'bottom'},share:50,float:null,mode:'float',rects:{reader:freshRect(),hive:freshRect(),index:freshRect()}};
+let dockState={slots:{reader:'left',hive:'right',index:'bottom'},share:50,bottomHeight:null,float:null,mode:'float',rects:{reader:freshRect(),hive:freshRect(),index:freshRect()}};
 try{
  const v=JSON.parse(localStorage.getItem('tm-hive-dock-v2')||'null');
  if(v&&panelKeys.every(k=>dockKeys.includes(v.slots?.[k]))&&new Set(panelKeys.map(k=>v.slots[k])).size===3){
-  dockState.slots=v.slots;dockState.share=Number.isFinite(v.share)?v.share:50;dockState.float=panelKeys.includes(v.float)?v.float:null;dockState.mode=v.mode==='max'?'max':'float';
+  dockState.slots=v.slots;dockState.share=Number.isFinite(v.share)?v.share:50;dockState.bottomHeight=Number.isFinite(v.bottomHeight)&&v.bottomHeight>0?v.bottomHeight:null;dockState.float=panelKeys.includes(v.float)?v.float:null;dockState.mode=v.mode==='max'?'max':'float';
   for(const k of panelKeys)for(const n of ['x','y','w','h'])if(Number.isFinite(v.rects?.[k]?.[n]))dockState.rects[k][n]=v.rects[k][n];
  }else{
   const old=JSON.parse(localStorage.getItem('tm-reader-layout-v1')||'null');
@@ -3466,6 +3467,8 @@ function readerApply(save=true){
  const scroll=main.scrollTop,indexScroll=tmHiveIndex.scrollTop,threadScroll=document.getElementById('tm-hive-scroll').scrollTop;
  dockState.share=readerClamp(dockState.share,20,75);
  readerWorkspace.style.setProperty('--dock-share',dockState.share+'%');
+ if(Number.isFinite(dockState.bottomHeight))readerWorkspace.style.setProperty('--bottom-height',dockState.bottomHeight+'px');
+ else readerWorkspace.style.removeProperty('--bottom-height');
  readerWorkspace.style.setProperty('--left-ratio',String(dockState.share/100));
  readerWorkspace.style.setProperty('--right-ratio',String(1-dockState.share/100));
  if(dockState.float)readerWorkspace.dataset.floatSlot=dockState.slots[dockState.float];else delete readerWorkspace.dataset.floatSlot;
@@ -3486,6 +3489,12 @@ function readerApply(save=true){
   }else{
    delete p.frame.dataset.floatMode;
    for(const prop of ['width','height','left','top'])p.frame.style[prop]='';
+  }
+  const handle=p.bar.querySelector('.tm-reader-drag');
+  if(handle){
+   const anchored=!floating&&dockState.slots[id]==='bottom';
+   handle.title=anchored?'Drag vertically to resize the anchored dock':'Drag window';
+   handle.setAttribute('aria-label',handle.title);
   }
   p.bar.querySelectorAll('[data-dock-action]').forEach(b=>b.setAttribute('aria-pressed',String(floating?b.dataset.dockAction===dockState.mode:b.dataset.dockAction===dockState.slots[id])));
  }
@@ -3537,10 +3546,25 @@ for(const [id,p] of Object.entries(dockPanels)){
  p.bar.addEventListener('click',e=>{const b=e.target.closest('[data-dock-action]');if(b)dockMode(id,b.dataset.dockAction);});
  p.bar.addEventListener('dblclick',e=>{if(!e.target.closest('button'))dockMode(id,'restore');});
  readerPointer(p.bar,e=>{
-  // The bottom rail is anchored until explicitly popped out.
-  if(dockState.slots[id]==='bottom'&&dockState.float!==id)return null;
-  return {x:e.clientX,y:e.clientY,rect:p.frame.getBoundingClientRect(),moved:false,edge:null};
+  // An anchored bottom panel resizes in place, never detaches by drag.
+  const bottomResize=dockState.slots[id]==='bottom'&&dockState.float!==id;
+  return {x:e.clientX,y:e.clientY,rect:p.frame.getBoundingClientRect(),barHeight:p.bar.getBoundingClientRect().height,bottomResize,moved:false,edge:null};
  },(e,d)=>{
+  if(d.bottomResize){
+   const dy=d.y-e.clientY;
+   if(!d.moved&&Math.abs(dy)<4)return;
+   if(!d.moved){d.moved=true;stopIndexPeek();p.bar.setAttribute('data-resizing','');}
+   const desired=d.rect.height+dy;
+   if(id==='index'&&desired<=d.barHeight+12){
+    tmHiveIndex.open=false;
+   }else{
+    if(id==='index')tmHiveIndex.open=true;
+    const ceiling=Math.max(d.barHeight+24,Math.floor(innerHeight*.9));
+    dockState.bottomHeight=readerClamp(desired,Math.min(d.barHeight+48,ceiling),ceiling);
+   }
+   readerApply(false);
+   return;
+  }
   if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5)return;
   const r=dockState.rects[id];
   if(!d.moved){d.moved=true;stopIndexPeek();dockState.float=id;dockState.mode='float';r.w=d.rect.width;r.h=d.rect.height;if(id==='index'){tmHiveIndex.open=true;r.h=Math.max(r.h,300);}}
@@ -3548,7 +3572,7 @@ for(const [id,p] of Object.entries(dockPanels)){
   const snapZone=e.pointerType==='touch'?18:12;
   d.edge=e.clientY>innerHeight-snapZone?'bottom':e.clientX<snapZone?'left':e.clientX>innerWidth-snapZone?'right':null;
   if(d.edge)readerPreview.dataset.edge=d.edge;else delete readerPreview.dataset.edge;
- },(e,d)=>{delete readerPreview.dataset.edge;if(d.moved){if(e.type==='pointerup'&&d.edge)dockPlace(id,d.edge);readerApply();}});
+ },(e,d)=>{delete readerPreview.dataset.edge;p.bar.removeAttribute('data-resizing');if(d.moved){if(!d.bottomResize&&e.type==='pointerup'&&d.edge)dockPlace(id,d.edge);readerApply();}});
  readerPointer(p.grip,e=>{const r=dockState.rects[id];return {x:e.clientX,y:e.clientY,w:r.w,h:r.h}},(e,d)=>{const r=dockState.rects[id];r.w=d.w+e.clientX-d.x;r.h=d.h+e.clientY-d.y;readerApply(false)},()=>readerApply());
 }
 indexToggle.addEventListener('click',()=>{stopIndexPeek();tmHiveIndex.open=!tmHiveIndex.open;syncIndexToggle();updateBottomReserve();});
