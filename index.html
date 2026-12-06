@@ -1508,6 +1508,14 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 .tm-hive-action:disabled{opacity:.45;cursor:not-allowed}
 .tm-hive-identity{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:3px 5px;border-left:1px solid var(--gold-soft);min-width:0}
 .tm-hive-identity [hidden]{display:none!important}
+.tm-hive-rules-dialog{width:min(560px,calc(100% - 28px));max-height:calc(100dvh - 32px);box-sizing:border-box;padding:24px;overflow:auto;background:var(--background-deep);color:var(--white);border:1px solid var(--gold-soft);box-shadow:0 16px 70px #000c}
+.tm-hive-rules-dialog::backdrop{background:#050609c9;backdrop-filter:blur(3px)}
+.tm-hive-rules-dialog h2{font-size:20px;color:var(--gold);margin:10px 0}
+.tm-hive-rules-dialog h3{font-size:12px;color:var(--gold);margin:16px 0 5px}
+.tm-hive-rules-dialog p{font-size:13px;line-height:1.55}
+.tm-hive-rules-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:16px}
+#tm-hive-rules-accept{border-color:var(--gold);color:var(--gold);font-weight:700}
+#tm-hive-rules-error{color:#ffb3ae}
 #tm-hive-auth-status{color:var(--gold);font-size:10px;overflow-wrap:anywhere}
 .tm-hive-identity .tm-hive-control{white-space:nowrap}
 @media(max-width:760px){.tm-hive-identity{border-left:0;max-width:100%}}
@@ -1745,7 +1753,8 @@ body { isolation:isolate; }
     </header>
 
     <nav class="section-bar" id="primary-nav" aria-label="Editorial sections"></nav>
-    <section class="tm-hive-toolbar" id="tm-hive-toolbar" aria-label="HIVEMIND workspace controls" hidden><strong class="hive-mode-label">THE HIVEMIND / WORKSPACE</strong><button class="tm-hive-control" id="tm-hive-guide-button" type="button">HOW IT WORKS</button><div class="tm-hive-identity" aria-label="HIVEMIND identity"><span id="tm-hive-auth-status" role="status" aria-live="polite">CHECKING SESSION</span><a class="tm-hive-control" id="tm-hive-login" href="https://hivemind.philabsresearch.io/auth/login" hidden>SIGN IN WITH GITHUB</a><button type="button" class="tm-hive-control" id="tm-hive-logout" hidden>SIGN OUT</button><button type="button" class="tm-hive-control" id="tm-hive-auth-retry" hidden>RETRY</button></div><button class="tm-hive-control hive-exit" id="tm-hive-close" type="button">← BACK TO THE MEASURE</button></section>
+    <dialog id="tm-hive-rules-dialog" aria-labelledby="tm-hive-rules-title" class="tm-hive-rules-dialog"><article><div class="tm-hive-label">HIVEMIND / FIRST ENTRY</div><h2 id="tm-hive-rules-title">RULES OF ENGAGEMENT</h2><p class="tm-hive-note">Read and accept the rules to register your GitHub identity for participation.</p><div id="tm-hive-rules-body"></div><p id="tm-hive-rules-receipt" class="tm-hive-note"></p><p id="tm-hive-rules-error" class="tm-hive-note" role="status" aria-live="polite"></p><div class="tm-hive-rules-actions"><button type="button" class="tm-hive-control" id="tm-hive-rules-decline">CONTINUE READING</button><button type="button" class="tm-hive-control" id="tm-hive-rules-accept">I ACCEPT THE RULES</button></div></article></dialog>
+    <section class="tm-hive-toolbar" id="tm-hive-toolbar" aria-label="HIVEMIND workspace controls" hidden><strong class="hive-mode-label">THE HIVEMIND / WORKSPACE</strong><button class="tm-hive-control" id="tm-hive-guide-button" type="button">HOW IT WORKS</button><div class="tm-hive-identity" aria-label="HIVEMIND identity"><span id="tm-hive-auth-status" role="status" aria-live="polite">CHECKING SESSION</span><a class="tm-hive-control" id="tm-hive-login" href="https://hivemind.philabsresearch.io/auth/login" hidden>SIGN IN WITH GITHUB</a><button type="button" class="tm-hive-control" id="tm-hive-register-rules" hidden>ACCEPT RULES</button><button type="button" class="tm-hive-control" id="tm-hive-logout" hidden>SIGN OUT</button><button type="button" class="tm-hive-control" id="tm-hive-auth-retry" hidden>RETRY</button></div><button class="tm-hive-control hive-exit" id="tm-hive-close" type="button">← BACK TO THE MEASURE</button></section>
 
     <aside class="right-rail" aria-label="Article directory and timeline">
       <div class="rail-topline"><span class="small-gold-square" aria-hidden="true"></span> THE RECORD <span id="directory-count" class="rail-count" aria-live="polite">00</span></div>
@@ -3007,7 +3016,47 @@ tmHivePanel.addEventListener('click',e=>{
 // Session status comes exclusively from the authentication Worker.
 const hiveAuthOrigin='https://hivemind.philabsresearch.io';
 const hiveAuthStatus=document.getElementById('tm-hive-auth-status'),hiveLogin=document.getElementById('tm-hive-login'),hiveLogout=document.getElementById('tm-hive-logout'),hiveAuthRetry=document.getElementById('tm-hive-auth-retry');
-let hiveCsrf='',hiveAuthBusy=false,hiveAuthGeneration=0;
+const hiveRegisterRules=document.getElementById('tm-hive-register-rules'),hiveRulesDialog=document.getElementById('tm-hive-rules-dialog'),hiveRulesBody=document.getElementById('tm-hive-rules-body'),hiveRulesAccept=document.getElementById('tm-hive-rules-accept'),hiveRulesDecline=document.getElementById('tm-hive-rules-decline'),hiveRulesError=document.getElementById('tm-hive-rules-error'),hiveRulesReceipt=document.getElementById('tm-hive-rules-receipt');
+let hiveCsrf='',hiveAuthBusy=false,hiveAuthGeneration=0,hiveRegistration=null,hiveRulesPrompted='',hiveRulesBusy=false;
+function hiveShowRules(){
+ if(!tmHiveOpen||!hiveRegistration||hiveRegistration.accepted||hiveRulesDialog.open)return;
+ hiveRulesBody.replaceChildren();
+ for(const rule of hiveRegistration.rules){
+  const h=document.createElement('h3'),p=document.createElement('p');h.textContent=rule.title;p.textContent=rule.text;hiveRulesBody.append(h,p);
+ }
+ hiveRulesReceipt.textContent='Registration receipt: '+hiveRegistration.version+'. Stored against your GitHub identity.';
+ hiveRulesError.textContent='';
+ hiveRulesDialog.showModal();
+}
+function hiveRegistrationView(state,data){
+ const r=data?.registration;
+ const valid=state==='in'&&r&&typeof r.accepted==='boolean'&&typeof r.version==='string'&&/^[a-f0-9]{64}$/.test(r.csrf)&&Array.isArray(r.rules)&&r.rules.length&&r.rules.every(x=>typeof x.title==='string'&&typeof x.text==='string');
+ hiveRegistration=valid?r:null;
+ hiveRegisterRules.hidden=!valid||r.accepted;
+ if(!valid||r.accepted){
+  if(hiveRulesDialog.open&&!hiveRulesBusy)hiveRulesDialog.close();
+  if(state==='out')hiveRulesPrompted='';
+  return;
+ }
+ const key=data.login+':'+r.version;
+ if(tmHiveOpen&&hiveRulesPrompted!==key){hiveRulesPrompted=key;hiveShowRules();}
+}
+hiveRegisterRules.addEventListener('click',hiveShowRules);
+hiveRulesDecline.addEventListener('click',()=>{if(!hiveRulesBusy)hiveRulesDialog.close();});
+hiveRulesDialog.addEventListener('cancel',e=>{if(hiveRulesBusy)e.preventDefault();});
+hiveRulesAccept.addEventListener('click',async()=>{
+ if(hiveRulesBusy||!hiveRegistration||hiveRegistration.accepted)return;
+ const r=hiveRegistration;hiveRulesBusy=true;hiveRulesAccept.disabled=true;hiveRulesDecline.disabled=true;hiveRulesError.textContent='Recording acceptance…';
+ try{
+  const response=await fetch(hiveAuthOrigin+'/api/registration/accept',{method:'POST',credentials:'include',cache:'no-store',headers:{'X-Hivemind-CSRF':r.csrf,'X-Hivemind-Rules-Version':r.version},signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error(response.status===409?'Rules changed. Close this panel and refresh.':'Acceptance could not be verified. Retry.');
+  const data=await response.json();
+  if(data.accepted!==true||data.rulesVersion!==r.version||!Number.isSafeInteger(data.acceptedAt))throw Error('Invalid registration receipt.');
+  hiveRegistration={...r,accepted:true,acceptedAt:data.acceptedAt};hiveRegisterRules.hidden=true;hiveRulesDialog.close();
+  await hiveRefreshAuth();
+ }catch(e){hiveRulesError.textContent=e.message||'Registration unavailable. Retry.';}
+ finally{hiveRulesBusy=false;hiveRulesAccept.disabled=false;hiveRulesDecline.disabled=false;}
+});
 function hiveAuthView(state,data){
  hiveCsrf=state==='in'&&typeof data?.csrf==='string'?data.csrf:'';
  hiveLogin.hidden=state!=='out';hiveLogout.hidden=state!=='in';hiveAuthRetry.hidden=state!=='error';
@@ -3015,6 +3064,9 @@ function hiveAuthView(state,data){
  hiveAuthStatus.textContent=state==='in'?'@'+data.login:state==='out'?'SIGNED OUT':state==='error'?'SESSION CHECK FAILED':'CHECKING SESSION';
  if(state==='in'&&Number.isSafeInteger(data.expiresAt))hiveAuthStatus.title='Session expires '+new Date(data.expiresAt*1000).toLocaleString();
  else hiveAuthStatus.removeAttribute('title');
+ if(state!=='checking')hiveRegistrationView(state,data);
+ if(state==='in'&&hiveRegistration?.accepted)hiveAuthStatus.title='Rules accepted '+new Date(hiveRegistration.acceptedAt*1000).toLocaleString()+' · session expires '+new Date(data.expiresAt*1000).toLocaleString();
+ if(state==='in'&&hiveRegistration&&!hiveRegistration.accepted)hiveAuthStatus.textContent+=' · RULES PENDING';
 }
 async function hiveRefreshAuth(){
  if(hiveAuthBusy)return;
@@ -3220,7 +3272,7 @@ async function tmHiveToggle(open,exitToFront=false){
       window.scrollTo({top:0,behavior:'instant'});
       main.scrollTop=0;
     }else{
-      tmHiveSaveDraft();hiveResetPreview();
+      if(hiveRulesDialog.open&&!hiveRulesBusy)hiveRulesDialog.close();hiveRulesPrompted='';tmHiveSaveDraft();hiveResetPreview();
       if(exitToFront){history.replaceState(null,'','#/front-page');await render();window.scrollTo({top:0,behavior:'instant'});}
       else if(route().type==='hivemind'){history.replaceState(null,'',tmHiveReturnHash||'#/front-page');await render();}
       if(!exitToFront&&anchor.node?.isConnected)window.scrollTo({top:Math.max(0,window.scrollY+anchor.node.getBoundingClientRect().top-anchor.offset),behavior:'instant'});
