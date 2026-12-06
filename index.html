@@ -1472,6 +1472,29 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 @media(max-width:760px){.tm-hive-open .tm-hive-toolbar{position:static;gap:6px}.tm-hive-toolbar .hive-mode-label{flex:1}.tm-hive-toolbar .hive-layout-controls{order:2;width:100%}}
 @media print{.tm-hive-toolbar,.tm-hive-height-split{display:none!important}.tm-hive-open .tm-hive-workspace[style*="--hive-workspace-height"]{height:auto}}
 
+/* HIVEMIND / mode-specific masthead and provisional glyphs. */
+.masthead .brand-link{position:relative;overflow:hidden}
+.masthead .hive-brand-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;visibility:hidden}
+.masthead .hive-brand-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.masthead .hive-brand-fallback{font-size:clamp(26px,8vw,108px);font-weight:900;letter-spacing:.08em;color:#c6ab78}
+.masthead .hive-brand-layer img[hidden]{display:none!important}
+.masthead .hive-brand-layer img:not([hidden])+.hive-brand-fallback{visibility:hidden}
+.tm-hive-open .masthead .brand-lockup{visibility:hidden}
+.tm-hive-open .masthead .hive-brand-layer{visibility:visible}
+.tm-hive-sliding .masthead .brand-link{pointer-events:none}
+.tm-hive-signals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0}
+.tm-hive-symbol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 3px;min-height:55px;text-align:center;font-size:9px;line-height:1.25;color:var(--muted);background:#1116;border:1px solid transparent}
+.tm-hive-symbol img{display:block;width:24px;height:24px;object-fit:contain}
+.tm-hive-symbol:hover{border-color:var(--gold-soft)}
+.tm-zeta-register{display:flex;align-items:center;justify-content:space-around;gap:4px;margin:8px 0 12px;padding:8px 0;border-bottom:1px solid var(--gold-subtle)}
+.tm-zeta-item{display:flex;flex:1;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:9px;white-space:nowrap}
+.tm-zeta-lamp{position:relative;display:grid;place-items:center;width:40px;height:40px;font-size:27px;font-weight:700;color:#080808}
+.tm-zeta-lamp>span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--zeta-color);border:2px solid #0004}
+.tm-zeta-lamp[data-level="0"]{--zeta-color:#009b21}.tm-zeta-lamp[data-level="1"]{--zeta-color:#c2a900}.tm-zeta-lamp[data-level="2"]{--zeta-color:#d77d00}.tm-zeta-lamp[data-level="3"]{--zeta-color:#c50900}
+.tm-zeta-lamp img{position:absolute;inset:0;width:40px;height:40px;object-fit:contain}
+.tm-zeta-lamp img[hidden]{display:none!important}
+.tm-zeta-lamp:has(img:not([hidden]))>span{visibility:hidden}
+@media print{.tm-hive-open .masthead .brand-lockup{visibility:visible}.masthead .hive-brand-layer{display:none!important}}
 /* Surface depth: shared Measure / Hivemind treatment. */
 :root {
   --background: #303f4c;
@@ -1674,7 +1697,7 @@ body { isolation:isolate; }
   <div class="site-shell">
     <header class="masthead" aria-label="The Measure masthead">
       <a class="brand-link" href="#/" aria-label="The Measure — front page">
-        <img class="brand-lockup" src="images/the-measure-lockup.png" alt="The Measure — A Phi Labs Publication">
+        <img class="brand-lockup" id="tm-measure-brand" src="images/the-measure-lockup.png" alt="The Measure — A Phi Labs Publication"><span class="hive-brand-layer" id="tm-hive-brand" aria-hidden="true"><img src="hivemind/hivemind-masthead.png" alt="" onerror="this.hidden=true"><span class="hive-brand-fallback">HIVEMIND</span></span>
       </a>
     </header>
 
@@ -1735,6 +1758,9 @@ body { isolation:isolate; }
         </section>
         <section class="tm-hive-module tm-hive-thread" aria-label="Discussion record">
           <div class="tm-hive-label">DISCUSSION RECORD</div>
+          <p class="tm-hive-note">Signal preview · not live</p>
+          <div class="tm-zeta-register" aria-label="ZETA alarm levels (visual reference)"><span class="tm-zeta-item"><span class="tm-zeta-lamp" data-level="0"><span aria-hidden="true">ζ</span><img src="hivemind/icons/zeta-0-alarm.png" width="40" height="40" alt="" onerror="this.hidden=true"></span><span>ZETA-0</span></span><span class="tm-zeta-item"><span class="tm-zeta-lamp" data-level="1"><span aria-hidden="true">ζ</span><img src="hivemind/icons/zeta-1-alarm.png" width="40" height="40" alt="" onerror="this.hidden=true"></span><span>ZETA-1</span></span><span class="tm-zeta-item"><span class="tm-zeta-lamp" data-level="2"><span aria-hidden="true">ζ</span><img src="hivemind/icons/zeta-2-alarm.png" width="40" height="40" alt="" onerror="this.hidden=true"></span><span>ZETA-2</span></span><span class="tm-zeta-item"><span class="tm-zeta-lamp" data-level="3"><span aria-hidden="true">ζ</span><img src="hivemind/icons/zeta-3-alarm.png" width="40" height="40" alt="" onerror="this.hidden=true"></span><span>ZETA-3</span></span></div>
+          <div class="tm-hive-signals" aria-label="HIVEMIND signal and action icon reference"><span class="tm-hive-symbol" title="ALARM"><img src="hivemind/icons/alarm.svg" alt="" width="24" height="24"><span>ALARM</span></span><span class="tm-hive-symbol" title="NEEDS ATTENTION"><img src="hivemind/icons/needs-attention.svg" alt="" width="24" height="24"><span>NEEDS ATTENTION</span></span><span class="tm-hive-symbol" title="FORMALLY IGNORED"><img src="hivemind/icons/formally-ignored.svg" alt="" width="24" height="24"><span>FORMALLY IGNORED</span></span><span class="tm-hive-symbol" title="AWARDED"><img src="hivemind/icons/awarded.svg" alt="" width="24" height="24"><span>AWARDED</span></span><span class="tm-hive-symbol" title="FUNNY"><img src="hivemind/icons/funny.svg" alt="" width="24" height="24"><span>FUNNY</span></span><span class="tm-hive-symbol" title="TRAGIC"><img src="hivemind/icons/tragic.svg" alt="" width="24" height="24"><span>TRAGIC</span></span><span class="tm-hive-symbol" title="IRONY"><img src="hivemind/icons/irony.svg" alt="" width="24" height="24"><span>IRONY</span></span><span class="tm-hive-symbol" title="RESPECT"><img src="hivemind/icons/respect.svg" alt="" width="24" height="24"><span>RESPECT</span></span><span class="tm-hive-symbol" title="BRING THE RECEIPTS"><img src="hivemind/icons/receipts.svg" alt="" width="24" height="24"><span>BRING THE RECEIPTS</span></span><span class="tm-hive-symbol" title="WE ARE BUSY"><img src="hivemind/icons/busy.svg" alt="" width="24" height="24"><span>WE ARE BUSY</span></span><span class="tm-hive-symbol" title="REPLY"><img src="hivemind/icons/reply.svg" alt="" width="24" height="24"><span>REPLY</span></span><span class="tm-hive-symbol" title="ESCALATE"><img src="hivemind/icons/escalate.svg" alt="" width="24" height="24"><span>ESCALATE</span></span></div>
           <p class="tm-hive-note">The live discussion service is not open yet. This workspace supports local drafts; no messages are transmitted.</p>
         </section>
       </div>
@@ -2864,6 +2890,18 @@ window.addEventListener('scroll', () => {
 /* The Hivemind workspace shares the existing reader and admitted publication catalog. */
 const tmHiveShell=document.querySelector('.site-shell');
 const tmHivePanel=document.getElementById('tm-hive-panel');
+const hiveBrandLink=document.querySelector('.masthead .brand-link'),measureBrand=document.getElementById('tm-measure-brand'),hiveBrand=document.getElementById('tm-hive-brand');
+function hiveBrandStage(node,entering){
+  const away={transform:'translateY(-105%)',opacity:0},home={transform:'translateY(0)',opacity:1};
+  return node.animate(entering?[away,home]:[home,away],{duration:entering?340:260,easing:entering?'cubic-bezier(.18,.75,.25,1)':'cubic-bezier(.55,0,.82,.38)',fill:'both'});
+}
+function hiveBrandMode(open){
+  hiveBrandLink.href=open?'#/hivemind':'#/';
+  hiveBrandLink.setAttribute('aria-label',open?'HIVEMIND — how it works':'The Measure — front page');
+  hiveBrand.setAttribute('aria-hidden',String(!open));
+  measureBrand.setAttribute('aria-hidden',String(open));
+}
+hiveBrandLink.addEventListener('click',e=>{if(tmHiveOpen&&route().type==='hivemind'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();main.scrollTop=0;window.scrollTo({top:0,behavior:'instant'});}});
 const tmHiveToolbar=document.getElementById('tm-hive-toolbar'),tmHiveHeightSplit=document.getElementById('tm-hive-height-split');
 const tmHiveIndex=document.getElementById('tm-hive-index');
 const tmHiveSearch=document.getElementById('tm-hive-search');
@@ -2872,7 +2910,7 @@ const tmHiveRows=document.getElementById('tm-hive-index-rows');
 const tmHiveDraft=document.getElementById('tm-hive-draft');
 const tmHiveStatus=document.getElementById('tm-hive-draft-status');
 let tmHiveOpen=false,tmHiveRegister='publication',tmHiveArticle='',tmHiveDraftKey='',tmHiveDrafts=Object.create(null),tmHiveReturnHash='';
-function tmHiveGuide(){return `<article class="tm-hive-guide" aria-label="How HIVEMIND works"><img class="hive-bash" src="hivemind/bash-hypno.png" alt="Bash, the HIVEMIND mascot, wearing 3D glasses" width="1024" height="960" onerror="this.hidden=true"><p class="hive-bash-caption">BASH / THE HIVEMIND</p><div class="eyebrow">THE MEASURE / DISCOURSE</div><h1>WELCOME TO THE HIVEMIND.</h1><p>Read the publication. Examine the evidence. Discuss the argument. HIVEMIND is the discussion apparatus of The Measure: a place to engage with the work without losing the original point of reference.</p><h2>01 / TWO REGISTERS</h2><p><strong>Publication Discussion.</strong> Each article has its own discussion. Select an article from the Publication Index, then use DISCUSS DISPLAYED ARTICLE to associate your response with that publication. New independent topics belong in General Discussion.</p><p><strong>General Discussion.</strong> The open register for questions, ideas, observations and discussions not tied to a particular article. Criticism of Phi Labs is welcome; moderation complaints do not belong in this register.</p><div class="hive-guide-actions"><button class="tm-hive-control" data-hive-guide-action="index" type="button">BROWSE PUBLICATIONS ↓</button><button class="tm-hive-control" data-hive-guide-action="general" type="button">GENERAL DISCUSSION →</button></div><h2>02 / RULES OF ENGAGEMENT</h2><p><strong>Respect.</strong> One warning, then removal.</p><p><strong>Bring the Receipts.</strong> Support factual claims with evidence. Questions, opinions and hypotheses are welcome when identified as such.</p><p><strong>We Are Busy.</strong> Respect the time of other participants. Keep replies relevant to the subject under discussion.</p><p>Bypassing HIVEMIND rate limits through native GitHub is grounds for removal.</p><h2>03 / THE READER</h2><p>The reader and discussion are separate surfaces. Browse the index, select an article and keep it visible while composing a response. Use the reader bar to dock left, right or bottom, pop out the reader, resize it, or maximize it. HOW IT WORKS returns you to this guide.</p><h2>04 / PARTICIPATION AND SIGNALS</h2><p>Public reading is intended to be available without an account. Posting will require GitHub authentication and acceptance of the rules on first registration.</p><ul><li><strong>NEEDS ATTENTION</strong> — flags a matter for attention for three days; an expired flag becomes <strong>FORMALLY IGNORED</strong>.</li><li><strong>ZETA-1 / ZETA-2 / ZETA-3</strong> — progressive discussion slowdown and pause signals.</li><li><strong>AWARDED</strong> — a recognized contribution is locked and visually subdued.</li><li><strong>FUNNY / TRAGIC / IRONY</strong> — expressive signals.</li></ul><div class="hive-stage-note"><strong>Current availability.</strong> The reader, publication index and local draft workspace are operational. Live discussions, registration, posting, awards and moderation signals are not yet enabled. Drafts remain on this browser; no post is transmitted.</div><p>Bring the receipts. Make the discourse worth having.</p></article>`;}
+function tmHiveGuide(){return `<article class="tm-hive-guide" aria-label="How HIVEMIND works"><img class="hive-bash" src="hivemind/bash-hypno.png" alt="Bash, the HIVEMIND mascot, wearing 3D glasses" width="1024" height="960" onerror="this.hidden=true"><p class="hive-bash-caption">BASH / THE HIVEMIND</p><div class="eyebrow">THE MEASURE / DISCOURSE</div><h1>WELCOME TO THE HIVEMIND.</h1><p>Read the publication. Examine the evidence. Discuss the argument. HIVEMIND is the discussion apparatus of The Measure: a place to engage with the work without losing the original point of reference.</p><h2>01 / TWO REGISTERS</h2><p><strong>Publication Discussion.</strong> Each article has its own discussion. Select an article from the Publication Index, then use DISCUSS DISPLAYED ARTICLE to associate your response with that publication. New independent topics belong in General Discussion.</p><p><strong>General Discussion.</strong> The open register for questions, ideas, observations and discussions not tied to a particular article. Criticism of Phi Labs is welcome; moderation complaints do not belong in this register.</p><div class="hive-guide-actions"><button class="tm-hive-control" data-hive-guide-action="index" type="button">BROWSE PUBLICATIONS ↓</button><button class="tm-hive-control" data-hive-guide-action="general" type="button">GENERAL DISCUSSION →</button></div><h2>02 / RULES OF ENGAGEMENT</h2><p><strong>Respect.</strong> One warning, then removal.</p><p><strong>Bring the Receipts.</strong> Support factual claims with evidence. Questions, opinions and hypotheses are welcome when identified as such.</p><p><strong>We Are Busy.</strong> Respect the time of other participants. Keep replies relevant to the subject under discussion.</p><p>Bypassing HIVEMIND rate limits through native GitHub is grounds for removal.</p><h2>03 / THE READER</h2><p>The reader and discussion are separate surfaces. Browse the index, select an article and keep it visible while composing a response. Use the HIVEMIND workspace toolbar to dock left, right or bottom, pop out the reader, or maximize it. Drag the split handles to resize the workspace. HOW IT WORKS returns you to this guide.</p><h2>04 / PARTICIPATION AND SIGNALS</h2><p>Public reading is intended to be available without an account. Posting will require GitHub authentication and acceptance of the rules on first registration.</p><ul><li><strong>NEEDS ATTENTION</strong> — flags a matter for attention for three days; an expired flag becomes <strong>FORMALLY IGNORED</strong>.</li><li><strong>ZETA-1 / ZETA-2 / ZETA-3</strong> — progressive discussion slowdown and pause signals.</li><li><strong>AWARDED</strong> — a recognized contribution is locked and visually subdued.</li><li><strong>FUNNY / TRAGIC / IRONY</strong> — expressive signals.</li></ul><div class="hive-stage-note"><strong>Current availability.</strong> The reader, publication index and local draft workspace are operational. Live discussions, registration, posting, awards and moderation signals are not yet enabled. Drafts remain on this browser; no post is transmitted.</div><p>Bring the receipts. Make the discourse worth having.</p></article>`;}
 const tmHiveStorageKey='tm-hivemind-local-drafts-v1';
 let tmHiveStorageOK=true;
 try {
@@ -3023,15 +3061,20 @@ async function tmHiveToggle(open,exitToFront=false){
   tmHiveSliding=true;
   try{
     if(motion){
+      window.scrollTo({top:0,behavior:'instant'});
       document.documentElement.classList.add('tm-hive-sliding');
       toggle?.setAttribute('aria-busy','true');
       const outgoing=tmHiveSlideStage(tmHiveSlideItems(tmHiveOpen),false);
+      outgoing.push(hiveBrandStage(tmHiveOpen?hiveBrand:measureBrand,false));
       animations.push(...outgoing);
       await tmHiveFinishSlides(outgoing);
       for(const a of outgoing)a.cancel();
     }
     tmHiveOpen=open;tmHiveShell.classList.toggle('tm-hive-open',open);tmHivePanel.hidden=!open;tmHiveIndex.hidden=!open;tmHiveToolbar.hidden=!open;tmHiveHeightSplit.hidden=!open;
+    hiveBrandMode(open);
     toggle?.setAttribute('aria-expanded',String(open));
+    let brandIncoming=null;
+    if(motion&&tmHiveMotion()){brandIncoming=hiveBrandStage(open?hiveBrand:measureBrand,true);brandIncoming.pause();animations.push(brandIncoming);}
     if(open){
       readerApply(false);
       if(!tmHiveArticle){const current=tmHiveCurrentArticle();if(current)tmHiveArticle=current.id}
@@ -3039,8 +3082,7 @@ async function tmHiveToggle(open,exitToFront=false){
       if(openingRoute.type!=='hivemind'){tmHiveReturnHash=location.hash||'#/';history.pushState(null,'','#/hivemind');await render();}
       else if(!main.querySelector('.tm-hive-guide'))await render();
       main.scrollTop=0;
-      const navTop=window.scrollY+nav.getBoundingClientRect().top;
-      window.scrollTo({top:Math.max(0,navTop-5),behavior:'instant'});
+      window.scrollTo({top:0,behavior:'instant'});
       main.scrollTop=0;
     }else{
       tmHiveSaveDraft();
@@ -3050,6 +3092,7 @@ async function tmHiveToggle(open,exitToFront=false){
     }
     if(motion&&tmHiveMotion()){
       const incoming=tmHiveSlideStage(tmHiveSlideItems(open),true);
+      if(brandIncoming){brandIncoming.play();incoming.push(brandIncoming);}
       animations.push(...incoming);
       await tmHiveFinishSlides(incoming);
     }
