@@ -3301,11 +3301,23 @@ function readerApply(save=true){
   readerState.share=readerClamp(readerState.share,20,75);
   readerState.w=readerClamp(readerState.w,Math.min(300,innerWidth-16),innerWidth-16);
   readerState.h=readerClamp(readerState.h,Math.min(220,innerHeight-16),innerHeight-16);
-  readerState.x=readerClamp(readerState.x,8,innerWidth-readerState.w-8);
-  readerState.y=readerClamp(readerState.y,8,innerHeight-readerState.h-8);
   readerWorkspace.dataset.readerMode=readerState.mode;
   readerWorkspace.style.setProperty('--reader-share',readerState.share+'%');
-  for(const [k,v] of Object.entries({left:readerState.x,top:readerState.y,width:readerState.w,height:readerState.h}))readerFrame.style[k]=readerState.mode==='float'||readerState.mode==='max'?v+'px':'';
+  const floating=readerState.mode==='float'||readerState.mode==='max';
+  readerFrame.style.width=floating?readerState.w+'px':'';
+  readerFrame.style.height=floating?readerState.h+'px':'';
+  if(readerState.mode==='float'){
+    // Let the window overhang all viewport edges; keep a recoverable
+    // portion of its own drag bar accessible instead of clamping the
+    // entire rectangle inside the screen.
+    const visibleWidth=Math.min(96,readerState.w,innerWidth);
+    const barHeight=readerBar.getBoundingClientRect().height||44;
+    const visibleBar=Math.min(32,barHeight,innerHeight);
+    readerState.x=readerClamp(readerState.x,visibleWidth-readerState.w,innerWidth-visibleWidth);
+    readerState.y=readerClamp(readerState.y,visibleBar-barHeight,innerHeight-visibleBar);
+  }
+  readerFrame.style.left=floating?readerState.x+'px':'';
+  readerFrame.style.top=floating?readerState.y+'px':'';
   readerBar.querySelectorAll('[data-reader]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.reader===readerState.mode)));
   main.scrollTop=scroll;
   if(save)try{localStorage.setItem('tm-reader-layout-v1',JSON.stringify(readerState))}catch{}
@@ -3338,10 +3350,13 @@ readerPointer(readerBar,e=>({x:e.clientX,y:e.clientY,rect:readerFrame.getBoundin
   if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5)return;
   if(!d.moved){d.moved=true;readerState.mode='float';readerState.w=d.rect.width;readerState.h=d.rect.height}
   readerState.x=d.rect.left+e.clientX-d.x;readerState.y=d.rect.top+e.clientY-d.y;readerApply(false);
-  d.edge=e.clientY>innerHeight-48?'bottom':e.clientX<48?'left':e.clientX>innerWidth-48?'right':null;
+  // Only snap when the pointer itself reaches an extreme edge.
+  // An overhanging window alone is not a request to dock.
+  const snapZone=e.pointerType==='touch'?18:12;
+  d.edge=e.clientY>innerHeight-snapZone?'bottom':e.clientX<snapZone?'left':e.clientX>innerWidth-snapZone?'right':null;
   if(d.edge)readerPreview.dataset.edge=d.edge;else delete readerPreview.dataset.edge;
 },(e,d)=>{delete readerPreview.dataset.edge;if(d.moved){if(e.type==='pointerup'&&d.edge)readerState.mode=d.edge;readerApply()}});
-readerPointer(readerGrip,e=>({x:e.clientX,y:e.clientY,w:readerState.w,h:readerState.h}),(e,d)=>{readerState.w=Math.min(innerWidth-readerState.x-8,d.w+e.clientX-d.x);readerState.h=Math.min(innerHeight-readerState.y-8,d.h+e.clientY-d.y);readerApply(false)},()=>readerApply());
+readerPointer(readerGrip,e=>({x:e.clientX,y:e.clientY,w:readerState.w,h:readerState.h}),(e,d)=>{readerState.w=d.w+e.clientX-d.x;readerState.h=d.h+e.clientY-d.y;readerApply(false)},()=>readerApply());
 let hiveHeight=null;
 try{const n=JSON.parse(localStorage.getItem('tm-hive-workspace-height-v1')||'null');if(Number.isFinite(n))hiveHeight=n}catch{}
 function hiveHeightApply(save=false){
