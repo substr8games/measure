@@ -1,7 +1,7 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-05T19:38:52.039Z",
+  "updatedAt": "2026-12-06T01:45:21.321Z",
   "items": [
     {
       "id": "the-convenience-of-being-right",
@@ -24,7 +24,7 @@
       "author": "Phi Labs Staff",
       "published": "2026-12-05",
       "date": "2026-12-05",
-      "updatedAt": "2026-12-05T19:38:46.513Z",
+      "updatedAt": "2026-12-06T01:45:19.172Z",
       "readingMinutes": 6,
       "classification": "copy",
       "content": "articles/the-convenience-of-being-right.json",
