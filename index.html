@@ -1413,38 +1413,57 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 @keyframes tm-hive-appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(max-width:760px){.tm-hive-open .tm-hive-workspace{height:auto;grid-template-columns:minmax(0,1fr);gap:10px}.tm-hive-open .reading-column{grid-row:1;height:clamp(250px,42dvh,550px)}.tm-hive-panel{grid-row:2;height:clamp(390px,63dvh,720px)}.tm-hive-index th,.tm-hive-index td{padding:8px 5px;font-size:10px}.tm-hive-index td:first-child{width:58%}}
 
-/* Modeless reader workspace; the live reader node is never cloned. */
-.tm-hive-open .tm-reader-drag{display:flex;align-items:center;justify-content:center;flex:0 0 44px;min-height:44px;font-size:26px;color:var(--gold);background:var(--background-raised);border:1px solid var(--gold-soft);cursor:grab;touch-action:none;user-select:none}
-.tm-hive-open .tm-reader-bar{touch-action:none;user-select:none}
-.tm-hive-open [data-reader-mode="float"] .tm-reader-grip{width:44px;height:44px;z-index:2;background:linear-gradient(135deg,transparent 55%,var(--background-raised) 55%);touch-action:none}
-.tm-hive-open [data-reader-mode="float"] .tm-reader-frame .reading-column{padding-bottom:48px}
-@media(pointer:coarse){.tm-hive-open .tm-reader-bar{gap:6px}.tm-hive-open .tm-reader-bar button{min-height:36px}.tm-hive-open .tm-reader-drag{flex-basis:48px;min-height:48px}.tm-hive-open .tm-reader-split{position:relative}.tm-hive-open .tm-reader-split::after{content:"";position:absolute;inset:-8px;touch-action:none}}
-
+/* Three interchangeable, modeless docking surfaces. */
 .tm-reader-frame{display:contents}
-.tm-reader-bar,.tm-reader-split,.tm-reader-grip,.tm-reader-preview{display:none}
-.tm-hive-open .tm-hive-workspace{--reader-share:50%;grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr);grid-template-areas:"reader split hive";gap:0}
-.tm-hive-open .tm-reader-frame{display:flex;flex-direction:column;grid-area:reader;min-width:0;min-height:0;border:1px solid var(--gold-soft);background:var(--background);position:relative}
+.tm-reader-bar,.tm-reader-split,.tm-reader-grip,.tm-reader-preview,.tm-index-frame{display:none}
+.tm-hive-open .tm-hive-workspace{--dock-share:50%;--left-ratio:.5;--right-ratio:.5;--top-height:var(--hive-workspace-height,clamp(340px,70dvh,880px));--bottom-height:clamp(240px,35dvh,440px);display:grid;grid-template-columns:minmax(0,var(--dock-share)) 8px minmax(0,1fr);grid-template-rows:var(--top-height) 14px auto;grid-template-areas:"left split right" "height height height" "bottom bottom bottom";gap:0;height:auto;min-height:0;margin-bottom:18px;align-items:stretch}
+.tm-hive-open .tm-hive-workspace[data-float-slot="left"]{grid-template-columns:minmax(0,1fr);grid-template-areas:"right" "height" "bottom"}
+.tm-hive-open .tm-hive-workspace[data-float-slot="right"]{grid-template-columns:minmax(0,1fr);grid-template-areas:"left" "height" "bottom"}
+.tm-hive-open .tm-hive-workspace[data-float-slot="bottom"]{grid-template-rows:var(--top-height);grid-template-areas:"left split right"}
+.tm-hive-open [data-dock-panel]{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;border:1px solid var(--gold-soft);background:var(--background-deep);height:auto;overflow:hidden;margin:0;width:auto;max-width:none}
+.tm-hive-open [data-dock-panel][hidden]{display:none!important}
+.tm-hive-open [data-dock-slot="left"]{grid-area:left}
+.tm-hive-open [data-dock-slot="right"]{grid-area:right}
+.tm-hive-open [data-dock-slot="bottom"]{grid-area:bottom;height:var(--bottom-height)}
+.tm-hive-open .tm-index-frame[data-dock-slot="bottom"]:not([data-float-mode]):has(.tm-hive-index:not([open])){height:auto}
 .tm-hive-open .tm-reader-frame .reading-column{flex:1 1 0;height:auto;min-height:0;border:0}
-.tm-hive-open .tm-reader-bar{display:flex;align-items:center;gap:4px;padding:5px;border-bottom:1px solid var(--gold-subtle);cursor:grab;touch-action:none;flex-wrap:wrap}
-.tm-reader-bar strong{flex:1;color:var(--gold);font-size:10px;letter-spacing:.08em}
-.tm-reader-bar button{padding:4px 6px}
-.tm-hive-open .tm-hive-panel{grid-area:hive}
+.tm-hive-open .tm-dock-bar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:7px 9px;border-bottom:1px solid var(--gold-soft);background:var(--background-deep);cursor:grab;touch-action:none;user-select:none;flex:none;transition:background .15s,border-color .15s;min-width:0}
+.tm-hive-open .tm-dock-bar:hover,.tm-hive-open .tm-dock-bar:focus-within{background:var(--background-raised);border-color:var(--gold)}
+.tm-dock-bar strong{flex:1 0 auto;color:var(--gold);font-size:11px;letter-spacing:.10em}
+.tm-dock-controls{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.tm-dock-bar .tm-hive-control{padding:4px 6px;white-space:nowrap}
+.tm-hive-open .tm-reader-drag{display:flex;align-items:center;justify-content:center;flex:0 0 34px;min-height:34px;font-size:23px;color:var(--gold);background:var(--background-raised);border:1px solid var(--gold-soft);cursor:grab;touch-action:none}
+.tm-hive-open .tm-hive-panel{padding:0;gap:8px;grid-row:auto}
+.tm-hive-open .tm-hive-panel>.tm-hive-head,.tm-hive-open .tm-hive-panel>.tm-hive-scroll,.tm-hive-open .tm-hive-panel>.tm-hive-composer{margin-inline:8px}
+.tm-hive-open .tm-hive-panel>.tm-hive-composer{margin-bottom:8px}
+.tm-hive-open .tm-hive-panel>.tm-hive-scroll{min-height:75px}
+.tm-hive-open .tm-index-frame .tm-hive-index{flex:1 1 auto;min-height:0;overflow:auto;width:100%;max-width:none;border:0;margin:0;scrollbar-width:thin;scrollbar-color:var(--gold-soft) transparent}
+.tm-hive-open .tm-index-frame .tm-hive-index>summary{display:none}
+.tm-hive-open .tm-index-frame .tm-hive-index:not([open]){flex:none;height:0;overflow:hidden}
+.tm-index-count{font-size:10px;color:var(--muted)}
+.tm-index-toggle,.tm-hive-find{border-color:var(--gold-soft);color:var(--gold);font-weight:700}
 .tm-hive-open .tm-reader-split{display:block;grid-area:split;cursor:col-resize;touch-action:none;background:transparent;border:0;padding:0}
 .tm-reader-split:hover,.tm-reader-split:focus-visible{background:var(--gold-soft)}
-.tm-hive-open .tm-hive-workspace[data-reader-mode="left"]{grid-template-columns:minmax(0,var(--reader-share)) 8px minmax(0,1fr)}
-.tm-hive-open .tm-hive-workspace[data-reader-mode="right"]{grid-template-columns:minmax(0,1fr) 8px minmax(0,var(--reader-share));grid-template-areas:"hive split reader"}
-.tm-hive-open .tm-hive-workspace[data-reader-mode="bottom"]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 8px minmax(0,var(--reader-share));grid-template-areas:"hive" "split" "reader"}
-.tm-hive-open [data-reader-mode="bottom"] .tm-reader-split{cursor:row-resize}
-.tm-hive-open .tm-hive-workspace:is([data-reader-mode="float"],[data-reader-mode="max"]){grid-template-columns:minmax(0,1fr);grid-template-areas:"hive"}
-.tm-hive-open [data-reader-mode="float"] .tm-reader-frame,.tm-hive-open [data-reader-mode="max"] .tm-reader-frame{position:fixed;z-index:90;box-shadow:0 12px 42px #0008}
-.tm-hive-open [data-reader-mode="max"] .tm-reader-frame{inset:8px;width:auto!important;height:auto!important;left:8px!important;top:8px!important}
-.tm-hive-open [data-reader-mode="float"] .tm-reader-grip{display:block;position:absolute;right:0;bottom:0;width:20px;height:20px;cursor:nwse-resize;touch-action:none;border-right:3px solid var(--gold);border-bottom:3px solid var(--gold)}
-.tm-hive-open [data-reader-mode="float"] .tm-reader-split,.tm-hive-open [data-reader-mode="max"] .tm-reader-split{display:none}
+.tm-hive-open [data-float-slot="left"] .tm-reader-split,.tm-hive-open [data-float-slot="right"] .tm-reader-split{display:none}
+.tm-hive-open [data-float-slot="bottom"] .tm-hive-height-split{display:none}
+.tm-hive-open [data-dock-panel][data-float-mode]{position:fixed;z-index:90;box-shadow:0 12px 42px #0009;grid-area:auto;max-width:none;max-height:none}
+.tm-hive-open [data-dock-panel][data-float-mode="max"]{inset:8px;width:auto!important;height:auto!important;left:8px!important;top:8px!important}
+.tm-hive-open [data-dock-panel][data-float-mode="float"] .tm-reader-grip{display:block;position:absolute;right:0;bottom:0;width:30px;height:30px;cursor:nwse-resize;touch-action:none;border-right:3px solid var(--gold);border-bottom:3px solid var(--gold);z-index:2;background:linear-gradient(135deg,transparent 55%,var(--background-raised) 55%)}
+.tm-hive-open .tm-reader-frame[data-float-mode="float"] .reading-column{padding-bottom:48px}
 .tm-reader-preview[data-edge]{display:block;position:fixed;z-index:89;pointer-events:none;border:2px solid var(--gold);background:#b49b4522;inset:8px 50% 8px 8px}
 .tm-reader-preview[data-edge="right"]{inset:8px 8px 8px 50%}
 .tm-reader-preview[data-edge="bottom"]{inset:50% 8px 8px}
-@media(max-width:760px){.tm-hive-open .tm-hive-workspace:is([data-reader-mode="left"],[data-reader-mode="right"],[data-reader-mode="bottom"]){height:clamp(650px,105dvh,1100px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,var(--reader-share)) 8px minmax(0,1fr);grid-template-areas:"reader" "split" "hive"}.tm-hive-open .tm-hive-workspace[data-reader-mode="bottom"]{grid-template-rows:minmax(0,1fr) 8px minmax(0,var(--reader-share));grid-template-areas:"hive" "split" "reader"}.tm-hive-open .tm-reader-split{cursor:row-resize}.tm-hive-open .tm-hive-panel{height:auto}.tm-hive-open .tm-hive-workspace:is([data-reader-mode="float"],[data-reader-mode="max"]){height:70dvh}}
-@media print{.tm-reader-frame{display:contents!important;position:static!important}.tm-reader-bar,.tm-reader-split,.tm-reader-grip,.tm-reader-preview{display:none!important}}
+@media(pointer:coarse){.tm-dock-bar button{min-height:34px}.tm-hive-open .tm-reader-drag{flex-basis:44px;min-height:44px}.tm-hive-open [data-dock-panel][data-float-mode="float"] .tm-reader-grip{width:44px;height:44px}}
+@media(max-width:760px){
+ .tm-hive-open .tm-hive-workspace{--top-height:var(--hive-workspace-height,clamp(650px,105dvh,1100px));grid-template-columns:minmax(0,1fr);grid-template-rows:calc(var(--top-height) * var(--left-ratio)) 8px calc(var(--top-height) * var(--right-ratio)) 14px auto;grid-template-areas:"left" "split" "right" "height" "bottom"}
+ .tm-hive-open .tm-hive-workspace[data-float-slot="left"]{grid-template-rows:var(--top-height) 14px auto;grid-template-areas:"right" "height" "bottom"}
+ .tm-hive-open .tm-hive-workspace[data-float-slot="right"]{grid-template-rows:var(--top-height) 14px auto;grid-template-areas:"left" "height" "bottom"}
+ .tm-hive-open .tm-hive-workspace[data-float-slot="bottom"]{grid-template-rows:calc(var(--top-height) * var(--left-ratio)) 8px calc(var(--top-height) * var(--right-ratio));grid-template-areas:"left" "split" "right"}
+ .tm-hive-open .tm-reader-split{cursor:row-resize}
+ .tm-hive-open .tm-hive-panel{overflow:auto}
+ .tm-hive-open .tm-dock-bar strong{flex:1}
+}
+@media print{.tm-reader-frame{display:contents!important;position:static!important}.tm-dock-bar,.tm-reader-split,.tm-reader-grip,.tm-reader-preview,.tm-index-frame{display:none!important}}
 
 @media(prefers-reduced-motion:reduce){.tm-hive-workspace,.tm-hive-index-body,.tm-hive-module,.tm-hive-control,.tm-hive-index tr{animation:none!important;transition:none!important}}
 @media print{.tm-hive-open .tm-hive-workspace{display:block;height:auto;width:100%;max-width:none}.tm-hive-open .reading-column{height:auto;overflow:visible;border:0;padding:0}.tm-hive-panel,.tm-hive-index{display:none!important}}
@@ -1460,15 +1479,15 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 .tm-hive-toolbar .hive-exit{border-color:var(--gold);color:var(--gold);font-weight:700}
 .tm-hive-toolbar .hive-exit:hover{background:var(--gold);color:var(--background-deep)}
 .tm-hive-open .tm-hive-workspace{grid-row:4;margin:8px 0 0}
-.tm-hive-open .tm-hive-index{grid-row:6}
-.tm-hive-open .tm-hive-height-split{display:flex;grid-column:1/-1;grid-row:5;justify-self:center;align-items:center;justify-content:center;width:calc(100% - 38px);max-width:1240px;height:14px;min-width:0;padding:0;border:0;background:transparent;color:var(--gold);cursor:row-resize;touch-action:none;user-select:none}
+
+.tm-hive-open .tm-hive-height-split{display:flex;grid-area:height;justify-self:stretch;align-items:center;justify-content:center;width:100%;max-width:none;height:100%;min-width:0;padding:0;border:0;background:transparent;color:var(--gold);cursor:row-resize;touch-action:none;user-select:none}
 .tm-hive-height-split::before,.tm-hive-height-split::after{content:'';flex:1;border-top:1px solid var(--gold-soft)}
 .tm-hive-height-split span{display:block;min-width:64px;height:11px;margin:0 6px;border:1px solid var(--gold-soft);background:repeating-linear-gradient(0deg,transparent 0 2px,var(--gold) 2px 3px,transparent 3px 4px);background-size:26px 8px;background-position:center;background-repeat:no-repeat;background-color:var(--background-deep)}
 .tm-hive-height-split:hover span,.tm-hive-height-split:focus-visible span,.tm-hive-height-split[data-dragging] span{border-color:var(--gold);box-shadow:0 0 8px #c6ab7855}
-.tm-hive-open .tm-hive-workspace[style*="--hive-workspace-height"]{height:var(--hive-workspace-height)}
-.tm-hive-open .tm-reader-frame .tm-reader-bar [data-reader]{display:inline-block}
 
-@media(pointer:coarse){.tm-hive-open .tm-hive-height-split{height:30px}.tm-hive-height-split span{height:16px;min-width:80px}.tm-hive-toolbar button{min-height:34px}}
+
+
+@media(pointer:coarse){.tm-hive-open .tm-hive-height-split{min-height:14px}.tm-hive-height-split span{height:16px;min-width:80px}.tm-hive-toolbar button{min-height:34px}}
 @media(max-width:760px){.tm-hive-open .tm-hive-toolbar{position:static;gap:6px}.tm-hive-toolbar .hive-mode-label{flex:1}}
 @media print{.tm-hive-toolbar,.tm-hive-height-split{display:none!important}.tm-hive-open .tm-hive-workspace[style*="--hive-workspace-height"]{height:auto}}
 
@@ -1754,7 +1773,7 @@ body { isolation:isolate; }
 
     <nav class="section-bar" id="primary-nav" aria-label="Editorial sections"></nav>
     <dialog id="tm-hive-rules-dialog" aria-labelledby="tm-hive-rules-title" class="tm-hive-rules-dialog"><article><div class="tm-hive-label">HIVEMIND / FIRST ENTRY</div><h2 id="tm-hive-rules-title">RULES OF ENGAGEMENT</h2><p class="tm-hive-note">Read and accept the rules to register your GitHub identity for participation.</p><div id="tm-hive-rules-body"></div><p id="tm-hive-rules-receipt" class="tm-hive-note"></p><p id="tm-hive-rules-error" class="tm-hive-note" role="status" aria-live="polite"></p><div class="tm-hive-rules-actions"><button type="button" class="tm-hive-control" id="tm-hive-rules-decline">CONTINUE READING</button><button type="button" class="tm-hive-control" id="tm-hive-rules-accept">I ACCEPT THE RULES</button></div></article></dialog>
-    <section class="tm-hive-toolbar" id="tm-hive-toolbar" aria-label="HIVEMIND workspace controls" hidden><strong class="hive-mode-label">THE HIVEMIND / WORKSPACE</strong><button class="tm-hive-control" id="tm-hive-guide-button" type="button">HOW IT WORKS</button><div class="tm-hive-identity" aria-label="HIVEMIND identity"><span id="tm-hive-auth-status" role="status" aria-live="polite">CHECKING SESSION</span><a class="tm-hive-control" id="tm-hive-login" href="https://hivemind.philabsresearch.io/auth/login" hidden>SIGN IN WITH GITHUB</a><button type="button" class="tm-hive-control" id="tm-hive-register-rules" hidden>ACCEPT RULES</button><button type="button" class="tm-hive-control" id="tm-hive-logout" hidden>SIGN OUT</button><button type="button" class="tm-hive-control" id="tm-hive-auth-retry" hidden>RETRY</button></div><button class="tm-hive-control hive-exit" id="tm-hive-close" type="button">← BACK TO THE MEASURE</button></section>
+    <section class="tm-hive-toolbar" id="tm-hive-toolbar" aria-label="HIVEMIND workspace controls" hidden><strong class="hive-mode-label">THE HIVEMIND / WORKSPACE</strong><button class="tm-hive-control" id="tm-hive-guide-button" type="button">HOW IT WORKS</button><button class="tm-hive-control tm-hive-find" id="tm-hive-find-button" type="button">FIND ARTICLE</button><div class="tm-hive-identity" aria-label="HIVEMIND identity"><span id="tm-hive-auth-status" role="status" aria-live="polite">CHECKING SESSION</span><a class="tm-hive-control" id="tm-hive-login" href="https://hivemind.philabsresearch.io/auth/login" hidden>SIGN IN WITH GITHUB</a><button type="button" class="tm-hive-control" id="tm-hive-register-rules" hidden>ACCEPT RULES</button><button type="button" class="tm-hive-control" id="tm-hive-logout" hidden>SIGN OUT</button><button type="button" class="tm-hive-control" id="tm-hive-auth-retry" hidden>RETRY</button></div><button class="tm-hive-control hive-exit" id="tm-hive-close" type="button">← BACK TO THE MEASURE</button></section>
 
     <aside class="right-rail" aria-label="Article directory and timeline">
       <div class="rail-topline"><span class="small-gold-square" aria-hidden="true"></span> THE RECORD <span id="directory-count" class="rail-count" aria-live="polite">00</span></div>
@@ -1789,12 +1808,12 @@ body { isolation:isolate; }
     </aside>
 
     <div class="tm-hive-workspace" id="tm-hive-workspace">
-    <div class="tm-reader-frame" id="tm-reader-frame"><div class="tm-reader-bar" id="tm-reader-bar"><span class="tm-reader-drag" role="img" aria-label="Drag reader window" title="Drag reader window">⠿</span><strong>READER</strong><button type="button" class="tm-hive-control" data-reader="float">POP OUT</button><button type="button" class="tm-hive-control" data-reader="left">LEFT</button><button type="button" class="tm-hive-control" data-reader="right">RIGHT</button><button type="button" class="tm-hive-control" data-reader="bottom">BOTTOM</button><button type="button" class="tm-hive-control" data-reader="max">MAX</button><button type="button" class="tm-hive-control" data-reader="restore">RESTORE</button></div><main class="reading-column" id="main" tabindex="-1">
+    <div class="tm-reader-frame" id="tm-reader-frame" data-dock-panel="reader"><div class="tm-reader-bar tm-dock-bar" id="tm-reader-bar"><span class="tm-reader-drag" role="img" aria-label="Drag reader window" title="Drag reader window">⠿</span><strong>READER</strong><div class="tm-dock-controls" role="group" aria-label="READER layout"><button type="button" class="tm-hive-control" data-dock-action="float">POP OUT</button><button type="button" class="tm-hive-control" data-dock-action="left">LEFT</button><button type="button" class="tm-hive-control" data-dock-action="right">RIGHT</button><button type="button" class="tm-hive-control" data-dock-action="bottom">BOTTOM</button><button type="button" class="tm-hive-control" data-dock-action="max">MAX</button><button type="button" class="tm-hive-control" data-dock-action="restore">RESTORE</button></div></div><main class="reading-column" id="main" tabindex="-1">
       <noscript><section class="noscript-notice"><h1>The Measure publication record</h1><p>Our complete articles are available as ordinary HTML. <a href="read/">Read the article archive</a>.</p></section></noscript>
       <div class="initial-loading" aria-live="polite">LOADING THE RECORD<span class="loading-dots">…</span></div>
     </main><div class="tm-reader-grip" id="tm-reader-grip" aria-hidden="true"></div></div><button type="button" class="tm-reader-split" id="tm-reader-split" aria-label="Resize reader split"></button><div class="tm-reader-preview" id="tm-reader-preview" aria-hidden="true"></div>
 
-    <section class="tm-hive-panel" id="tm-hive-panel" aria-labelledby="tm-hive-title" hidden>
+    <section class="tm-hive-panel" id="tm-hive-panel" data-dock-panel="hive" aria-labelledby="tm-hive-title" hidden><div class="tm-reader-bar tm-dock-bar" id="tm-hive-panel-bar"><span class="tm-reader-drag" role="img" aria-label="Drag hivemind window" title="Drag hivemind window">⠿</span><strong>HIVEMIND</strong><div class="tm-dock-controls" role="group" aria-label="HIVEMIND layout"><button type="button" class="tm-hive-control" data-dock-action="float">POP OUT</button><button type="button" class="tm-hive-control" data-dock-action="left">LEFT</button><button type="button" class="tm-hive-control" data-dock-action="right">RIGHT</button><button type="button" class="tm-hive-control" data-dock-action="bottom">BOTTOM</button><button type="button" class="tm-hive-control" data-dock-action="max">MAX</button><button type="button" class="tm-hive-control" data-dock-action="restore">RESTORE</button></div></div>
       <header class="tm-hive-head">
         <h2 id="tm-hive-title">DISCUSSION</h2>
         <div class="tm-hive-controls" role="group" aria-label="Discussion register">
@@ -1834,11 +1853,13 @@ body { isolation:isolate; }
           <button type="button" class="tm-hive-control" disabled title="Live posting is not enabled">POST UNAVAILABLE</button>
         </div>
       </section>
+      <div class="tm-reader-grip" id="tm-hive-panel-grip" aria-hidden="true"></div>
     </section>
-    </div>
-    <button type="button" class="tm-hive-height-split" id="tm-hive-height-split" aria-label="Resize reader and discussion height" title="Drag to resize both panes; double-click to reset" hidden><span aria-hidden="true"></span></button>
-    <details class="tm-hive-index" id="tm-hive-index" hidden>
-      <summary>PUBLICATION INDEX <span id="tm-hive-count" aria-live="polite">0 articles</span></summary>
+    <button type="button" class="tm-hive-height-split" id="tm-hive-height-split" aria-label="Resize upper panels" title="Drag to resize upper panels; double-click to reset" hidden><span aria-hidden="true"></span></button>
+    <section class="tm-index-frame" id="tm-index-frame" data-dock-panel="index" aria-label="Publication index">
+      <div class="tm-reader-bar tm-dock-bar" id="tm-index-bar"><span class="tm-reader-drag" role="img" aria-label="Drag publication index window" title="Drag publication index window">⠿</span><strong>PUBLICATION INDEX</strong><span class="tm-index-count" id="tm-hive-count" aria-live="polite">0 articles</span><button type="button" class="tm-hive-control tm-index-toggle" id="tm-index-toggle" aria-controls="tm-hive-index" aria-expanded="false">SHOW ARTICLES +</button><div class="tm-dock-controls" role="group" aria-label="PUBLICATION INDEX layout"><button type="button" class="tm-hive-control" data-dock-action="float">POP OUT</button><button type="button" class="tm-hive-control" data-dock-action="left">LEFT</button><button type="button" class="tm-hive-control" data-dock-action="right">RIGHT</button><button type="button" class="tm-hive-control" data-dock-action="bottom">BOTTOM</button><button type="button" class="tm-hive-control" data-dock-action="max">MAX</button><button type="button" class="tm-hive-control" data-dock-action="restore">RESTORE</button></div></div>
+          <details class="tm-hive-index" id="tm-hive-index" hidden>
+      <summary>Show or hide publications</summary>
       <div class="tm-hive-index-body">
         <div class="tm-hive-index-tools">
           <label for="tm-hive-search" class="tm-hive-label">FIND AN ARTICLE</label>
@@ -1850,6 +1871,10 @@ body { isolation:isolate; }
         <p class="tm-hive-note" id="tm-hive-empty" hidden>No matching articles.</p>
       </div>
     </details>
+      <div class="tm-reader-grip" id="tm-index-grip" aria-hidden="true"></div>
+    </section>
+    </div>
+
   </div>
   <dialog id="measureWireDialog" class="measure-wire-dialog" aria-label="THE WIRE — daily accountability puzzle">
     <div id="measureWireHost" class="measure-wire-host"></div>
@@ -2972,7 +2997,7 @@ const tmHiveRows=document.getElementById('tm-hive-index-rows');
 const tmHiveDraft=document.getElementById('tm-hive-draft');
 const tmHiveStatus=document.getElementById('tm-hive-draft-status');
 let tmHiveOpen=false,tmHiveRegister='publication',tmHiveArticle='',tmHiveDraftKey='',tmHiveDrafts=Object.create(null),tmHiveReturnHash='';
-function tmHiveGuide(){return `<article class="tm-hive-guide" aria-label="How HIVEMIND works"><img class="hive-bash" src="hivemind/bash-hypno.png" alt="Bash, the HIVEMIND mascot, wearing 3D glasses" width="1024" height="960" onerror="this.hidden=true"><p class="hive-bash-caption">BASH / THE HIVEMIND</p><div class="eyebrow">THE MEASURE / DISCOURSE</div><h1>WELCOME TO THE HIVEMIND.</h1><p>Read the publication. Examine the evidence. Discuss the argument. HIVEMIND is the discussion apparatus of The Measure: a place to engage with the work without losing the original point of reference.</p><h2>01 / TWO REGISTERS</h2><p><strong>Publication Discussion.</strong> Each article has its own discussion. Select an article from the Publication Index, then use DISCUSS DISPLAYED ARTICLE to associate your response with that publication. New independent topics belong in General Discussion.</p><p><strong>General Discussion.</strong> The open register for questions, ideas, observations and discussions not tied to a particular article. Criticism of Phi Labs is welcome; moderation complaints do not belong in this register.</p><div class="hive-guide-actions"><button class="tm-hive-control" data-hive-guide-action="index" type="button">BROWSE PUBLICATIONS ↓</button><button class="tm-hive-control" data-hive-guide-action="general" type="button">GENERAL DISCUSSION →</button></div><h2>02 / RULES OF ENGAGEMENT</h2><p><strong>Respect.</strong> One warning, then removal.</p><p><strong>Bring the Receipts.</strong> Support factual claims with evidence. Questions, opinions and hypotheses are welcome when identified as such.</p><p><strong>We Are Busy.</strong> Respect the time of other participants. Keep replies relevant to the subject under discussion.</p><p>Bypassing HIVEMIND rate limits through native GitHub is grounds for removal.</p><h2>03 / THE READER</h2><p>The reader and discussion are separate surfaces. Browse the index, select an article and keep it visible while composing a response. Use the reader bar to dock left, right or bottom, pop out the reader, or maximize it. Drag the split handles to resize the workspace. HOW IT WORKS returns you to this guide.</p><h2>04 / PARTICIPATION AND SIGNALS</h2><p>Public reading is intended to be available without an account. Posting will require GitHub authentication and acceptance of the rules on first registration.</p><ul><li><strong>NEEDS ATTENTION</strong> — flags a matter for attention for three days; an expired flag becomes <strong>FORMALLY IGNORED</strong>.</li><li><strong>ZETA-1 / ZETA-2 / ZETA-3</strong> — progressive discussion slowdown and pause signals.</li><li><strong>AWARDED</strong> — a recognized contribution is locked and visually subdued.</li><li><strong>FUNNY / TRAGIC / IRONY</strong> — expressive signals.</li></ul><div class="hive-stage-note"><strong>Current availability.</strong> The reader, publication index and local draft workspace are operational. Live discussions, registration, posting, awards and moderation signals are not yet enabled. Drafts remain on this browser; no post is transmitted.</div><p>Bring the receipts. Make the discourse worth having.</p></article>`;}
+function tmHiveGuide(){return `<article class="tm-hive-guide" aria-label="How HIVEMIND works"><img class="hive-bash" src="hivemind/bash-hypno.png" alt="Bash, the HIVEMIND mascot, wearing 3D glasses" width="1024" height="960" onerror="this.hidden=true"><p class="hive-bash-caption">BASH / THE HIVEMIND</p><div class="eyebrow">THE MEASURE / DISCOURSE</div><h1>WELCOME TO THE HIVEMIND.</h1><p>Read the publication. Examine the evidence. Discuss the argument. HIVEMIND is the discussion apparatus of The Measure: a place to engage with the work without losing the original point of reference.</p><h2>01 / TWO REGISTERS</h2><p><strong>Publication Discussion.</strong> Each article has its own discussion. Select an article from the Publication Index, then use DISCUSS DISPLAYED ARTICLE to associate your response with that publication. New independent topics belong in General Discussion.</p><p><strong>General Discussion.</strong> The open register for questions, ideas, observations and discussions not tied to a particular article. Criticism of Phi Labs is welcome; moderation complaints do not belong in this register.</p><div class="hive-guide-actions"><button class="tm-hive-control" data-hive-guide-action="index" type="button">BROWSE PUBLICATIONS ↓</button><button class="tm-hive-control" data-hive-guide-action="general" type="button">GENERAL DISCUSSION →</button></div><h2>02 / RULES OF ENGAGEMENT</h2><p><strong>Respect.</strong> One warning, then removal.</p><p><strong>Bring the Receipts.</strong> Support factual claims with evidence. Questions, opinions and hypotheses are welcome when identified as such.</p><p><strong>We Are Busy.</strong> Respect the time of other participants. Keep replies relevant to the subject under discussion.</p><p>Bypassing HIVEMIND rate limits through native GitHub is grounds for removal.</p><h2>03 / THE READER</h2><p>The reader and discussion are separate surfaces. Browse the index, select an article and keep it visible while composing a response. The reader, HIVEMIND and publication index each dock left, right or bottom. Moving to an occupied slot swaps the panels. Pop out or maximize any one panel; opening a second returns the first to its dock. Drag the split handles to resize the workspace. HOW IT WORKS returns you to this guide.</p><h2>04 / PARTICIPATION AND SIGNALS</h2><p>Public reading is intended to be available without an account. Posting will require GitHub authentication and acceptance of the rules on first registration.</p><ul><li><strong>NEEDS ATTENTION</strong> — flags a matter for attention for three days; an expired flag becomes <strong>FORMALLY IGNORED</strong>.</li><li><strong>ZETA-1 / ZETA-2 / ZETA-3</strong> — progressive discussion slowdown and pause signals.</li><li><strong>AWARDED</strong> — a recognized contribution is locked and visually subdued.</li><li><strong>FUNNY / TRAGIC / IRONY</strong> — expressive signals.</li></ul><div class="hive-stage-note"><strong>Current availability.</strong> The reader, publication index and local draft workspace are operational. Live discussions, registration, posting, awards and moderation signals are not yet enabled. Drafts remain on this browser; no post is transmitted.</div><p>Bring the receipts. Make the discourse worth having.</p></article>`;}
 // All signal UI state below is explicitly local, transient preview state.
 const hiveFeedback=document.getElementById('tm-hive-action-feedback'),hiveIncident=document.getElementById('tm-hive-incident-preview'),hiveReason=document.getElementById('tm-hive-incident-reason'),hiveIncidentHeading=document.getElementById('tm-hive-incident-heading'),hiveRuleFeedback=document.getElementById('tm-hive-rule-feedback'),hiveZeta=document.getElementById('tm-hive-zeta-preview');
 const hiveReactionLabels={'needs-attention':'NEEDS ATTENTION',funny:'FUNNY',tragic:'TRAGIC',irony:'IRONY'};
@@ -3209,7 +3234,7 @@ function tmHiveCapture(){
 }
 let tmHiveSliding=false;
 function tmHiveSlideItems(split){
-  if(split)return [[main,'left'],[tmHivePanel,'right'],[tmHiveIndex,'down']];
+  if(split)return Object.entries(dockPanels).map(([id,p])=>[p.frame,dockState.slots[id]==='bottom'?'down':dockState.slots[id]]);
   return [[main,'left'],[document.querySelector('.left-rail-info'),'left'],[document.getElementById('article-toc'),'left'],[document.querySelector('.right-rail'),'right']];
 }
 function tmHiveSlideOffset(rect,direction,width,height){
@@ -3293,90 +3318,143 @@ async function tmHiveToggle(open,exitToFront=false){
 }
 
 const readerWorkspace=document.getElementById('tm-hive-workspace'),readerFrame=document.getElementById('tm-reader-frame'),readerBar=document.getElementById('tm-reader-bar'),readerSplit=document.getElementById('tm-reader-split'),readerGrip=document.getElementById('tm-reader-grip'),readerPreview=document.getElementById('tm-reader-preview');
+const dockPanels={
+ reader:{frame:readerFrame,bar:readerBar,grip:readerGrip},
+ hive:{frame:tmHivePanel,bar:document.getElementById('tm-hive-panel-bar'),grip:document.getElementById('tm-hive-panel-grip')},
+ index:{frame:document.getElementById('tm-index-frame'),bar:document.getElementById('tm-index-bar'),grip:document.getElementById('tm-index-grip')}
+};
 const readerClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-let readerState={mode:'left',share:50,x:80,y:80,w:640,h:560},readerPrevious='left';
-try{const v=JSON.parse(localStorage.getItem('tm-reader-layout-v1')||'null');if(v&&['left','right','bottom','float','max'].includes(v.mode)){for(const k of ['share','x','y','w','h'])if(Number.isFinite(v[k]))readerState[k]=v[k];readerState.mode=v.mode}}catch{}
-function readerApply(save=true){
-  const scroll=main.scrollTop;
-  readerState.share=readerClamp(readerState.share,20,75);
-  readerState.w=readerClamp(readerState.w,Math.min(300,innerWidth-16),innerWidth-16);
-  readerState.h=readerClamp(readerState.h,Math.min(220,innerHeight-16),innerHeight-16);
-  readerWorkspace.dataset.readerMode=readerState.mode;
-  readerWorkspace.style.setProperty('--reader-share',readerState.share+'%');
-  const floating=readerState.mode==='float'||readerState.mode==='max';
-  readerFrame.style.width=floating?readerState.w+'px':'';
-  readerFrame.style.height=floating?readerState.h+'px':'';
-  if(readerState.mode==='float'){
-    // Let the window overhang all viewport edges; keep a recoverable
-    // portion of its own drag bar accessible instead of clamping the
-    // entire rectangle inside the screen.
-    const visibleWidth=Math.min(96,readerState.w,innerWidth);
-    const barHeight=readerBar.getBoundingClientRect().height||44;
-    const visibleBar=Math.min(32,barHeight,innerHeight);
-    readerState.x=readerClamp(readerState.x,visibleWidth-readerState.w,innerWidth-visibleWidth);
-    readerState.y=readerClamp(readerState.y,visibleBar-barHeight,innerHeight-visibleBar);
+const dockKeys=['left','right','bottom'],panelKeys=Object.keys(dockPanels),indexToggle=document.getElementById('tm-index-toggle');
+const freshRect=()=>({x:80,y:80,w:640,h:560});
+let dockState={slots:{reader:'left',hive:'right',index:'bottom'},share:50,float:null,mode:'float',rects:{reader:freshRect(),hive:freshRect(),index:freshRect()}};
+try{
+ const v=JSON.parse(localStorage.getItem('tm-hive-dock-v2')||'null');
+ if(v&&panelKeys.every(k=>dockKeys.includes(v.slots?.[k]))&&new Set(panelKeys.map(k=>v.slots[k])).size===3){
+  dockState.slots=v.slots;dockState.share=Number.isFinite(v.share)?v.share:50;dockState.float=panelKeys.includes(v.float)?v.float:null;dockState.mode=v.mode==='max'?'max':'float';
+  for(const k of panelKeys)for(const n of ['x','y','w','h'])if(Number.isFinite(v.rects?.[k]?.[n]))dockState.rects[k][n]=v.rects[k][n];
+ }else{
+  const old=JSON.parse(localStorage.getItem('tm-reader-layout-v1')||'null');
+  if(old){
+   if(old.mode==='right'){dockState.slots.reader='right';dockState.slots.hive='left';}
+   if(old.mode==='bottom'){dockState.slots.reader='bottom';dockState.slots.index='left';dockState.slots.hive='right';}
+   if(Number.isFinite(old.share))dockState.share=old.mode==='right'?100-old.share:old.share;
+   if(['float','max'].includes(old.mode)){dockState.float='reader';dockState.mode=old.mode;}
+   for(const n of ['x','y','w','h'])if(Number.isFinite(old[n]))dockState.rects.reader[n]=old[n];
   }
-  readerFrame.style.left=floating?readerState.x+'px':'';
-  readerFrame.style.top=floating?readerState.y+'px':'';
-  readerBar.querySelectorAll('[data-reader]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.reader===readerState.mode)));
-  main.scrollTop=scroll;
-  if(save)try{localStorage.setItem('tm-reader-layout-v1',JSON.stringify(readerState))}catch{}
+ }
+}catch{}
+function syncIndexToggle(){
+ indexToggle.setAttribute('aria-expanded',String(tmHiveIndex.open));
+ indexToggle.textContent=tmHiveIndex.open?'HIDE ARTICLES −':'SHOW ARTICLES +';
 }
-function readerMode(mode){
-  if(mode==='restore'){mode=readerState.mode==='max'?readerPrevious:'left';if(mode==='left')readerState.share=50}
-  if(mode==='max'&&readerState.mode!=='max')readerPrevious=readerState.mode;
-  readerState.mode=mode;readerApply();
+function readerApply(save=true){
+ const scroll=main.scrollTop,indexScroll=tmHiveIndex.scrollTop,threadScroll=document.getElementById('tm-hive-scroll').scrollTop;
+ dockState.share=readerClamp(dockState.share,20,75);
+ readerWorkspace.style.setProperty('--dock-share',dockState.share+'%');
+ readerWorkspace.style.setProperty('--left-ratio',String(dockState.share/100));
+ readerWorkspace.style.setProperty('--right-ratio',String(1-dockState.share/100));
+ if(dockState.float)readerWorkspace.dataset.floatSlot=dockState.slots[dockState.float];else delete readerWorkspace.dataset.floatSlot;
+ for(const [id,p] of Object.entries(dockPanels)){
+  p.frame.dataset.dockSlot=dockState.slots[id];
+  const floating=dockState.float===id,r=dockState.rects[id];
+  if(floating){
+   p.frame.dataset.floatMode=dockState.mode;
+   r.w=readerClamp(r.w,Math.max(1,Math.min(300,innerWidth-16)),Math.max(1,innerWidth-16));
+   r.h=readerClamp(r.h,Math.max(1,Math.min(220,innerHeight-16)),Math.max(1,innerHeight-16));
+   p.frame.style.width=r.w+'px';p.frame.style.height=r.h+'px';
+   if(dockState.mode==='float'){
+    const visibleWidth=Math.min(96,r.w,innerWidth),barHeight=p.bar.getBoundingClientRect().height||44,visibleBar=Math.min(32,barHeight,innerHeight);
+    r.x=readerClamp(r.x,visibleWidth-r.w,innerWidth-visibleWidth);
+    r.y=readerClamp(r.y,visibleBar-barHeight,innerHeight-visibleBar);
+   }
+   p.frame.style.left=r.x+'px';p.frame.style.top=r.y+'px';
+  }else{
+   delete p.frame.dataset.floatMode;
+   for(const prop of ['width','height','left','top'])p.frame.style[prop]='';
+  }
+  p.bar.querySelectorAll('[data-dock-action]').forEach(b=>b.setAttribute('aria-pressed',String(floating?b.dataset.dockAction===dockState.mode:b.dataset.dockAction===dockState.slots[id])));
+ }
+ syncIndexToggle();
+ main.scrollTop=scroll;tmHiveIndex.scrollTop=indexScroll;document.getElementById('tm-hive-scroll').scrollTop=threadScroll;
+ if(save)try{localStorage.setItem('tm-hive-dock-v2',JSON.stringify(dockState))}catch{}
 }
-readerBar.addEventListener('click',e=>{const b=e.target.closest('[data-reader]');if(b)readerMode(b.dataset.reader)});
-readerBar.addEventListener('dblclick',e=>{if(!e.target.closest('button'))readerMode('restore')});
+function dockPlace(id,slot){
+ const other=panelKeys.find(k=>k!==id&&dockState.slots[k]===slot);
+ if(other)dockState.slots[other]=dockState.slots[id];
+ dockState.slots[id]=slot;
+ if(dockState.float===id)dockState.float=null;
+ if(dockState.slots.index!=='bottom')tmHiveIndex.open=true;
+}
+function dockMode(id,mode){
+ if(mode==='restore'){if(dockState.float===id)dockState.float=null;}
+ else if(mode==='float'||mode==='max'){
+  dockState.float=id;dockState.mode=mode;
+  if(id==='index')tmHiveIndex.open=true;
+ }else if(dockKeys.includes(mode))dockPlace(id,mode);
+ readerApply();
+}
 function readerPointer(el,start,move,end){
-  el.addEventListener('pointerdown',e=>{
-    if((e.pointerType==='mouse'&&e.button!==0)||!e.isPrimary||!tmHiveOpen||tmHiveSliding||e.target.closest('[data-reader]'))return;
-    const initial=start(e);if(!initial)return;
-    e.preventDefault();el.setPointerCapture(e.pointerId);
-    const update=ev=>{if(ev.pointerId===e.pointerId)move(ev,initial)};
-    const finish=ev=>{if(ev.pointerId!==e.pointerId)return;el.removeEventListener('pointermove',update);el.removeEventListener('pointerup',finish);el.removeEventListener('pointercancel',finish);el.removeEventListener('lostpointercapture',finish);end(ev,initial)};
-    el.addEventListener('pointermove',update);el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);el.addEventListener('lostpointercapture',finish);
-  });
+ el.addEventListener('pointerdown',e=>{
+  if((e.pointerType==='mouse'&&e.button!==0)||!e.isPrimary||!tmHiveOpen||tmHiveSliding||e.target.closest('[data-dock-action],#tm-index-toggle'))return;
+  const initial=start(e);if(!initial)return;
+  e.preventDefault();el.setPointerCapture(e.pointerId);
+  const update=ev=>{if(ev.pointerId===e.pointerId)move(ev,initial)};
+  const finish=ev=>{if(ev.pointerId!==e.pointerId)return;el.removeEventListener('pointermove',update);el.removeEventListener('pointerup',finish);el.removeEventListener('pointercancel',finish);el.removeEventListener('lostpointercapture',finish);end(ev,initial)};
+  el.addEventListener('pointermove',update);el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);el.addEventListener('lostpointercapture',finish);
+ });
 }
-readerPointer(readerSplit,()=>readerWorkspace.getBoundingClientRect(),(e,r)=>{
-  const vertical=innerWidth<=760||readerState.mode==='bottom';
-  let fraction=vertical?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;
-  if(readerState.mode==='bottom'||(!vertical&&readerState.mode==='right'))fraction=1-fraction;
-  readerState.share=fraction*100;readerApply(false);
+function dockSides(){
+ const left=panelKeys.find(k=>dockState.slots[k]==='left'),right=panelKeys.find(k=>dockState.slots[k]==='right');
+ if(dockState.float===left||dockState.float===right)return null;
+ return [dockPanels[left].frame.getBoundingClientRect(),dockPanels[right].frame.getBoundingClientRect()];
+}
+readerPointer(readerSplit,()=>dockSides(),(e,rs)=>{
+ const [l,r]=rs,vertical=innerWidth<=760;
+ const length=vertical?l.height+r.height:l.width+r.width;
+ if(length>0)dockState.share=100*(vertical?e.clientY-l.top:e.clientX-l.left)/length;
+ readerApply(false);
 },()=>readerApply());
-readerSplit.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();let d=['ArrowRight','ArrowDown'].includes(e.key)?2:-2;if(readerState.mode==='right'||readerState.mode==='bottom')d=-d;readerState.share+=d;readerApply()});
-readerPointer(readerBar,e=>({x:e.clientX,y:e.clientY,rect:readerFrame.getBoundingClientRect(),moved:false,edge:null}),(e,d)=>{
+readerSplit.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();dockState.share+=['ArrowRight','ArrowDown'].includes(e.key)?2:-2;readerApply()});
+for(const [id,p] of Object.entries(dockPanels)){
+ p.bar.addEventListener('click',e=>{const b=e.target.closest('[data-dock-action]');if(b)dockMode(id,b.dataset.dockAction);});
+ p.bar.addEventListener('dblclick',e=>{if(!e.target.closest('button'))dockMode(id,'restore');});
+ readerPointer(p.bar,e=>({x:e.clientX,y:e.clientY,rect:p.frame.getBoundingClientRect(),moved:false,edge:null}),(e,d)=>{
   if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5)return;
-  if(!d.moved){d.moved=true;readerState.mode='float';readerState.w=d.rect.width;readerState.h=d.rect.height}
-  readerState.x=d.rect.left+e.clientX-d.x;readerState.y=d.rect.top+e.clientY-d.y;readerApply(false);
-  // Only snap when the pointer itself reaches an extreme edge.
-  // An overhanging window alone is not a request to dock.
+  const r=dockState.rects[id];
+  if(!d.moved){d.moved=true;dockState.float=id;dockState.mode='float';r.w=d.rect.width;r.h=d.rect.height;if(id==='index'){tmHiveIndex.open=true;r.h=Math.max(r.h,300);}}
+  r.x=d.rect.left+e.clientX-d.x;r.y=d.rect.top+e.clientY-d.y;readerApply(false);
   const snapZone=e.pointerType==='touch'?18:12;
   d.edge=e.clientY>innerHeight-snapZone?'bottom':e.clientX<snapZone?'left':e.clientX>innerWidth-snapZone?'right':null;
   if(d.edge)readerPreview.dataset.edge=d.edge;else delete readerPreview.dataset.edge;
-},(e,d)=>{delete readerPreview.dataset.edge;if(d.moved){if(e.type==='pointerup'&&d.edge)readerState.mode=d.edge;readerApply()}});
-readerPointer(readerGrip,e=>({x:e.clientX,y:e.clientY,w:readerState.w,h:readerState.h}),(e,d)=>{readerState.w=d.w+e.clientX-d.x;readerState.h=d.h+e.clientY-d.y;readerApply(false)},()=>readerApply());
+ },(e,d)=>{delete readerPreview.dataset.edge;if(d.moved){if(e.type==='pointerup'&&d.edge)dockPlace(id,d.edge);readerApply();}});
+ readerPointer(p.grip,e=>{const r=dockState.rects[id];return {x:e.clientX,y:e.clientY,w:r.w,h:r.h}},(e,d)=>{const r=dockState.rects[id];r.w=d.w+e.clientX-d.x;r.h=d.h+e.clientY-d.y;readerApply(false)},()=>readerApply());
+}
+indexToggle.addEventListener('click',()=>{tmHiveIndex.open=!tmHiveIndex.open;syncIndexToggle();});
+tmHiveIndex.addEventListener('toggle',syncIndexToggle);
+function hiveFindArticle(){tmHiveIndex.open=true;syncIndexToggle();dockPanels.index.frame.scrollIntoView({block:'nearest'});tmHiveSearch.focus({preventScroll:true});}
+document.getElementById('tm-hive-find-button').addEventListener('click',hiveFindArticle);
 let hiveHeight=null;
 try{const n=JSON.parse(localStorage.getItem('tm-hive-workspace-height-v1')||'null');if(Number.isFinite(n))hiveHeight=n}catch{}
 function hiveHeightApply(save=false){
-  if(hiveHeight===null)readerWorkspace.style.removeProperty('--hive-workspace-height');
-  else{hiveHeight=readerClamp(hiveHeight,innerWidth<=760?450:280,Math.max(1100,innerHeight*2));readerWorkspace.style.setProperty('--hive-workspace-height',hiveHeight+'px');}
-  if(save)try{localStorage.setItem('tm-hive-workspace-height-v1',JSON.stringify(hiveHeight))}catch{}
+ if(hiveHeight===null)readerWorkspace.style.removeProperty('--hive-workspace-height');
+ else{hiveHeight=readerClamp(hiveHeight,innerWidth<=760?450:280,Math.max(1100,innerHeight*2));readerWorkspace.style.setProperty('--hive-workspace-height',hiveHeight+'px');}
+ if(save)try{localStorage.setItem('tm-hive-workspace-height-v1',JSON.stringify(hiveHeight))}catch{}
 }
-readerPointer(tmHiveHeightSplit,e=>{tmHiveHeightSplit.setAttribute('data-dragging','');return {y:e.clientY+window.scrollY,h:readerWorkspace.getBoundingClientRect().height}},(e,d)=>{hiveHeight=d.h+e.clientY+window.scrollY-d.y;hiveHeightApply()},()=>{tmHiveHeightSplit.removeAttribute('data-dragging');hiveHeightApply(true)});
-tmHiveHeightSplit.addEventListener('keydown',e=>{if(!['ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();hiveHeight=e.key==='Home'?null:readerWorkspace.getBoundingClientRect().height+(e.key==='ArrowDown'?24:-24);hiveHeightApply(true)});
+function hiveTopHeight(){const sides=dockSides();if(sides)return innerWidth<=760?sides[0].height+sides[1].height:sides[0].height;const id=panelKeys.find(k=>dockState.slots[k]!=='bottom'&&dockState.float!==k);return dockPanels[id].frame.getBoundingClientRect().height;}
+readerPointer(tmHiveHeightSplit,e=>{tmHiveHeightSplit.setAttribute('data-dragging','');return {y:e.clientY+window.scrollY,h:hiveTopHeight()}},(e,d)=>{hiveHeight=d.h+e.clientY+window.scrollY-d.y;hiveHeightApply()},()=>{tmHiveHeightSplit.removeAttribute('data-dragging');hiveHeightApply(true)});
+tmHiveHeightSplit.addEventListener('keydown',e=>{if(!['ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();hiveHeight=e.key==='Home'?null:hiveTopHeight()+(e.key==='ArrowDown'?24:-24);hiveHeightApply(true)});
 tmHiveHeightSplit.addEventListener('dblclick',()=>{hiveHeight=null;hiveHeightApply(true)});
 function hiveNavHeight(){tmHiveShell.style.setProperty('--hive-nav-height',nav.getBoundingClientRect().height+'px')}
 if(typeof ResizeObserver==='function')new ResizeObserver(hiveNavHeight).observe(nav);
 hiveNavHeight();hiveHeightApply();
 window.addEventListener('resize',()=>{readerApply(false);hiveHeightApply();hiveNavHeight()});
+if(dockState.slots.index!=='bottom'||dockState.float==='index')tmHiveIndex.open=true;
 readerApply(false);
 
 nav.addEventListener('click',event=>{if(event.target.closest('[data-tm-hive-toggle]')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();tmHiveToggle(!tmHiveOpen)}});
 document.getElementById('tm-hive-close').addEventListener('click',()=>tmHiveToggle(false,true));
 document.getElementById('tm-hive-guide-button').addEventListener('click',()=>{if(route().type==='hivemind'){main.scrollTop=0;return;}location.hash='#/hivemind';});
-main.addEventListener('click',e=>{const b=e.target.closest('[data-hive-guide-action]');if(!b)return;if(b.dataset.hiveGuideAction==='index'){tmHiveIndex.open=true;tmHiveIndex.scrollIntoView({block:'nearest'});tmHiveSearch.focus({preventScroll:true});}else if(b.dataset.hiveGuideAction==='general'){document.getElementById('tm-hive-general').click();tmHiveDraft.focus({preventScroll:true});}});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-hive-guide-action]');if(!b)return;if(b.dataset.hiveGuideAction==='index'){hiveFindArticle();}else if(b.dataset.hiveGuideAction==='general'){document.getElementById('tm-hive-general').click();tmHiveDraft.focus({preventScroll:true});}});
 document.getElementById('tm-hive-publication').addEventListener('click',()=>{tmHiveRegister='publication';if(!tmHiveArticle)tmHiveArticle=tmHiveCurrentArticle()?.id||'';tmHiveSyncContext()});
 document.getElementById('tm-hive-general').addEventListener('click',()=>{tmHiveRegister='general';tmHiveSyncContext()});
 document.getElementById('tm-hive-follow').addEventListener('click',()=>{const current=tmHiveCurrentArticle();if(current){tmHiveArticle=current.id;tmHiveRegister='publication';tmHiveSyncContext()}});
