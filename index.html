@@ -1479,8 +1479,13 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 .masthead .hive-brand-fallback{font-size:clamp(26px,8vw,108px);font-weight:900;letter-spacing:.08em;color:#c6ab78}
 .masthead .hive-brand-layer img[hidden]{display:none!important}
 .masthead .hive-brand-layer img:not([hidden])+.hive-brand-fallback{visibility:hidden}
-.tm-hive-open .masthead .brand-lockup{visibility:hidden}
-.tm-hive-open .masthead .hive-brand-layer{visibility:visible}
+/* Use the active artwork's intrinsic height, not the hidden Measure image. */
+.tm-hive-open .masthead{padding-top:4px;padding-bottom:4px}
+.tm-hive-open .masthead .brand-lockup{display:none}
+.tm-hive-open .masthead .hive-brand-layer{position:relative;inset:auto;width:100%;visibility:visible}
+.tm-hive-open .masthead .hive-brand-layer img{position:relative;inset:auto;display:block;width:100%;height:auto;object-fit:contain}
+.tm-hive-open .masthead .hive-brand-layer img:not([hidden])+.hive-brand-fallback{position:absolute;inset:0}
+.tm-hive-open .masthead .hive-brand-layer img[hidden]+.hive-brand-fallback{position:relative;visibility:visible}
 .tm-hive-sliding .masthead .brand-link{pointer-events:none}
 .tm-hive-signals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0}
 .tm-hive-symbol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 3px;min-height:55px;text-align:center;font-size:9px;line-height:1.25;color:var(--muted);background:#1116;border:1px solid transparent}
@@ -1494,7 +1499,7 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 .tm-zeta-lamp img{position:absolute;inset:0;width:40px;height:40px;object-fit:contain}
 .tm-zeta-lamp img[hidden]{display:none!important}
 .tm-zeta-lamp:has(img:not([hidden]))>span{visibility:hidden}
-@media print{.tm-hive-open .masthead .brand-lockup{visibility:visible}.masthead .hive-brand-layer{display:none!important}}
+@media print{.tm-hive-open .masthead .brand-lockup{display:block;visibility:visible}.masthead .hive-brand-layer{display:none!important}}
 /* Surface depth: shared Measure / Hivemind treatment. */
 :root {
   --background: #303f4c;
