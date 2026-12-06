@@ -1,7 +1,7 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-06T01:45:21.321Z",
+  "updatedAt": "2026-12-06T18:14:25Z",
   "items": [
     {
       "id": "the-convenience-of-being-right",
@@ -254,7 +254,7 @@
     {
       "id": "ordnance-1",
       "type": "article",
-      "title": "01 — The Baseline",
+      "title": "ORDNANCE 01: The Baseline",
       "subtitle": "ORDNANCE · Rev01 / Working edition",
       "summary": "Before we can determine whether a structure is defective, we must establish what we are measuring it against. The position from which an observation is made determines the relationships available for examination. We call that position, together with its operative conditions, a reference frame.",
       "section": "humanities",
@@ -282,7 +282,7 @@
     {
       "id": "ordnance-2",
       "type": "article",
-      "title": "02 — Standing and Recourse",
+      "title": "ORDNANCE 02:  Standing and Recourse",
       "subtitle": "ORDNANCE · Rev01 / Working edition",
       "summary": "The distinction between power and authority becomes material when one party is subject to the decisions of another. A party may possess the capacity to impose a decision without possessing a legitimate basis for its exercise. Power describes the capability; authority concerns the conditions under which its exercise is justified.",
       "section": "humanities",
@@ -310,7 +310,7 @@
     {
       "id": "ordnance-3",
       "type": "article",
-      "title": "03 — The Legacy",
+      "title": "ORDNANCE 03:  The Legacy",
       "subtitle": "ORDNANCE · Rev01 / Working edition",
       "summary": "We enter a world already occupied by structures. Its languages, institutions, methods of administration, instruments of exchange and conditions of participation existed before our arrival. They supply the means through which we learn to interpret the world, and they simultaneously determine many of the relationships available to us within it.",
       "section": "humanities",
@@ -338,7 +338,7 @@
     {
       "id": "ordnance-4",
       "type": "article",
-      "title": "04 — Control and Denial",
+      "title": "ORDNANCE 04:  Control and Denial",
       "subtitle": "ORDNANCE · Rev01 / Working edition",
       "summary": "Power can operate through an explicit command. It can also operate through the construction of the environment in which decisions are made. If every available route leads through the same gate, the party administering the gate need not issue a command to every participant who passes through it.",
       "section": "humanities",
@@ -366,7 +366,7 @@
     {
       "id": "ordnance-5",
       "type": "article",
-      "title": "05 — Silt → Grit → Resin",
+      "title": "ORDNANCE 05:  Silt → Grit → Resin",
       "subtitle": "ORDNANCE · Rev01 / Working edition",
       "summary": "The recognition of a defective arrangement is not the same operation as constructing a viable replacement. An alternative requires material. Much of that material already exists within the Legacy, mixed with contradictions, contingent assumptions, duplicate records and information whose utility has not yet been established.",
       "section": "humanities",
@@ -394,7 +394,7 @@
     {
       "id": "ordnance-6",
       "type": "article",
-      "title": "06 — The Neo-Legacy and the Fifth World",
+      "title": "ORDNANCE 06:  The Neo-Legacy and the Fifth World",
       "subtitle": "ORDNANCE · Rev01 / Working edition",
       "summary": "An inherited architecture can be reconstructed in an entirely new medium without changing the relationships that constitute it. A procedure previously administered through a physical office can be administered through software. The change may reduce cost, increase speed and extend its geographic reach while leaving its allocation of authority intact.",
       "section": "humanities",
@@ -422,7 +422,7 @@
     {
       "id": "ordnance-7",
       "type": "article",
-      "title": "07 — Capture and Enclosure",
+      "title": "ORDNANCE 07:  Capture and Enclosure",
       "subtitle": "ORDNANCE · Rev01 / Working edition",
       "summary": "A capability can become easier to exercise at the same time that the individual exercising it loses control over its conditions of operation. A useful service can lower the cost of participation, attract participants and eventually occupy a governing position within the activity it originally facilitated. These are separate developments. The usefulness of the service does not establish the legitimacy of the resulting governing relationship.",
       "section": "humanities",
@@ -450,7 +450,7 @@
     {
       "id": "ordnance-8",
       "type": "article",
-      "title": "08 — Derezzolution and Deprecation",
+      "title": "ORDNANCE 08:  Derezzolution and Deprecation",
       "subtitle": "ORDNANCE · Rev01 / Working edition",
       "summary": "Existence and operative relevance are distinct properties. An institution can continue to exist while ceasing to perform any meaningful function within a particular relationship. An agent can cease to participate in one environment while remaining entirely operational in another. The distinction concerns the reference frame rather than the continued existence of the entity itself.",
       "section": "humanities",
