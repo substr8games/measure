@@ -1506,6 +1506,11 @@ html.tm-hive-sliding,html.tm-hive-sliding body{overflow-x:clip}
 .tm-hive-action img{display:block;flex:none;object-fit:contain}
 .tm-hive-action:hover,.tm-hive-action:focus-visible,.tm-hive-action[aria-pressed=true]{border-color:var(--gold);background:var(--background-raised);color:var(--white)}
 .tm-hive-action:disabled{opacity:.45;cursor:not-allowed}
+.tm-hive-identity{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:3px 5px;border-left:1px solid var(--gold-soft);min-width:0}
+.tm-hive-identity [hidden]{display:none!important}
+#tm-hive-auth-status{color:var(--gold);font-size:10px;overflow-wrap:anywhere}
+.tm-hive-identity .tm-hive-control{white-space:nowrap}
+@media(max-width:760px){.tm-hive-identity{border-left:0;max-width:100%}}
 .tm-hive-action.is-alarm,.tm-hive-incident-preview .is-alarm{background:#401d20;border-color:#a84a4d;color:#ffb3ae;font-weight:700}
 .tm-hive-action.is-alarm{padding:6px 13px;min-height:39px}
 .tm-hive-action.is-alarm img{width:25px;height:25px}
@@ -1740,7 +1745,7 @@ body { isolation:isolate; }
     </header>
 
     <nav class="section-bar" id="primary-nav" aria-label="Editorial sections"></nav>
-    <section class="tm-hive-toolbar" id="tm-hive-toolbar" aria-label="HIVEMIND workspace controls" hidden><strong class="hive-mode-label">THE HIVEMIND / WORKSPACE</strong><button class="tm-hive-control" id="tm-hive-guide-button" type="button">HOW IT WORKS</button><div class="hive-layout-controls" role="group" aria-label="Reader layout"><button type="button" class="tm-hive-control" data-reader="float">POP OUT</button><button type="button" class="tm-hive-control" data-reader="left">LEFT</button><button type="button" class="tm-hive-control" data-reader="right">RIGHT</button><button type="button" class="tm-hive-control" data-reader="bottom">BOTTOM</button><button type="button" class="tm-hive-control" data-reader="max">MAX</button><button type="button" class="tm-hive-control" data-reader="restore">RESTORE</button></div><button class="tm-hive-control hive-exit" id="tm-hive-close" type="button">← BACK TO THE MEASURE</button></section>
+    <section class="tm-hive-toolbar" id="tm-hive-toolbar" aria-label="HIVEMIND workspace controls" hidden><strong class="hive-mode-label">THE HIVEMIND / WORKSPACE</strong><button class="tm-hive-control" id="tm-hive-guide-button" type="button">HOW IT WORKS</button><div class="hive-layout-controls" role="group" aria-label="Reader layout"><button type="button" class="tm-hive-control" data-reader="float">POP OUT</button><button type="button" class="tm-hive-control" data-reader="left">LEFT</button><button type="button" class="tm-hive-control" data-reader="right">RIGHT</button><button type="button" class="tm-hive-control" data-reader="bottom">BOTTOM</button><button type="button" class="tm-hive-control" data-reader="max">MAX</button><button type="button" class="tm-hive-control" data-reader="restore">RESTORE</button></div><div class="tm-hive-identity" aria-label="HIVEMIND identity"><span id="tm-hive-auth-status" role="status" aria-live="polite">CHECKING SESSION</span><a class="tm-hive-control" id="tm-hive-login" href="https://hivemind.philabsresearch.io/auth/login" hidden>SIGN IN WITH GITHUB</a><button type="button" class="tm-hive-control" id="tm-hive-logout" hidden>SIGN OUT</button><button type="button" class="tm-hive-control" id="tm-hive-auth-retry" hidden>RETRY</button></div><button class="tm-hive-control hive-exit" id="tm-hive-close" type="button">← BACK TO THE MEASURE</button></section>
 
     <aside class="right-rail" aria-label="Article directory and timeline">
       <div class="rail-topline"><span class="small-gold-square" aria-hidden="true"></span> THE RECORD <span id="directory-count" class="rail-count" aria-live="polite">00</span></div>
@@ -2999,6 +3004,47 @@ tmHivePanel.addEventListener('click',e=>{
     hiveIncident.hidden=true;hiveReason.value='';tmHivePanel.querySelector('[data-hive-action="'+hiveIncidentType+'"]').focus();
   }
 });
+// Session status comes exclusively from the authentication Worker.
+const hiveAuthOrigin='https://hivemind.philabsresearch.io';
+const hiveAuthStatus=document.getElementById('tm-hive-auth-status'),hiveLogin=document.getElementById('tm-hive-login'),hiveLogout=document.getElementById('tm-hive-logout'),hiveAuthRetry=document.getElementById('tm-hive-auth-retry');
+let hiveCsrf='',hiveAuthBusy=false,hiveAuthGeneration=0;
+function hiveAuthView(state,data){
+ hiveCsrf=state==='in'&&typeof data?.csrf==='string'?data.csrf:'';
+ hiveLogin.hidden=state!=='out';hiveLogout.hidden=state!=='in';hiveAuthRetry.hidden=state!=='error';
+ hiveLogout.disabled=hiveAuthBusy;
+ hiveAuthStatus.textContent=state==='in'?'@'+data.login:state==='out'?'SIGNED OUT':state==='error'?'SESSION CHECK FAILED':'CHECKING SESSION';
+ if(state==='in'&&Number.isSafeInteger(data.expiresAt))hiveAuthStatus.title='Session expires '+new Date(data.expiresAt*1000).toLocaleString();
+ else hiveAuthStatus.removeAttribute('title');
+}
+async function hiveRefreshAuth(){
+ if(hiveAuthBusy)return;
+ const generation=++hiveAuthGeneration;
+ hiveAuthView('checking');
+ try{
+  const response=await fetch(hiveAuthOrigin+'/api/session',{credentials:'include',cache:'no-store',headers:{Accept:'application/json'},signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error('Session unavailable');
+  const data=await response.json();if(generation!==hiveAuthGeneration)return;
+  if(data.authenticated===true&&typeof data.login==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(data.login)&&/^[a-f0-9]{64}$/.test(data.csrf))hiveAuthView('in',data);
+  else if(data.authenticated===false)hiveAuthView('out');
+  else throw Error('Invalid session response');
+ }catch{if(generation===hiveAuthGeneration)hiveAuthView('error');}
+}
+hiveAuthRetry.addEventListener('click',hiveRefreshAuth);
+hiveLogin.addEventListener('click',()=>{tmHiveSaveDraft();});
+hiveLogout.addEventListener('click',async()=>{
+ if(hiveAuthBusy||!hiveCsrf)return;
+ const csrf=hiveCsrf;hiveAuthBusy=true;++hiveAuthGeneration;
+ hiveLogout.disabled=true;hiveAuthStatus.textContent='SIGNING OUT';
+ try{
+  const response=await fetch(hiveAuthOrigin+'/api/session/logout',{method:'POST',credentials:'include',cache:'no-store',headers:{'X-Hivemind-CSRF':csrf},signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error('Logout failed');
+  const data=await response.json();if(data.authenticated!==false)throw Error('Invalid logout response');
+  hiveAuthView('out');
+ }catch{hiveAuthView('error');}
+ finally{hiveAuthBusy=false;hiveLogout.disabled=false;}
+});
+window.addEventListener('pageshow',()=>{if(tmHiveOpen)void hiveRefreshAuth();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tmHiveOpen)void hiveRefreshAuth();});
 const tmHiveStorageKey='tm-hivemind-local-drafts-v1';
 let tmHiveStorageOK=true;
 try {
@@ -3164,6 +3210,7 @@ async function tmHiveToggle(open,exitToFront=false){
     let brandIncoming=null;
     if(motion&&tmHiveMotion()){brandIncoming=hiveBrandStage(open?hiveBrand:measureBrand,true);brandIncoming.pause();animations.push(brandIncoming);}
     if(open){
+      void hiveRefreshAuth();
       readerApply(false);
       if(!tmHiveArticle){const current=tmHiveCurrentArticle();if(current)tmHiveArticle=current.id}
       tmHiveSyncContext();tmHiveBuildIndex();
