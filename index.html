@@ -1654,6 +1654,23 @@ img { filter: drop-shadow(var(--tm-shadow-image)); }
 .tm-math-display .katex-display > .katex { min-width:max-content; }
 @media print {.tm-math-display{overflow:visible;break-inside:avoid}}
 
+/* Editorial card accents and opt-in congressional recourse. */
+.hero.hero-featured{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;padding-inline:8px}
+.hero.hero-featured:has(.headline-cover){grid-template-columns:119px minmax(0,1fr)}
+.headline-cover{display:block;width:100%;aspect-ratio:68/94;height:auto;object-fit:cover;border:1px solid var(--gold-soft);box-shadow:0 4px 14px #0008}
+.hero-featured .headline-copy{min-width:0}
+@media(max-width:700px){.hero.hero-featured:has(.headline-cover){grid-template-columns:87.5px minmax(0,1fr);gap:9px}}
+.tm-hive-open .reading-column .hero.hero-featured:has(.headline-cover){grid-template-columns:clamp(77px,28%,168px) minmax(0,1fr)}
+:is(.article-row,.special-feature,.hero-featured,.series-installment)[data-card-special="true"]{background-color:rgba(255,139,40,.15);border-color:rgba(255,151,58,.63)}
+:is(.article-row,.special-feature,.hero-featured,.series-installment)[data-card-interactive="true"]{background-color:rgba(64,202,105,.15);border-color:rgba(99,213,131,.63)}
+:is(.article-row,.special-feature,.hero-featured,.series-installment)[data-card-special="true"][data-card-interactive="true"]{background:linear-gradient(110deg,rgba(255,139,40,.16),rgba(64,202,105,.16));border-color:rgba(255,151,58,.63)}
+:is(.article-row,.special-feature,.hero-featured,.series-installment)[data-card-special="true"]:hover{box-shadow:inset 0 0 0 1px rgba(255,151,58,.5),0 3px 8px #0005}
+:is(.article-row,.special-feature,.hero-featured,.series-installment)[data-card-interactive="true"]:hover{box-shadow:inset 0 0 0 1px rgba(99,213,131,.5),0 3px 8px #0005}
+a[data-recourse-target],.recourse-toggle,.recourse-article-button{color:#ff8484!important;border-color:#e35d5d!important}
+a[data-recourse-target]:is(.article-row,.timeline-entry,.inline-link,.recourse-article-button),.recourse-toggle{border-color:#e35d5d!important;box-shadow:inset 0 0 0 1px #e35d5d55}
+a[data-recourse-target] :is(h3,.timeline-title,.row-arrow),.recourse-toggle:hover,a[data-recourse-target]:hover{color:#ff9a9a!important}
+.recourse-article-button{display:inline-block;padding:9px 12px;border:1px solid #e35d5d;text-decoration:none;font-weight:700;background:#a0272726}
+
 /* Ambient glass: a single inert layer above the wallpaper, below the interface. */
 body { isolation:isolate; }
 #tm-ambient-glass {
@@ -2518,10 +2535,14 @@ const articleSectionNames = a => visibleArticleSections(a).map(id => section(id)
 const articleSectionLinks = a => visibleArticleSections(a).length ? visibleArticleSections(a).map(id => `<a href="${sectionUrl(id)}"${id === 'special-reports' ? ' class="classification-special"' : ''}>${escapeHTML(section(id).name)}</a>`).join(' <span>/</span> ') : escapeHTML(categoryLabel(a));
 const categoryLabel = a => section(articleSections(a)[0])?.name || a.category || 'Unclassified';
 const meta = a => `${escapeHTML(articleSectionNames(a).join(' / ') || categoryLabel(a))} <span aria-hidden="true">/</span> ${formatDate(a)}`;
+function cardAttributes(a){
+ const interactive=a?.hasInteractiveMedia===true||(Array.isArray(a?.interactiveMedia)&&a.interactiveMedia.length>0);
+ return ' data-card-article="'+escapeHTML(a?.id||'')+'" data-card-special="'+String(isSpecial(a))+'" data-card-interactive="'+String(interactive)+'"';
+}
 function row(a) {
   const thumb = safeResource(a.directory?.image);
   const cls = classificationFor(a);
-  return `<a class="article-row" data-classification="${cls}" href="${articleUrl(a)}" aria-label="${escapeHTML((cls ? depthLabel(cls) + ': ' : '') + (a.title || 'View publication'))}">
+  return `<a class="article-row"${cardAttributes(a)} data-classification="${cls}" href="${articleUrl(a)}" aria-label="${escapeHTML((cls ? depthLabel(cls) + ': ' : '') + (a.title || 'View publication'))}">
     ${thumb ? `<img class="row-cover" src="${escapeHTML(thumb)}" alt="" loading="lazy">` : ''}
     <div class="row-copy"><div class="article-meta">${meta(a)}</div>${a.title ? `<h3>${depthDot(cls)}${escapeHTML(a.title)}</h3>` : ""}${a.summary ? `<p>${escapeHTML(a.summary)}</p>` : ""}</div>
     <div class="row-trailing"><span class="read-time">${isSpecial(a) ? 'PDF' : a.type === 'gallery' ? 'GALLERY' : a.type === 'media' ? 'IMAGE' : `${escapeHTML(a.readingMinutes || 1)} MIN`}</span><span class="row-arrow" aria-hidden="true">↗</span></div>
@@ -2537,7 +2558,7 @@ function edition() {
 function specialCard(a) {
   const pdf = pdfLink(a);
   const thumb = safeResource(a.directory?.image);
-  return `<div class="special-feature"><div class="special-grid">
+  return `<div class="special-feature"${cardAttributes(a)}><div class="special-grid">
     ${thumb ? `<img class="report-cover" src="${escapeHTML(thumb)}" alt="" loading="lazy">` : ''}
     <div><div class="tag">SPECIAL EDITION <span aria-hidden="true">/</span> ${escapeHTML(categoryLabel(a))}</div>${a.title ? `<h3>${escapeHTML(a.title)}</h3>` : ""}${a.summary ? `<p>${escapeHTML(a.summary)}</p>` : ""}</div>
     </div><div class="report-links"><a href="${articleUrl(a)}">Report details ${arrow}</a>${pdf ? `<a href="${escapeHTML(pdf)}" target="_blank" rel="noopener">Open PDF ${arrow}</a><a href="${escapeHTML(pdf)}" download>Download PDF ↓</a>` : ''}</div></div>`;
@@ -2557,10 +2578,11 @@ function frontPage() {
     <div class="hero-footer"><a class="inline-link" href="#/about">About the publication ${arrow}</a></div></section>
     ${sectionTitle('Latest articles', 0)}<p class="empty-state">The record is ready for its first publication.</p>${seriesPreview()}`;
   const latest = eligible.filter(a => !isSpecial(a) && a.id !== featured.id).slice(0,5);
-  return `${edition()}<section class="hero" aria-labelledby="hero-title"><span class="eyebrow">${escapeHTML(content.publication.hero.label)}</span>
+  const headlineCover=safeResource(featured.heroImage||featured.directory?.image);
+  return `${edition()}<section class="hero hero-featured"${cardAttributes(featured)} aria-labelledby="hero-title">${headlineCover?`<img class="headline-cover" src="${escapeHTML(headlineCover)}" alt="" loading="eager">`:''}<div class="headline-copy"><span class="eyebrow">${escapeHTML(content.publication.hero.label)}</span>
       <h1 id="hero-title">${escapeHTML(featured.title)}<span class="accent-word">.</span></h1>
       <p class="hero-summary">${escapeHTML(featured.subtitle || featured.summary || featured.blurb || '')}</p>
-      <div class="hero-footer"><a class="inline-link" data-classification="${classificationFor(featured)}" href="${articleUrl(featured)}">${depthDot(classificationFor(featured))}Read the feature ${arrow}</a></div></section>
+      <div class="hero-footer"><a class="inline-link" data-classification="${classificationFor(featured)}" href="${articleUrl(featured)}">${depthDot(classificationFor(featured))}Read the feature ${arrow}</a></div></div></section>
     <section aria-labelledby="latest-title">${sectionTitle('Latest articles', latest.length).replace('<h2>', '<h2 id="latest-title">')}
       <div class="article-list">${latest.map(row).join('')}</div></section>
     ${seriesPreview()}
@@ -2696,7 +2718,12 @@ function recourseWorkspace(record, expanded=false, publicationCard=false){
     '<div class="recourse-privacy"><h3>Privacy by architecture</h3><p>Drafting and lookup take place locally. Direct sending transmits your selected office, ZIP, email address and draft to the relay and mail service for verification and delivery. Phi Labs does not persist plaintext visitor addresses or message bodies. Keyed verification and abuse-control records expire. The mail service and recipient may retain their copies.</p><p>Ordinary hosting request logs may exist. External contact websites operate independently and have their own policies. The browser or operating system may retain clipboard content. Copy your draft before leaving the page.</p></div>'+
     '<div class="recourse-actions"><button type="button" data-recourse-close>Close correspondence workspace</button></div></section></div>';
 }
-function recoursePage(){
+function recoursePage(id){
+  if(id){
+    const a=content.articles.find(x=>x.id===id&&x.type==='article');
+    if(!a||a.forwardToCongress!==true)return notFound();
+    return edition()+'<header class="page-head"><span class="eyebrow">THE MEASURE / PUBLIC RECOURSE</span><h1>Forward to Congress<span class="accent-word">.</span></h1><p>'+escapeHTML(a.title)+'</p></header>'+recourseWorkspace({title:a.title,url:articleShareUrl(a),doi:a.doi},true)+'<div class="article-end"><a href="'+articleUrl(a)+'">Return to the article '+arrow+'</a></div>';
+  }
   return edition()+'<header class="page-head"><span class="eyebrow">THE MEASURE / PUBLIC RECOURSE</span><h1>Forward to Congress<span class="accent-word">.</span></h1><p>Bring a matter of public concern to the attention of your elected representatives. Prepare your own correspondence and submit it through their contact channels.</p></header>'+
     recourseWorkspace(RECOURSE_FEATURE,false,true)+'<div class="article-end"><a class="recourse-home-link" href="#/front-page">Continue to The Measure '+arrow+'</a></div>';
 }
@@ -2797,6 +2824,53 @@ function mountRecourse(){
   }));
 }
 
+// Existing article records predate manifest card flags. Read only the
+// records needed for rendered cards, with four concurrent requests.
+const editorialCardPending=new Map();
+let editorialCardActive=0;
+const editorialCardQueue=[];
+function markRecourseLinks(){
+ const targets=new Set([RECOURSE_FEATURE.url]);
+ for(const a of content?.articles||[])if(a.forwardToCongress===true||recourseDoi(a.doi)===RECOURSE_FEATURE.doi){
+  targets.add(articleUrl(a));targets.add(articleShareUrl(a));
+  if(a.doi)targets.add('https://doi.org/'+recourseDoi(a.doi));
+ }
+ for(const link of document.querySelectorAll('a[href]')){
+  const match=targets.has(link.getAttribute('href'))||targets.has(link.href);
+  link.toggleAttribute('data-recourse-target',match);
+ }
+}
+function paintEditorialCards(a){
+ for(const node of document.querySelectorAll('[data-card-article]'))if(node.dataset.cardArticle===a.id){
+  node.dataset.cardInteractive=String(a.hasInteractiveMedia===true||(Array.isArray(a.interactiveMedia)&&a.interactiveMedia.length>0));
+ }
+}
+function pumpEditorialCards(){
+ while(editorialCardActive<4&&editorialCardQueue.length){
+  const a=editorialCardQueue.shift();editorialCardActive++;
+  (async()=>{
+   try{
+    const path=safeResource(a.content);if(!path)throw Error('Invalid article resource');
+    const response=await fetch(path,{cache:'default'});if(!response.ok)throw Error('Article metadata unavailable');
+    const d=await response.json();if(d.id!==a.id)throw Error('Article ID mismatch');
+    a.hasInteractiveMedia=Array.isArray(d.interactiveMedia)&&d.interactiveMedia.length>0;
+    if(typeof a.forwardToCongress!=='boolean')a.forwardToCongress=d.forwardToCongress===true;
+    paintEditorialCards(a);markRecourseLinks();
+   }catch{ /* A failed metadata check does not change the article record. */ }
+   finally{editorialCardActive--;editorialCardPending.delete(a.id);pumpEditorialCards();}
+  })();
+ }
+}
+function refreshEditorialCardFlags(){
+ markRecourseLinks();
+ const ids=new Set([...document.querySelectorAll('[data-card-article]')].map(x=>x.dataset.cardArticle));
+ for(const a of content.articles){
+  if(!ids.has(a.id)||a.type!=='article'||!a.content||editorialCardPending.has(a.id))continue;
+  if(typeof a.hasInteractiveMedia==='boolean'&&typeof a.forwardToCongress==='boolean'){paintEditorialCards(a);continue;}
+  editorialCardPending.set(a.id,true);editorialCardQueue.push(a);
+ }
+ pumpEditorialCards();
+}
 function articleShareBar(a) {
   const url=articleShareUrl(a),title=String(a?.title||'The Measure');
   const composed=title+' — The Measure\n'+url;
@@ -2807,7 +2881,7 @@ function articleShareBar(a) {
     <a href="https://bsky.app/intent/compose?text=${encodeURIComponent(composed)}" target="_blank" rel="noopener noreferrer">BLUESKY ↗</a>
     <a href="https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}" target="_blank" rel="noopener noreferrer">REDDIT ↗</a>
     <a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title+' — The Measure')}" target="_blank" rel="noopener noreferrer">X ↗</a>
-  </nav>` + recourseWorkspace({title,url,doi:a?.doi});
+  </nav>` + (a?.forwardToCongress===true?recourseWorkspace({title,url,doi:a.doi}):'');
 }
 function singleArticle(a) {
   const special = isSpecial(a), pdf = pdfLink(a), primary = articleSections(a)[0] || 'humanities';
@@ -2852,6 +2926,7 @@ function route() {
   if (path === '/articles' || path === '/archive') return { type: 'archive' };
   if (path === '/about') return { type: 'about' };
   if (path === '/recourse') return {type:'recourse'};
+  if (path.startsWith('/recourse/')) return {type:'recourse',id:decodeURIComponent(path.slice('/recourse/'.length))};
   if (path === '/hivemind') return {type:'hivemind'};
   if (path === '/front-page') return {type:'home'};
   if (path === '/') return {type:recourseCampaignActive()?'recourse':'home'};
@@ -3553,7 +3628,7 @@ async function render(preserveScroll = false) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const record = await response.json();
         if (record.id !== entry.id || (!Array.isArray(record.blocks) && typeof record.markdown !== 'string')) throw new Error('Malformed article JSON');
-        Object.assign(entry, { blocks:Array.isArray(record.blocks) ? record.blocks : [], markdown:record.markdown, author:record.author, subtitle:record.subtitle, interactiveMedia:record.interactiveMedia,
+        Object.assign(entry, { blocks:Array.isArray(record.blocks) ? record.blocks : [], markdown:record.markdown, author:record.author, subtitle:record.subtitle, interactiveMedia:record.interactiveMedia,forwardToCongress:record.forwardToCongress===true||entry.forwardToCongress===true,hasInteractiveMedia:Array.isArray(record.interactiveMedia)&&record.interactiveMedia.length>0,
           readingMinutes:record.readingMinutes, classification:classificationValid(record.classification) || entry.classification });
       } catch(error) {
         entry.blocks = [{type:'paragraph',text:'Article temporarily unavailable: '+error.message}];
@@ -3572,8 +3647,8 @@ async function render(preserveScroll = false) {
     if (renderId !== currentRender) return;
   }
   updateNavigation(r);
-  if (r.type === 'home') main.innerHTML = '<div class="recourse-home-entry"><a class="recourse-home-link" href="#/recourse">PUBLIC RECOURSE / FORWARD TO CONGRESS</a></div>' + frontPage();
-  else if (r.type === 'recourse') main.innerHTML = recoursePage();
+  if (r.type === 'home') main.innerHTML = frontPage();
+  else if (r.type === 'recourse') main.innerHTML = recoursePage(r.id);
   else if (r.type === 'hivemind') main.innerHTML = tmHiveGuide();
   else if (r.type === 'section') main.innerHTML = sectionListing(r.id);
   else if (r.type === 'classified') main.innerHTML = classifiedPage(r.id);
@@ -3592,6 +3667,7 @@ async function render(preserveScroll = false) {
   } else main.innerHTML = notFound();
   renderDirectory(r);
   updateReferenceLinks(r);
+  refreshEditorialCardFlags();
   mountRecourse();
   if (r.type === 'article') {
     const entry=content.articles.find(a=>a.id===r.id);
@@ -3623,7 +3699,7 @@ async function render(preserveScroll = false) {
 function renderSearch() {
   if (!content) return;
   const term = searchInput.value.toLowerCase().trim();
-  if (!term) { renderDirectory(route()); updateReferenceLinks(route()); return; }
+  if (!term) { renderDirectory(route()); updateReferenceLinks(route()); markRecourseLinks(); return; }
   const hits = allArticles().filter(a => [a.title,a.subtitle,a.summary,a.category,...(a.tags||[]),...articleSections(a)].join(' ').toLowerCase().includes(term));
   const foundSeries = publicSeries.filter(s => [s.title,s.subtitle,s.section].join(' ').toLowerCase().includes(term));
   directoryCount.textContent = String(hits.length + foundSeries.length).padStart(2,'0');
@@ -3632,6 +3708,7 @@ function renderSearch() {
     `<a class="search-result" href="${seriesUrl(s.id)}"><span>SERIES</span>${escapeHTML(s.title)}</a>`).join('');
   if (!hits.length && !foundSeries.length) directory.innerHTML = '<p class="search-help">No matching articles or series.</p>';
   updateReferenceLinks(route());
+  markRecourseLinks();
 }
 searchInput.addEventListener('input', () => {
   renderSearch();
@@ -3814,7 +3891,8 @@ function seriesDetail(doc) {
     const href = seriesEntryLink(entry);
     const cls = classificationValid(entry.classification);
     const title = `${depthDot(cls)}${escapeHTML(entry.title)}`;
-    return `<li class="series-installment ${href ? '' : 'is-planned'}" data-classification="${cls}">
+    const source=content.articles.find(a=>a.id===seriesEntryArticleId(entry));
+    return `<li class="series-installment ${href ? '' : 'is-planned'}"${source?cardAttributes(source):''} data-classification="${cls}">
       <span class="series-installment-number">${String(n+1).padStart(2,'0')}</span>
       <div><div class="series-installment-meta">${escapeHTML(depthLabel(cls))} / ${href ? 'Published' : 'Planned'}</div>
       ${href ? `<a href="${escapeHTML(href)}"><h3>${title}</h3><span class="installment-action">Read installment ${arrow}</span></a>` : `<h3>${title}</h3>`}</div></li>`;
