@@ -20,6 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://substr8games.github.io/measure/images/social-card.png">
   <title>The Measure — A Phi Labs Publication</title>
+<link rel="stylesheet" href="substr8/mode.css">
   <script src="interactive-media.js?v=green-interactive-01"></script>
   <link rel="icon" type="image/png" href="images/logo.png">
   <style>
@@ -1801,6 +1802,7 @@ body { isolation:isolate; }
     <header class="masthead" aria-label="The Measure masthead">
       <a class="brand-link" href="#/" aria-label="The Measure — front page">
         <img class="brand-lockup" id="tm-measure-brand" src="images/the-measure-lockup.png" alt="The Measure — A Phi Labs Publication"><span class="hive-brand-layer" id="tm-hive-brand" aria-hidden="true"><img src="hivemind/hivemind-masthead.png" alt="" onerror="this.hidden=true"><span class="hive-brand-fallback">HIVEMIND</span></span>
+        <img id="tm-substr8-brand" src="substr8/assets/logo3x2-xl-wide.png" alt="SUBSTR8.Games" aria-hidden="true">
       </a>
     </header>
 
@@ -2928,6 +2930,7 @@ function route() {
   if (path === '/about') return { type: 'about' };
   if (path === '/recourse') return {type:'recourse'};
   if (path.startsWith('/recourse/')) return {type:'recourse',id:decodeURIComponent(path.slice('/recourse/'.length))};
+  if (path === '/substr8') return {type:'substr8'};
   if (path === '/hivemind') return {type:'hivemind'};
   if (path === '/front-page') return {type:'home'};
   if (path === '/') return {type:recourseCampaignActive()?'recourse':'home'};
@@ -2968,6 +2971,7 @@ function mountSectionNav() {
   links.push('<a href="#/" class="nav-wire" data-open-wire aria-haspopup="dialog">THE WIRE</a>');
   links.push(`<a href="${sectionUrl('special-reports')}" data-nav="special-reports" class="nav-special">Special Editions</a>`);
   links.push('<a href="#/hivemind" class="nav-hivemind" data-tm-hive-toggle aria-controls="tm-hive-panel" aria-expanded="false">THE HIVEMIND</a>');
+  links.push('<a href="#/substr8" data-nav="substr8" class="nav-substr8">SUBSTR8.Games</a>');
   nav.innerHTML = links.join('');
 }
 function updateReferenceLinks(r) {
@@ -2984,7 +2988,7 @@ function updateReferenceLinks(r) {
   });
 }
 function updateNavigation(r) {
-  let active = r.type === 'section' ? r.id : r.type === 'classified' ? 'classifieds' : null;
+  let active = r.type === 'substr8' ? 'substr8' : r.type === 'section' ? r.id : r.type === 'classified' ? 'classifieds' : null;
   if (r.type === 'article' || r.type === 'gallery') {
     const a = content.articles.find(x => x.id === r.id);
     active = a ? articleSections(a)[0] : null;
@@ -3622,6 +3626,42 @@ function tmHiveAfterRender(preserveScroll){
   return true;
 }
 
+/* substr8/mode.js | SUBSTR8 mode: preserve the Measure's existing router and HIVEMIND workspace. */
+let tmSubstr8Open=false;
+let tmSubstr8Revision=0;
+function tmSubstr8Page(){return '<section class="substr8-content" aria-label="SUBSTR8 Games"><img class="loveletter" src="substr8/assets/promotional_poster.png" alt="Loveletter promotional artwork"><a class="substr8-return" href="#/front-page">← Back to The Measure</a></section>';}
+async function tmSubstr8Mode(open){
+  const revision=++tmSubstr8Revision;
+  if(open===tmSubstr8Open)return;
+  const shell=document.querySelector('.site-shell');
+  const brand=document.getElementById('tm-substr8-brand');
+  const old=open?measureBrand:brand;
+  const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof old.animate==='function';
+  if(motion&&old.getClientRects().length){
+    const outgoing=hiveBrandStage(old,false);
+    try{await outgoing.finished;}catch{}finally{outgoing.cancel();}
+  }
+  if(revision!==tmSubstr8Revision)return;
+  tmSubstr8Open=open;
+  shell.classList.toggle('tm-substr8-open',open);
+  brand.setAttribute('aria-hidden',String(!open));
+  if(!tmHiveOpen){
+    measureBrand.setAttribute('aria-hidden',String(open));
+    hiveBrandLink.href=open?'#/substr8':'#/front-page';
+    hiveBrandLink.setAttribute('aria-label',open?'SUBSTR8.Games — home':'The Measure — front page');
+  }
+  if(motion&&!tmHiveOpen){
+    const incoming=hiveBrandStage(open?brand:measureBrand,true);
+    try{await incoming.finished;}catch{}finally{incoming.cancel();}
+  }
+}
+/* Capture only a HIVEMIND entry from SUBSTR8 so the normal router can
+   restore the Measure masthead before launching the existing workspace. */
+nav.addEventListener('click',event=>{
+  if(tmSubstr8Open&&event.target.closest('[data-tm-hive-toggle]')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
+    event.preventDefault();event.stopImmediatePropagation();location.hash='#/hivemind';
+  }
+},true);
 let currentRender = 0;
 let lowerRegisterMounted = false;
 async function render(preserveScroll = false) {
@@ -3634,6 +3674,9 @@ async function render(preserveScroll = false) {
     window.mountLowerRegister(content);
     lowerRegisterMounted = true;
   }
+  if(r.type==='substr8'&&tmHiveOpen&&!tmHiveSliding)await tmHiveToggle(false);
+  await tmSubstr8Mode(r.type==='substr8');
+  if(renderId!==currentRender)return;
   document.body.classList.toggle('classifieds-route', r.type === 'classified');
   if(r.type === 'gallery' && !galleryRecords.has(r.id)) {
     main.innerHTML = '<p class="initial-loading">LOADING GALLERY…</p>';
@@ -3674,6 +3717,7 @@ async function render(preserveScroll = false) {
   if (r.type === 'home') main.innerHTML = frontPage();
   else if (r.type === 'recourse') main.innerHTML = recoursePage(r.id);
   else if (r.type === 'hivemind') main.innerHTML = tmHiveGuide();
+  else if (r.type === 'substr8') main.innerHTML = tmSubstr8Page();
   else if (r.type === 'section') main.innerHTML = sectionListing(r.id);
   else if (r.type === 'classified') main.innerHTML = classifiedPage(r.id);
   else if (r.type === 'gallery') main.innerHTML = galleryPage(galleryRecords.get(r.id));
@@ -3704,7 +3748,7 @@ async function render(preserveScroll = false) {
   const a = r.type === 'article' ? content.articles.find(x => x.id === r.id) : null;
   const gallery = r.type === 'gallery' ? galleryRecords.get(r.id) : null;
   const record = r.type === 'series' ? seriesRecords.get(r.id) : null;
-  document.title = `${a ? a.title : gallery ? gallery.title : record ? record.title : r.type === 'section' ? section(r.id)?.name || 'Not found' : {home:'Front page',recourse:'Public Recourse',hivemind:'HIVEMIND',archive:'Archive',about:'About','series-index':'Series',classified:'Classifieds'}[r.type] || 'The Measure'} — The Measure`;
+  document.title = `${a ? a.title : gallery ? gallery.title : record ? record.title : r.type === 'section' ? section(r.id)?.name || 'Not found' : {substr8:'SUBSTR8.Games',home:'Front page',recourse:'Public Recourse',hivemind:'HIVEMIND',archive:'Archive',about:'About','series-index':'Series',classified:'Classifieds'}[r.type] || 'The Measure'} — The Measure`;
   const share = document.getElementById('copy-article-link');
   if (share) share.addEventListener('click', async () => {
     const original = share.textContent;

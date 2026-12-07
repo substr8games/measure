@@ -1,0 +1,40 @@
+/* SUBSTR8.Games / full-width media view. Scoped to SUBSTR8 mode only.
+   Match the existing .site-footer horizontal margins from Measure Rev66. */
+#tm-substr8-brand { display:none; width:100%; height:auto; object-fit:contain; }
+.site-shell.tm-substr8-open {
+  --substr8-edge: clamp(28px,4.2vw,76px);
+  grid-template-rows:auto 0 auto;
+  min-height:0;
+  align-content:start;
+}
+@media (max-width:620px) {
+  .site-shell.tm-substr8-open { --substr8-edge:19px; }
+}
+.site-shell.tm-substr8-open .masthead .brand-lockup,
+.site-shell.tm-substr8-open .masthead .hive-brand-layer { display:none!important; }
+.site-shell.tm-substr8-open .masthead #tm-substr8-brand { display:block; max-width:100%; max-height:none; }
+.site-shell.tm-substr8-open .masthead,
+.site-shell.tm-substr8-open .reading-column {
+  grid-column:1/-1;
+  justify-self:center;
+  box-sizing:border-box;
+  width:calc(100% - 2 * var(--substr8-edge));
+  max-width:none;
+  min-width:0;
+  margin:0 auto;
+  padding:10px 0;
+}
+.site-shell.tm-substr8-open .masthead { grid-row:1; }
+.site-shell.tm-substr8-open .masthead .brand-link { width:100%; max-width:none; padding:0; }
+.site-shell.tm-substr8-open .reading-column { grid-row:3; min-height:0; }
+.site-shell.tm-substr8-open #primary-nav,
+.site-shell.tm-substr8-open .right-rail,
+.site-shell.tm-substr8-open .left-rail-info,
+.site-shell.tm-substr8-open .article-toc { display:none!important; }
+.substr8-content { width:100%; margin:0; padding:0; }
+.substr8-content .loveletter { display:block; width:100%; height:auto; margin:0; object-fit:contain; }
+.substr8-content :is(img,video,iframe) { max-width:100%; }
+.substr8-content .substr8-return { display:inline-block; margin:12px 0; color:inherit; font:inherit; }
+/* Retain Rev04 exclusions. Both are siblings of the shell. */
+.site-shell.tm-substr8-open ~ #dispatch-section,
+.site-shell.tm-substr8-open ~ #bottom-ads { display:none!important; }
