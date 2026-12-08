@@ -1797,6 +1797,17 @@ body { isolation:isolate; }
   .right-rail { max-height: none; }
 }
   </style>
+  <style id="tm-social-style">
+    .right-rail .tm-social-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;box-sizing:border-box;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--gold-soft)}
+    .tm-social-rail a{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:54px;padding:7px 3px;box-sizing:border-box;border:1px solid var(--gold-soft);color:var(--white);background:rgba(255,255,255,.025);text-decoration:none;font-size:9px;line-height:1.2;letter-spacing:.05em;text-align:center}
+    .tm-social-rail img{display:block;width:100%;max-width:100%;height:32px;object-fit:contain}
+    .tm-social-rail a:hover,.tm-social-rail a:focus-visible{border-color:var(--gold);background:rgba(255,255,255,.09);color:var(--white)}
+    .site-footer .tm-social-footer{display:inline-flex;align-items:center;gap:10px;flex:none}
+    .tm-social-footer a{display:inline-flex;align-items:center;justify-content:center;padding:4px;min-width:22px;min-height:22px;box-sizing:border-box;opacity:.75}
+    .tm-social-footer img{display:block;width:16px;height:16px;object-fit:contain}
+    .tm-social-footer a:hover,.tm-social-footer a:focus-visible{opacity:1}
+    .tm-social-rail a:focus-visible,.tm-social-footer a:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+  </style>
 </head>
 <body>
   <canvas id="tm-ambient-glass" aria-hidden="true"></canvas>
@@ -1813,6 +1824,10 @@ body { isolation:isolate; }
     <section class="tm-hive-toolbar" id="tm-hive-toolbar" aria-label="HIVEMIND workspace controls" hidden><strong class="hive-mode-label">THE HIVEMIND / WORKSPACE</strong><button class="tm-hive-control" id="tm-hive-guide-button" type="button">HOW IT WORKS</button><button class="tm-hive-control tm-hive-find" id="tm-hive-find-button" type="button">FIND ARTICLE</button><div class="tm-hive-identity" aria-label="HIVEMIND identity"><span id="tm-hive-auth-status" role="status" aria-live="polite">CHECKING SESSION</span><a class="tm-hive-control" id="tm-hive-login" href="https://hivemind.philabsresearch.io/auth/login" hidden>SIGN IN WITH GITHUB</a><button type="button" class="tm-hive-control" id="tm-hive-register-rules" hidden>ACCEPT RULES</button><button type="button" class="tm-hive-control" id="tm-hive-logout" hidden>SIGN OUT</button><button type="button" class="tm-hive-control" id="tm-hive-auth-retry" hidden>RETRY</button></div><button class="tm-hive-control hive-exit" id="tm-hive-close" type="button">← BACK TO THE MEASURE</button></section>
 
     <aside class="right-rail" aria-label="Article directory and timeline">
+      <div class="tm-social-rail" role="group" aria-label="Phi Labs social links">
+        <a href="https://x.com/philabsresearch" target="_blank" rel="noopener noreferrer" aria-label="Phi Labs on X (Twitter)" title="Phi Labs on X"><img src="https://discord.philabsresearch.io/twitterx-logo.png" alt=""><span>TWITTER / X</span></a>
+        <a href="https://discord.philabsresearch.io/" target="_blank" rel="noopener noreferrer" aria-label="Join Phi Labs on Discord" title="Join Phi Labs on Discord"><img src="https://discord.philabsresearch.io/discord-logo.png" alt=""><span>DISCORD</span></a>
+      </div>
       <div class="rail-topline"><span class="small-gold-square" aria-hidden="true"></span> THE RECORD <span id="directory-count" class="rail-count" aria-live="polite">00</span></div>
       <div class="directory-subline" id="directory-subline">PUBLICATION TIMELINE</div>
       <div class="rail-tools">
@@ -1958,6 +1973,10 @@ body { isolation:isolate; }
   <footer class="site-footer" id="site-footer">
     <div><span class="footer-mark">Φ</span> THE MEASURE <span class="footer-separator">&#60;/3</span> BUILD GAMES. MAKE ART.<span class="footer-separator"> ;] </span> PHI LABS. </div>
     <div><a href="#/about">ABOUT</a> <span class="footer-separator">/</span> <a href="#/archive">ARCHIVE</a> <span class="footer-separator"></3</span> <a href="read/">HTML EDITIONS</a> <span class="footer-separator">/</span> <a href="feed.xml" type="application/rss+xml">RSS: ALL</a> <span class="footer-separator">/</span> <a href="feed-heavy.xml" type="application/rss+xml">RSS: RESEARCH</a> <span class="footer-separator">/</span> <a href="#/series">SERIES</a> <span class="footer-separator">/</span> INDEPENDENT INQUIRY. PUBLIC RECORD.</div>
+      <div class="tm-social-footer" role="group" aria-label="Phi Labs social links">
+        <a href="https://x.com/philabsresearch" target="_blank" rel="noopener noreferrer" aria-label="Phi Labs on X (Twitter)" title="Phi Labs on X"><img src="https://discord.philabsresearch.io/twitterx-logo.png" alt=""></a>
+        <a href="https://discord.philabsresearch.io/" target="_blank" rel="noopener noreferrer" aria-label="Join Phi Labs on Discord" title="Join Phi Labs on Discord"><img src="https://discord.philabsresearch.io/discord-logo.png" alt=""></a>
+      </div>
     <div>© 2026 PHI LABS</div>
   </footer>
   <dialog class="content-warning" id="content-warning" aria-label="Adult content warning">
