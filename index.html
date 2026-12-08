@@ -21,6 +21,8 @@
   <meta name="twitter:image" content="https://substr8games.github.io/measure/images/social-card.png">
   <title>The Measure — A Phi Labs Publication</title>
 <link rel="stylesheet" href="substr8/mode.css">
+<link rel="stylesheet" href="substr8/blog.css">
+<script src="substr8/destination.js"></script>
   <script src="interactive-media.js?v=green-interactive-01"></script>
   <link rel="icon" type="image/png" href="images/logo.png">
   <style>
@@ -2931,6 +2933,7 @@ function route() {
   if (path === '/recourse') return {type:'recourse'};
   if (path.startsWith('/recourse/')) return {type:'recourse',id:decodeURIComponent(path.slice('/recourse/'.length))};
   if (path === '/substr8') return {type:'substr8'};
+  if (/^\/substr8\/[a-z0-9][a-z0-9-]{0,79}$/.test(path)) return {type:'substr8',id:path.slice(9)};
   if (path === '/hivemind') return {type:'hivemind'};
   if (path === '/front-page') return {type:'home'};
   if (path === '/') return {type:recourseCampaignActive()?'recourse':'home'};
@@ -3629,7 +3632,7 @@ function tmHiveAfterRender(preserveScroll){
 /* substr8/mode.js | SUBSTR8 mode: preserve the Measure's existing router and HIVEMIND workspace. */
 let tmSubstr8Open=false;
 let tmSubstr8Revision=0;
-function tmSubstr8Page(){return '<section class="substr8-content" aria-label="SUBSTR8 Games"><img class="loveletter" src="substr8/assets/promotional_poster.png" alt="Loveletter promotional artwork"><a class="substr8-return" href="#/front-page">← Back to The Measure</a></section>';}
+function tmSubstr8Page(){return '<section class="substr8-content" aria-label="SUBSTR8 Games"><a class="substr8-return" href="#/front-page">← Back to The Measure</a></section>';}
 async function tmSubstr8Mode(open){
   const revision=++tmSubstr8Revision;
   if(open===tmSubstr8Open)return;
@@ -3717,7 +3720,7 @@ async function render(preserveScroll = false) {
   if (r.type === 'home') main.innerHTML = frontPage();
   else if (r.type === 'recourse') main.innerHTML = recoursePage(r.id);
   else if (r.type === 'hivemind') main.innerHTML = tmHiveGuide();
-  else if (r.type === 'substr8') main.innerHTML = tmSubstr8Page();
+  else if (r.type === 'substr8') { main.innerHTML=tmSubstr8Page(); void Substr8Destination.mount(main.querySelector('.substr8-content'),r.id,renderMarkdown); }
   else if (r.type === 'section') main.innerHTML = sectionListing(r.id);
   else if (r.type === 'classified') main.innerHTML = classifiedPage(r.id);
   else if (r.type === 'gallery') main.innerHTML = galleryPage(galleryRecords.get(r.id));

@@ -1,0 +1,14 @@
+{
+  "schema": "substr8.blog.v1",
+  "posts": [
+    {
+      "id": "loveletter",
+      "title": "Loveletter",
+      "date": "2026-12-07",
+      "image": "substr8/assets/promotional_poster.png",
+      "alt": "Loveletter promotional artwork",
+      "youtube": "",
+      "body": ""
+    }
+  ]
+}
