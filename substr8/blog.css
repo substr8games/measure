@@ -100,3 +100,14 @@
   .tm-substr8-open .substr8-post .tm-im-notice .tm-im-button {padding:4px;}
   .tm-substr8-open .substr8-post .tm-im-notice .tm-im-caption {display:none;}
 }
+
+/* HEXPLAY: size the actual 16:9 canvas, not just its enclosing iframe.
+   Override the instrument's inline pixel height only in normal article mode;
+   expanded and fullscreen dialogs retain their own sizing. */
+.tm-substr8-open .substr8-post .tm-im-frame-dialog:not(.is-expanded):not(:fullscreen) > .tm-im-frame[src^="https://api.philabsresearch.io/hexplay/"] {
+  width:100%;
+  height:auto!important;
+  aspect-ratio:16 / 9;
+  max-width:none;
+  max-height:none;
+}
