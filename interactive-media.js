@@ -1,3 +1,4 @@
+/* MAINFRAME Remote Instruments Rev01 */
 /* The Measure / Interactive Media Pipeline Rev02 — isolated HTML instruments. */
 (function installInteractiveMedia(global) {
   'use strict';
@@ -99,7 +100,13 @@
     }
     return frameContent(record,comparisonTemplate(),{record:{...record,assets}},Object.values(assets),true);
   }
-  function frameContent(record,source,config,images=[],comparison=false){
+  function remoteUrl(input){
+    if(typeof input!=='string'||input!==input.trim()||/[\\\s\u0000-\u001f]/.test(input))throw Error('Enter an HTTPS instrument URL.');
+    let u;try{u=new URL(input);}catch{throw Error('Invalid instrument URL.');}
+    if(u.origin!=='https://api.philabsresearch.io'||u.username||u.password||u.pathname==='/')throw Error('Use an application path on https://api.philabsresearch.io.');
+    return u.href;
+  }
+  function frameContent(record,source,config,images=[],comparison=false,remote=null){
     const content=make('div','tm-im-content tm-im-frame-content');
     const dialog=make('dialog','tm-im-frame-dialog');
     dialog.setAttribute('aria-label',record.caption||record.alt||'Interactive document');
@@ -108,20 +115,23 @@
     if(!document.fullscreenEnabled)full.hidden=true;
     bar.append(full,button('CLOSE ×',closeModal));
     const frame=make('iframe','tm-im-frame');frame.title=record.alt||record.caption||'Interactive HTML document';
-    frame.setAttribute('sandbox','allow-scripts allow-downloads allow-popups');frame.referrerPolicy='no-referrer';
+    frame.setAttribute('sandbox',remote?'allow-scripts allow-same-origin allow-downloads':'allow-scripts allow-downloads allow-popups');frame.referrerPolicy='no-referrer';
+    if(remote){frame.allowFullscreen=true;frame.setAttribute('allow','fullscreen');}
     const height=Math.min(1600,Math.max(150,Number(record.options.height)||640));frame.style.height=height+'px';
     // Only the comparison may load its explicit public images. Imported HTML is self-contained.
     const allowed=new Set(['data:','blob:']);
     for(const src of images){const u=new URL(src);if(['http:','https:'].includes(u.protocol))allowed.add(u.origin);else if(u.protocol==='file:')allowed.add('file:');}
     const policy="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src "+[...allowed].join(' ')+"; font-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'";
-    frame.srcdoc='<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+policy+'"><script>('+childBridge.toString()+')();<'+ '/script>'+source;
+    if(remote){frame.src=remote;frame.loading='lazy';}
+    else frame.srcdoc='<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+policy+'"><script>('+childBridge.toString()+')();<'+ '/script>'+source;
     let channel=null,ready=false;const pending=[];
     const send=(type,payload)=>{
+      if(remote)return;
       if(!frameType.test(type))throw Error('Invalid frame message type');
       const wire={protocol:'phi.media.v1',type,payload};
       if(ready&&channel)channel.port1.postMessage(wire);else if(pending.length<32)pending.push(wire);
     };
-    frame.addEventListener('load',()=>{
+    if(!remote)frame.addEventListener('load',()=>{
       if(!frame.isConnected)return;
       channel?.port1.close();ready=false;channel=new MessageChannel();
       channel.port1.onmessage=e=>{
@@ -168,6 +178,14 @@
     const content=host?.querySelector('.tm-im-frame-content');const meta=content&&frameMeta.get(content);
     if(!meta)return false;meta.send(type,payload);return true;
   }
+  register('remote-instrument',record=>{
+    const url=remoteUrl(record.options.url);
+    if(document.getElementById('tm-im-records')?.dataset.preview==='true'){
+      const content=make('div','tm-im-content');content.append(make('p','tm-im-caption','Hosted instrument — opens on the public article. The editor preview is isolated.'));
+      const a=make('a','tm-im-button','OPEN HOSTED INSTRUMENT ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.dataset.remoteInstrument='true';content.append(a);return content;
+    }
+    return frameContent(record,null,null,[],false,url);
+  });
   register('html-document',(record)=>frameContent(record,htmlSource(record),{data:record.options.data??null}));
   register('image-comparison',comparisonFrame,{assetKeys:['before','after'],staticAssets:record=>[
     {path:record.assets.before,label:String(record.options.beforeLabel||'BEFORE'),alt:record.alt||''},
@@ -183,7 +201,7 @@
   }
   function unmount(article){if(!article)return;if(active&&article.contains(active.host))closeModal();for(const host of mounted.get(article)||[]){const c=host.querySelector('.tm-im-frame-content');if(c)frameMeta.get(c)?.dispose();host.remove();}mounted.delete(article);}
   function boot(){const data=document.getElementById('tm-im-records');if(!data)return;const article=document.querySelector('article.entry,article.article-shell');try{mount(article,JSON.parse(data.textContent),data.dataset.preview==='true'?p=>{const map=JSON.parse(document.getElementById('tm-im-asset-map')?.textContent||'{}');return map[p]||p;}:relativeResource);}catch(e){console.error('Interactive media:',e);mount(article,[null]);}}
-  global.MeasureInteractiveMedia={register,assetKeys,staticAssets,mount,unmount,closeModal,relativeResource,send:sendFrame,comparisonTemplate,source:()=>`(${installInteractiveMedia.toString()})(window);`};
+  global.MeasureInteractiveMedia={register,assetKeys,staticAssets,mount,unmount,closeModal,relativeResource,remoteUrl,send:sendFrame,comparisonTemplate,source:()=>`(${installInteractiveMedia.toString()})(window);`};
   global.addEventListener('beforeprint',closeModal);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })(window);
