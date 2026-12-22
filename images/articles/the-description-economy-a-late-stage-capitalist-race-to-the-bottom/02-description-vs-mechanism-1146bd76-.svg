@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+
+
+<rect width="1600" height="900" rx="28" fill="#0d131b"/>
+<text x="80" y="90" fill="#f7f8fa" font-family="system-ui,sans-serif" font-size="44" font-weight="800">DESCRIPTION ≠ MECHANISM</text>
+<text x="80" y="135" fill="#9aa8b8" font-family="system-ui,sans-serif" font-size="22">The more opaque production becomes, the more expensive trust becomes.</text>
+
+<rect x="90" y="190" width="640" height="590" rx="28" fill="#192531" stroke="#344c61" stroke-width="2"/>
+<rect x="870" y="190" width="640" height="590" rx="28" fill="#251b1b" stroke="#734343" stroke-width="2"/>
+<text x="130" y="250" fill="#78d5a3" font-family="system-ui,sans-serif" font-size="30" font-weight="800">WHAT THE USER IS TOLD</text>
+<text x="910" y="250" fill="#ff9d75" font-family="system-ui,sans-serif" font-size="30" font-weight="800">WHAT THE USER MUST VERIFY</text>
+
+<g font-family="system-ui,sans-serif" font-size="25">
+<g fill="#f4f7fa">
+<text x="135" y="325">“Premium quality”</text><text x="135" y="400">“Cancel anytime”</text><text x="135" y="475">“Certified professional”</text><text x="135" y="550">“Free trial”</text><text x="135" y="625">“Lifetime warranty”</text><text x="135" y="700">“Trusted by thousands”</text>
+</g>
+<g fill="#f4f7fa">
+<text x="915" y="325">Materials, durability, failure rate</text><text x="915" y="400">Actual cancellation path</text><text x="915" y="475">Competence behind the credential</text><text x="915" y="550">Conversion terms and billing trigger</text><text x="915" y="625">Exclusions, process, enforcement</text><text x="915" y="700">Whether reviews and users are real</text>
+</g>
+</g>
+
+<g stroke="#ff9d3d" stroke-width="4" opacity="0.85">
+<line x1="755" y1="305" x2="845" y2="305"/><line x1="755" y1="380" x2="845" y2="380"/><line x1="755" y1="455" x2="845" y2="455"/><line x1="755" y1="530" x2="845" y2="530"/><line x1="755" y1="605" x2="845" y2="605"/><line x1="755" y1="680" x2="845" y2="680"/>
+</g>
+
+<rect x="430" y="805" width="740" height="58" rx="29" fill="#ff9d3d"/>
+<text x="800" y="843" text-anchor="middle" fill="#10151c" font-family="system-ui,sans-serif" font-size="25" font-weight="900">THE CUSTOMER BECOMES THE QUALITY-ASSURANCE DEPARTMENT</text>
+</svg>

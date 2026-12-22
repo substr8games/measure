@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+
+
+<defs><marker id="a1" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#ff9d3d"/></marker><marker id="a2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#79d6a6"/></marker></defs>
+<rect width="1600" height="900" rx="28" fill="#0d131b"/>
+<text x="80" y="88" fill="#f7f8fa" font-family="system-ui,sans-serif" font-size="44" font-weight="800">THE COMPETENCE TRAP</text>
+<text x="80" y="132" fill="#9aa8b8" font-family="system-ui,sans-serif" font-size="22">When few people understand the machinery, understanding becomes an arbitrage opportunity.</text>
+
+<rect x="500" y="200" width="600" height="150" rx="30" fill="#182330" stroke="#3d556d" stroke-width="2"/>
+<text x="800" y="255" text-anchor="middle" fill="#f7f8fa" font-family="system-ui,sans-serif" font-size="30" font-weight="850">STRUCTURAL COMPETENCE</text>
+<text x="800" y="302" text-anchor="middle" fill="#aeb9c5" font-family="system-ui,sans-serif" font-size="22">Know what the system does, not merely what it is called.</text>
+
+<g fill="none" stroke-width="7"><path d="M740 350 C640 430 520 465 390 500" stroke="#79d6a6" marker-end="url(#a2)"/><path d="M860 350 C960 430 1080 465 1210 500" stroke="#ff9d3d" marker-end="url(#a1)"/></g>
+
+<rect x="130" y="505" width="520" height="220" rx="30" fill="#17271f" stroke="#3f7b59" stroke-width="2"/>
+<text x="390" y="560" text-anchor="middle" fill="#8ae2b2" font-family="system-ui,sans-serif" font-size="30" font-weight="900">REPAIR</text>
+<text x="175" y="615" fill="#f3f6f8" font-family="system-ui,sans-serif" font-size="22">• Make systems legible</text>
+<text x="175" y="655" fill="#f3f6f8" font-family="system-ui,sans-serif" font-size="22">• Remove failure modes</text>
+<text x="175" y="695" fill="#f3f6f8" font-family="system-ui,sans-serif" font-size="22">• Distribute competence</text>
+
+<rect x="950" y="505" width="520" height="220" rx="30" fill="#2a1b18" stroke="#8a4e34" stroke-width="2"/>
+<text x="1210" y="560" text-anchor="middle" fill="#ffab7d" font-family="system-ui,sans-serif" font-size="30" font-weight="900">EXPLOIT</text>
+<text x="995" y="615" fill="#f3f6f8" font-family="system-ui,sans-serif" font-size="22">• Game metrics and rules</text>
+<text x="995" y="655" fill="#f3f6f8" font-family="system-ui,sans-serif" font-size="22">• Monetize user ignorance</text>
+<text x="995" y="695" fill="#f3f6f8" font-family="system-ui,sans-serif" font-size="22">• Preserve asymmetry</text>
+
+<rect x="950" y="770" width="520" height="72" rx="36" fill="#ff9d3d"/>
+<text x="1210" y="816" text-anchor="middle" fill="#10151c" font-family="system-ui,sans-serif" font-size="23" font-weight="900">IF THIS PAYS MORE, OPACITY COMPOUNDS</text>
+<rect x="130" y="770" width="520" height="72" rx="36" fill="#244634"/>
+<text x="390" y="816" text-anchor="middle" fill="#b9f1cf" font-family="system-ui,sans-serif" font-size="23" font-weight="900">IF THIS PAYS MORE, LEGIBILITY COMPOUNDS</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+
+
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#8fa3b8"/></marker></defs>
+<rect width="1600" height="900" rx="28" fill="#0d131b"/>
+<text x="80" y="88" fill="#f7f8fa" font-family="system-ui,sans-serif" font-size="44" font-weight="800">QUARTER MEASURE vs. SYSTEM REDESIGN</text>
+<text x="80" y="132" fill="#9aa8b8" font-family="system-ui,sans-serif" font-size="22">Downstream management preserves the generator. Upstream redesign changes it.</text>
+
+<text x="390" y="215" text-anchor="middle" fill="#ff8c69" font-family="system-ui,sans-serif" font-size="30" font-weight="800">DOWNSTREAM MITIGATION</text>
+<text x="1210" y="215" text-anchor="middle" fill="#76d6a4" font-family="system-ui,sans-serif" font-size="30" font-weight="800">UPSTREAM REDESIGN</text>
+
+<g font-family="system-ui,sans-serif" font-size="23" font-weight="700">
+  <g fill="#211a1a" stroke="#6e4141" stroke-width="2">
+    <rect x="160" y="280" width="460" height="90" rx="22"/><rect x="160" y="430" width="460" height="90" rx="22"/><rect x="160" y="580" width="460" height="90" rx="22"/>
+  </g>
+  <g fill="#18261f" stroke="#3e7157" stroke-width="2">
+    <rect x="980" y="280" width="460" height="90" rx="22"/><rect x="980" y="430" width="460" height="90" rx="22"/><rect x="980" y="580" width="460" height="90" rx="22"/>
+  </g>
+  <g fill="#f6f7f9" text-anchor="middle">
+    <text x="390" y="335">Complex disposable product</text><text x="390" y="485">Consumer sorting / compliance</text><text x="390" y="635">Recovery, disputes, cleanup</text>
+    <text x="1210" y="335">Simplify materials and interfaces</text><text x="1210" y="485">Design for reuse / repair / disassembly</text><text x="1210" y="635">Keep failure costs with producer</text>
+  </g>
+</g>
+
+<g fill="none" stroke="#8fa3b8" stroke-width="5" marker-end="url(#arr)"><path d="M390 370 L390 420"/><path d="M390 520 L390 570"/><path d="M1210 370 L1210 420"/><path d="M1210 520 L1210 570"/></g>
+
+<rect x="220" y="735" width="340" height="68" rx="34" fill="#3b2525"/><text x="390" y="779" text-anchor="middle" fill="#ffb0a0" font-family="system-ui,sans-serif" font-size="24" font-weight="900">MANAGE THE EXHAUST</text>
+<rect x="1040" y="735" width="340" height="68" rx="34" fill="#1f3b2d"/><text x="1210" y="779" text-anchor="middle" fill="#9be4bd" font-family="system-ui,sans-serif" font-size="24" font-weight="900">CHANGE THE GENERATOR</text>
+</svg>

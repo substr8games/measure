@@ -1,8 +1,51 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-06T18:14:25Z",
+  "updatedAt": "2026-12-22T02:02:05.779Z",
   "items": [
+    {
+      "id": "the-description-economy-a-late-stage-capitalist-race-to-the-bottom",
+      "type": "article",
+      "title": "The Description Economy: A Late-Stage Capitalist Race to the Bottom",
+      "subtitle": "How a race to the bottom turns consumers into auditors and competence into an instrument of extraction",
+      "summary": "American consumer society has a structural problem that is usually discussed as a collection of unrelated annoyances. Bad products. Useless subscriptions. Hidden fees. Weak public services. Poor repairability. Scam businesses. Credential inflation. Dark patterns. Fake reviews. Call centers designed to exhaust the caller. Recycling systems that ask the end user to clean up design failures introduced upstream. Pharmacies, transit networks, banks, insurers, schools, landlords, software vendors and government contractors that all seem to require the individual user to understand the system better than the system understands itself.",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "technology",
+        "public-discourse"
+      ],
+      "tags": [
+        "consumerism",
+        "society",
+        "inequality",
+        "competency",
+        "credentials"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-21",
+      "date": "2026-12-21",
+      "updatedAt": "2026-12-22T02:01:58.765Z",
+      "readingMinutes": 8,
+      "classification": "explainer",
+      "forwardToCongress": false,
+      "hasInteractiveMedia": false,
+      "content": "articles/the-description-economy-a-late-stage-capitalist-race-to-the-bottom.json",
+      "url": "#/article/the-description-economy-a-late-stage-capitalist-race-to-the-bottom",
+      "pdf": "articles/attachments/the-description-economy-a-late-stage-capitalist-race-to-the-bottom/5b033cf03312aa5bd404b5de75f11aa8d1e3c366d2ecc9693d43c1a3da6c5e7e.pdf",
+      "attachments": [
+        {
+          "name": "the-description-economy-a-late-stage-capitalist-race-to-the-bottom-3.pdf",
+          "path": "articles/attachments/the-description-economy-a-late-stage-capitalist-race-to-the-bottom/5b033cf03312aa5bd404b5de75f11aa8d1e3c366d2ecc9693d43c1a3da6c5e7e.pdf",
+          "mimeType": "application/pdf"
+        }
+      ],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/the-description-economy-a-late-stage-capitalist-race-to-the-bottom/ai-powered-something-b1630bf9-.png"
+      }
+    },
     {
       "id": "the-convenience-of-being-right",
       "type": "article",
