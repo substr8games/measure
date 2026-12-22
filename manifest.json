@@ -1,7 +1,7 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-22T02:02:05.779Z",
+  "updatedAt": "2026-12-22T02:04:29.091Z",
   "items": [
     {
       "id": "the-description-economy-a-late-stage-capitalist-race-to-the-bottom",
@@ -45,6 +45,44 @@
         "style": "thumbnail",
         "image": "images/articles/the-description-economy-a-late-stage-capitalist-race-to-the-bottom/ai-powered-something-b1630bf9-.png"
       }
+    },
+    {
+      "schema": "phi-labs.media.v1",
+      "id": "the-worst-bad-guys-are-the-really-smart-ones-ec8f6ac1",
+      "type": "media",
+      "mediaType": "image",
+      "mediaKind": "funny",
+      "title": "the worst bad guys are the really smart ones",
+      "summary": "",
+      "blurb": "",
+      "advertiser": "",
+      "galleryId": "",
+      "viewerImage": "",
+      "viewerCaption": "",
+      "tags": [
+        "executive",
+        "leadership",
+        "sycophancy",
+        "tribalism",
+        "collapse"
+      ],
+      "section": "curiosities",
+      "sections": [
+        "curiosities"
+      ],
+      "date": "2026-12-21",
+      "published": "2026-12-21",
+      "url": "images/media/the-worst-bad-guys-are-the-really-smart-ones-ec8f6ac1-3836d816baac4990.png",
+      "image": "images/media/the-worst-bad-guys-are-the-really-smart-ones-ec8f6ac1-3836d816baac4990.png",
+      "pdf": "",
+      "file": "images/media/the-worst-bad-guys-are-the-really-smart-ones-ec8f6ac1-3836d816baac4990.png",
+      "originalFilename": "taxonomy-of-sycophants.png",
+      "mimeType": "image/png",
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/media/the-worst-bad-guys-are-the-really-smart-ones-ec8f6ac1-3836d816baac4990.png"
+      },
+      "updatedAt": "2026-12-22T02:04:26.272Z"
     },
     {
       "id": "the-convenience-of-being-right",
