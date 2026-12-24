@@ -1,0 +1,301 @@
+{
+  "schema": "phi-labs.article.v1",
+  "id": "after-2-year-long-assessment-discord-is-finally-fucking-deprecated-and-we-couldn",
+  "type": "article",
+  "title": "After 2-Year-Long Assessment, Discord Is Finally Fucking Deprecated, and We Couldn't Be More Pleased",
+  "profileId": "article",
+  "subtitle": "Phi Labs Research has formally deprecated Discord as communications infrastructure. The platform remains available for its intended purpose of notifying people that something may have happened somewhere.",
+  "doi": "",
+  "summary": "Phi Labs Research has formally deprecated Discord as communications infrastructure. The platform remains available for its intended purpose of notifying people that something may have happened somewhere.",
+  "author": "Phi Labs Staff",
+  "date": "2026-12-23",
+  "published": "2026-12-23",
+  "section": "humanities",
+  "sections": [
+    "humanities"
+  ],
+  "tags": [
+    "communications",
+    "community",
+    "platforms",
+    "failed",
+    "deprecated"
+  ],
+  "showToc": true,
+  "classification": "explainer",
+  "markdown": "*The Measure · Technology · December 22, 2026*\n\nPhi Labs Research has formally deprecated Discord as communications infrastructure. The platform remains available for its intended purpose of notifying people that something may have happened somewhere.\n\nDiscord has achieved the remarkable distinction of functionally gaslighting the user through sheer UX and basic engineering incompetence. It issues a notification, interrupts whatever the user was doing, and then presents an interface in which the communication ostensibly responsible for that interruption cannot be located.\n\nThe user is left to investigate whether a conversation took place.\n\n## Why are you telling me this?\n\nWe use Discord on multiple devices. Sometimes a notification appears on one device while the corresponding message is effectively already acknowledged on another. Sometimes there is no identifiable message at all. Neither case constitutes a compelling reason to interrupt somebody.\n\nWe are not particularly interested in debugging this. We have our own software to write.\n\nThere is also the extraordinary phenomenon of people soliciting inquiries by direct message, furnishing their contact information for that express purpose, and subsequently demonstrating an almost religious commitment to not responding. In our experience, solicitations of considerably more dubious character have been rather more forthcoming.\n\nWe established our own Discord server. Its chief contribution to the operations of Phi Labs Research has been the establishment of our own Discord server.\n\nA communications platform would ordinarily be expected to facilitate communication. Participation in a communications platform is apparently a separate recreational activity whose appeal continues to elude us.\n\n## Migration notes\n\nDiscord is no longer a preferred communications dependency of Phi Labs Research. We will retain the account and, once the relevant PLN facilities are operational, leave a final message directing people to the replacement infrastructure.\n\nTechnical documentation belongs in technical documentation. Inquiries belong in an identifiable communications channel. Notifications should notify somebody of something. These are not particularly ambitious design objectives.\n\nWe will not be conducting a community vote on whether to continue using the communications platform that has facilitated so little communication.\n\nAny objections may be sent to us on Discord.\n\n---\n\n## Addendum: The Structural Geometry of a Communication That Did Not Occur\n\n*Phi Labs Research · Mathematical & Structuralist Post-Mortem · December 22, 2026*\n\n### 1. Functional factorization\n\nA communications system is an architecture comprising several independently inspectable functions. The presence of an interface through which those functions are nominally exposed establishes neither their coherence nor their efficacy.\n\n| Function | Required output |\n|---|---|\n| Transport | Delivery of an addressed communication or an identifiable failure state |\n| Addressing | Determination of the relevant sender, recipient and communication |\n| Notification | An attention signal associated with an identifiable event |\n| State synchronization | Consistent acknowledgment state following synchronization |\n| Persistence | Retention and retrieval according to declared permissions and lifecycle |\n| Reciprocity | An affordance for completing a directed exchange |\n| Governance | Inspectable constraints, permissions, moderation and recourse |\n| Portability | A supported means of recovering material intended to survive the service |\n\nA system composed of functioning components can fail at their interfaces. Transport, notification and acknowledgment are separate operations. Successful execution of one does not establish successful execution of the others.\n\n### 2. Referential integrity: the orphaned signal\n\nLet Eᵤ be the set of communication events relevant to user u, and Nᵤ the set of delivered notifications during an observation interval. Let\n\n$$\nf_u:N_u\\rightharpoonup E_u\n$$\n\nbe the partial mapping from notifications to their identifiable originating events. A notification may be attributed to a message, mention, call, or another declared event; the event need not remain active, provided its disposition remains intelligible.\n\nThe set of unresolved notifications is\n\n$$\nG_u=N_u\\setminus\\operatorname{dom}(f_u).\n$$\n\nWhen at least one notification has been delivered, notification referential fidelity is\n\n$$\nF_u=\\frac{|\\operatorname{dom}(f_u)|}{|N_u|}\n=1-\\frac{|G_u|}{|N_u|}.\n$$\n\nIf an event was deleted, acknowledged elsewhere, or otherwise rendered unavailable, an identifiable disposition can resolve the signal. An unexplained alert cannot. Its cost has already been imposed upon the recipient irrespective of whether its source is subsequently recoverable.\n\nThis is a failure of referential integrity at the user boundary. It does not identify the responsible internal component.\n\n### 3. Distributed state: acknowledgment is not delivery\n\nFor a communication event e, let Aᵢ(e,t) represent its acknowledgment state at endpoint i at time t, within the same synchronization domain. The state is 0 when unacknowledged and 1 when acknowledged.\n\nFor k endpoints, where k ≥ 2, the discrepancy in observed acknowledgment states may be expressed as\n\n$$\nD(e,t)=\\frac{2}{k(k-1)}\\sum_{i<j}|A_i(e,t)-A_j(e,t)|.\n$$\n\nThe discrepancy vanishes if and only if the measured endpoints agree. Temporary disagreement during propagation is permissible. Persistent disagreement after the declared synchronization interval, or a redundant interruption attributable to stale state, is observable failure at the interface.\n\nA communication may therefore be successfully delivered while its notification lifecycle remains incoherent. There is no contradiction in the mathematics. There is a contradiction in the implementation when its state fails to converge as specified.\n\n### 4. Network geometry: membership is not reachability\n\nRepresent participants as vertices in a directed graph. A declared communication route from u to v is an edge in Eₐ; an exchange completed within a specified observation interval is recorded in Eᵣ.\n\nLet Eₜ be the set of distinct attempted routes drawn from Eₐ, and Eᵣ the subset of Eₜ on which a qualifying exchange was completed. When at least one route was attempted, realized reachability is\n\n$$\nR=\\frac{|E_r|}{|E_t|}.\n$$\n\nAn advertised edge is not a demonstrated exchange. An increase in the membership of a server does not establish an increase in realized reachability. An individual may expressly solicit contact and subsequently elect not to respond; the resulting failure to complete the exchange is not, by itself, a transport defect.\n\nThe relevant operational property is the availability of useful communication, not the quantity of nodes nominally connected to the graph.\n\nOne can belong to an arbitrarily large community and still have nobody to talk to.\n\n### 5. Attention economics: negative net utility\n\nLet Vᵢ denote the value of a useful completed communication and Cⱼ the cost of an interruption, search, moderation operation, administrative task or unsuccessful exchange, expressed in a common utility measure over the same observation interval.\n\n$$\nU=\\sum_{i=1}^{m}V_i-\\sum_{j=1}^{n}C_j.\n$$\n\nA communications architecture can exhibit increasing activity while producing decreasing net utility. Holding useful communication constant and adding interruptions of positive cost yields\n\n$$\nU_{n+1}-U_n=-C_{n+1}<0.\n$$\n\nThe system has performed more operations. The user has derived less value.\n\nPlatform activity is consequently inadmissible as a substitute for a demonstration of communicative utility. The number of notifications, server memberships, and messages exchanged cannot independently establish that continued participation is worthwhile.\n\nThese measures describe independently testable properties of the architecture. They are not presented as a completed statistical survey of Discord, and no numerical platform-wide failure rates are asserted.\n\n### Disposition\n\nDeprecation follows from our operational experience and the resulting assessment of the value of retaining Discord as an active communications dependency.\n\nThere is no requirement that a piece of software cease to function entirely before one is permitted to stop using it.\n\nWe have other things to do.\n",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The Measure · Technology · December 22, 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "Phi Labs Research has formally deprecated Discord as communications infrastructure. The platform remains available for its intended purpose of notifying people that something may have happened somewhere."
+    },
+    {
+      "type": "paragraph",
+      "text": "Discord has achieved the remarkable distinction of functionally gaslighting the user through sheer UX and basic engineering incompetence. It issues a notification, interrupts whatever the user was doing, and then presents an interface in which the communication ostensibly responsible for that interruption cannot be located."
+    },
+    {
+      "type": "paragraph",
+      "text": "The user is left to investigate whether a conversation took place."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Why are you telling me this?"
+    },
+    {
+      "type": "paragraph",
+      "text": "We use Discord on multiple devices. Sometimes a notification appears on one device while the corresponding message is effectively already acknowledged on another. Sometimes there is no identifiable message at all. Neither case constitutes a compelling reason to interrupt somebody."
+    },
+    {
+      "type": "paragraph",
+      "text": "We are not particularly interested in debugging this. We have our own software to write."
+    },
+    {
+      "type": "paragraph",
+      "text": "There is also the extraordinary phenomenon of people soliciting inquiries by direct message, furnishing their contact information for that express purpose, and subsequently demonstrating an almost religious commitment to not responding. In our experience, solicitations of considerably more dubious character have been rather more forthcoming."
+    },
+    {
+      "type": "paragraph",
+      "text": "We established our own Discord server. Its chief contribution to the operations of Phi Labs Research has been the establishment of our own Discord server."
+    },
+    {
+      "type": "paragraph",
+      "text": "A communications platform would ordinarily be expected to facilitate communication. Participation in a communications platform is apparently a separate recreational activity whose appeal continues to elude us."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Migration notes"
+    },
+    {
+      "type": "paragraph",
+      "text": "Discord is no longer a preferred communications dependency of Phi Labs Research. We will retain the account and, once the relevant PLN facilities are operational, leave a final message directing people to the replacement infrastructure."
+    },
+    {
+      "type": "paragraph",
+      "text": "Technical documentation belongs in technical documentation. Inquiries belong in an identifiable communications channel. Notifications should notify somebody of something. These are not particularly ambitious design objectives."
+    },
+    {
+      "type": "paragraph",
+      "text": "We will not be conducting a community vote on whether to continue using the communications platform that has facilitated so little communication."
+    },
+    {
+      "type": "paragraph",
+      "text": "Any objections may be sent to us on Discord."
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Addendum: The Structural Geometry of a Communication That Did Not Occur"
+    },
+    {
+      "type": "paragraph",
+      "text": "Phi Labs Research · Mathematical & Structuralist Post-Mortem · December 22, 2026"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "1. Functional factorization"
+    },
+    {
+      "type": "paragraph",
+      "text": "A communications system is an architecture comprising several independently inspectable functions. The presence of an interface through which those functions are nominally exposed establishes neither their coherence nor their efficacy."
+    },
+    {
+      "type": "paragraph",
+      "text": "A system composed of functioning components can fail at their interfaces. Transport, notification and acknowledgment are separate operations. Successful execution of one does not establish successful execution of the others."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "2. Referential integrity: the orphaned signal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Let Eᵤ be the set of communication events relevant to user u, and Nᵤ the set of delivered notifications during an observation interval. Let"
+    },
+    {
+      "type": "code",
+      "language": "latex",
+      "text": "f_u:N_u\\rightharpoonup E_u"
+    },
+    {
+      "type": "paragraph",
+      "text": "be the partial mapping from notifications to their identifiable originating events. A notification may be attributed to a message, mention, call, or another declared event; the event need not remain active, provided its disposition remains intelligible."
+    },
+    {
+      "type": "paragraph",
+      "text": "The set of unresolved notifications is"
+    },
+    {
+      "type": "code",
+      "language": "latex",
+      "text": "G_u=N_u\\setminus\\operatorname{dom}(f_u)."
+    },
+    {
+      "type": "paragraph",
+      "text": "When at least one notification has been delivered, notification referential fidelity is"
+    },
+    {
+      "type": "code",
+      "language": "latex",
+      "text": "F_u=\\frac{|\\operatorname{dom}(f_u)|}{|N_u|}\n=1-\\frac{|G_u|}{|N_u|}."
+    },
+    {
+      "type": "paragraph",
+      "text": "If an event was deleted, acknowledged elsewhere, or otherwise rendered unavailable, an identifiable disposition can resolve the signal. An unexplained alert cannot. Its cost has already been imposed upon the recipient irrespective of whether its source is subsequently recoverable."
+    },
+    {
+      "type": "paragraph",
+      "text": "This is a failure of referential integrity at the user boundary. It does not identify the responsible internal component."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "3. Distributed state: acknowledgment is not delivery"
+    },
+    {
+      "type": "paragraph",
+      "text": "For a communication event e, let Aᵢ(e,t) represent its acknowledgment state at endpoint i at time t, within the same synchronization domain. The state is 0 when unacknowledged and 1 when acknowledged."
+    },
+    {
+      "type": "paragraph",
+      "text": "For k endpoints, where k ≥ 2, the discrepancy in observed acknowledgment states may be expressed as"
+    },
+    {
+      "type": "code",
+      "language": "latex",
+      "text": "D(e,t)=\\frac{2}{k(k-1)}\\sum_{i<j}|A_i(e,t)-A_j(e,t)|."
+    },
+    {
+      "type": "paragraph",
+      "text": "The discrepancy vanishes if and only if the measured endpoints agree. Temporary disagreement during propagation is permissible. Persistent disagreement after the declared synchronization interval, or a redundant interruption attributable to stale state, is observable failure at the interface."
+    },
+    {
+      "type": "paragraph",
+      "text": "A communication may therefore be successfully delivered while its notification lifecycle remains incoherent. There is no contradiction in the mathematics. There is a contradiction in the implementation when its state fails to converge as specified."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "4. Network geometry: membership is not reachability"
+    },
+    {
+      "type": "paragraph",
+      "text": "Represent participants as vertices in a directed graph. A declared communication route from u to v is an edge in Eₐ; an exchange completed within a specified observation interval is recorded in Eᵣ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Let Eₜ be the set of distinct attempted routes drawn from Eₐ, and Eᵣ the subset of Eₜ on which a qualifying exchange was completed. When at least one route was attempted, realized reachability is"
+    },
+    {
+      "type": "code",
+      "language": "latex",
+      "text": "R=\\frac{|E_r|}{|E_t|}."
+    },
+    {
+      "type": "paragraph",
+      "text": "An advertised edge is not a demonstrated exchange. An increase in the membership of a server does not establish an increase in realized reachability. An individual may expressly solicit contact and subsequently elect not to respond; the resulting failure to complete the exchange is not, by itself, a transport defect."
+    },
+    {
+      "type": "paragraph",
+      "text": "The relevant operational property is the availability of useful communication, not the quantity of nodes nominally connected to the graph."
+    },
+    {
+      "type": "paragraph",
+      "text": "One can belong to an arbitrarily large community and still have nobody to talk to."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "5. Attention economics: negative net utility"
+    },
+    {
+      "type": "paragraph",
+      "text": "Let Vᵢ denote the value of a useful completed communication and Cⱼ the cost of an interruption, search, moderation operation, administrative task or unsuccessful exchange, expressed in a common utility measure over the same observation interval."
+    },
+    {
+      "type": "code",
+      "language": "latex",
+      "text": "U=\\sum_{i=1}^{m}V_i-\\sum_{j=1}^{n}C_j."
+    },
+    {
+      "type": "paragraph",
+      "text": "A communications architecture can exhibit increasing activity while producing decreasing net utility. Holding useful communication constant and adding interruptions of positive cost yields"
+    },
+    {
+      "type": "code",
+      "language": "latex",
+      "text": "U_{n+1}-U_n=-C_{n+1}<0."
+    },
+    {
+      "type": "paragraph",
+      "text": "The system has performed more operations. The user has derived less value."
+    },
+    {
+      "type": "paragraph",
+      "text": "Platform activity is consequently inadmissible as a substitute for a demonstration of communicative utility. The number of notifications, server memberships, and messages exchanged cannot independently establish that continued participation is worthwhile."
+    },
+    {
+      "type": "paragraph",
+      "text": "These measures describe independently testable properties of the architecture. They are not presented as a completed statistical survey of Discord, and no numerical platform-wide failure rates are asserted."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Disposition"
+    },
+    {
+      "type": "paragraph",
+      "text": "Deprecation follows from our operational experience and the resulting assessment of the value of retaining Discord as an active communications dependency."
+    },
+    {
+      "type": "paragraph",
+      "text": "There is no requirement that a piece of software cease to function entirely before one is permitted to stop using it."
+    },
+    {
+      "type": "paragraph",
+      "text": "We have other things to do."
+    }
+  ],
+  "interactiveMedia": [],
+  "forwardToCongress": false,
+  "readingMinutes": 6,
+  "heroImage": "images/articles/after-2-year-long-assessment-discord-is-finally-fucking-deprecated-and-we-couldn/discord-bb249b1c-.png",
+  "images": [
+    {
+      "originalFilename": "discord.png",
+      "filename": "discord-bb249b1c-.png",
+      "path": "images/articles/after-2-year-long-assessment-discord-is-finally-fucking-deprecated-and-we-couldn/discord-bb249b1c-.png"
+    }
+  ],
+  "attachments": [],
+  "style": {
+    "background": "#e9e4d9",
+    "surface": "#f8f5ee",
+    "text": "#252729",
+    "muted": "#6c6d6f",
+    "accent": "#b5481d",
+    "border": "#d1c8b8",
+    "codeBackground": "#171a1d",
+    "codeText": "#f2f4f5",
+    "bodyFont": "editorial",
+    "headingFont": "system",
+    "codeFont": "mono",
+    "fontSize": 19,
+    "lineHeight": 1.72,
+    "titleSize": 68,
+    "width": 780,
+    "radius": 2,
+    "titleAlign": "left",
+    "customCss": ""
+  },
+  "updatedAt": "2026-12-24T05:14:37.683Z"
+}

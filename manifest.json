@@ -1,8 +1,43 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-24T04:59:03.648Z",
+  "updatedAt": "2026-12-24T05:14:42.174Z",
   "items": [
+    {
+      "id": "after-2-year-long-assessment-discord-is-finally-fucking-deprecated-and-we-couldn",
+      "type": "article",
+      "title": "After 2-Year-Long Assessment, Discord Is Finally Fucking Deprecated, and We Couldn't Be More Pleased",
+      "subtitle": "Phi Labs Research has formally deprecated Discord as communications infrastructure. The platform remains available for its intended purpose of notifying people that something may have happened somewhere.",
+      "summary": "Phi Labs Research has formally deprecated Discord as communications infrastructure. The platform remains available for its intended purpose of notifying people that something may have happened somewhere.",
+      "section": "humanities",
+      "sections": [
+        "humanities"
+      ],
+      "tags": [
+        "communications",
+        "community",
+        "platforms",
+        "failed",
+        "deprecated"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-23",
+      "date": "2026-12-23",
+      "updatedAt": "2026-12-24T05:14:37.683Z",
+      "readingMinutes": 6,
+      "classification": "explainer",
+      "forwardToCongress": false,
+      "hasInteractiveMedia": false,
+      "content": "articles/after-2-year-long-assessment-discord-is-finally-fucking-deprecated-and-we-couldn.json",
+      "url": "#/article/after-2-year-long-assessment-discord-is-finally-fucking-deprecated-and-we-couldn",
+      "pdf": "",
+      "attachments": [],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/after-2-year-long-assessment-discord-is-finally-fucking-deprecated-and-we-couldn/discord-bb249b1c-.png"
+      }
+    },
     {
       "id": "twitter-x-is-hereby-formally-deprecated-pending-fact-based-statistical-evidence-",
       "type": "article",

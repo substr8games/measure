@@ -6,7 +6,7 @@
   <description>All published articles, including editorials, satire, Breaking, Play, and Special Reports.</description>
   <language>en-us</language>
   <atom:link href="https://measure.philabsresearch.io/feed.xml" rel="self" type="application/rss+xml" />
-  <lastBuildDate>Thu, 24 Dec 2026 04:59:04 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 05:14:42 GMT</lastBuildDate>
   <item>
     <title>Twitter/X Is Hereby Formally Deprecated Pending Fact-Based Statistical Evidence That It Has Ever Been Functional</title>
     <link>https://measure.philabsresearch.io/read/twitter-x-is-hereby-formally-deprecated-pending-fact-based-statistical-evidence-/</link>
@@ -17,6 +17,15 @@
     <category>technology</category>
     <category>public-discourse</category>
     <media:content url="https://measure.philabsresearch.io/images/articles/twitter-x-is-hereby-formally-deprecated-pending-fact-based-statistical-evidence-/twitterx-bca2e39a-.png" medium="image" />
+  </item>
+  <item>
+    <title>After 2-Year-Long Assessment, Discord Is Finally Fucking Deprecated, and We Couldn&#39;t Be More Pleased</title>
+    <link>https://measure.philabsresearch.io/read/after-2-year-long-assessment-discord-is-finally-fucking-deprecated-and-we-couldn/</link>
+    <guid isPermaLink="true">https://measure.philabsresearch.io/read/after-2-year-long-assessment-discord-is-finally-fucking-deprecated-and-we-couldn/</guid>
+    <description>Phi Labs Research has formally deprecated Discord as communications infrastructure. The platform remains available for its intended purpose of notifying people that something may have happened somewhere.</description>
+    <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+    <category>humanities</category>
+    <media:content url="https://measure.philabsresearch.io/images/articles/after-2-year-long-assessment-discord-is-finally-fucking-deprecated-and-we-couldn/discord-bb249b1c-.png" medium="image" />
   </item>
   <item>
     <title>The Description Economy: A Late-Stage Capitalist Race to the Bottom</title>
