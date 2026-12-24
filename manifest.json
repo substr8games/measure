@@ -1,8 +1,45 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-22T02:04:29.091Z",
+  "updatedAt": "2026-12-24T04:59:03.648Z",
   "items": [
+    {
+      "id": "twitter-x-is-hereby-formally-deprecated-pending-fact-based-statistical-evidence-",
+      "type": "article",
+      "title": "Twitter/X Is Hereby Formally Deprecated Pending Fact-Based Statistical Evidence That It Has Ever Been Functional",
+      "subtitle": "An institutional assessment by Phi Labs Research",
+      "summary": "Ordinarily, the process of evaluating a dysfunctional institution begins with identifying its intended function, establishing the criteria by which its performance should be measured, and determining the extent to which it has failed to satisfy those criteria. Twitter/X presents an unusual complication: we are not entirely certain what function the platform is attempting to perform.",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "technology",
+        "public-discourse"
+      ],
+      "tags": [
+        "consumerism",
+        "society",
+        "inequality",
+        "competency",
+        "credentials"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-23",
+      "date": "2026-12-23",
+      "updatedAt": "2026-12-24T04:59:00.085Z",
+      "readingMinutes": 8,
+      "classification": "explainer",
+      "forwardToCongress": false,
+      "hasInteractiveMedia": false,
+      "content": "articles/twitter-x-is-hereby-formally-deprecated-pending-fact-based-statistical-evidence-.json",
+      "url": "#/article/twitter-x-is-hereby-formally-deprecated-pending-fact-based-statistical-evidence-",
+      "pdf": "",
+      "attachments": [],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/twitter-x-is-hereby-formally-deprecated-pending-fact-based-statistical-evidence-/twitterx-bca2e39a-.png"
+      }
+    },
     {
       "id": "the-description-economy-a-late-stage-capitalist-race-to-the-bottom",
       "type": "article",
