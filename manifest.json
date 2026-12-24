@@ -1,8 +1,44 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-24T05:14:42.174Z",
+  "updatedAt": "2026-12-24T06:00:00.171Z",
   "items": [
+    {
+      "id": "the-architecture-of-attraction",
+      "type": "article",
+      "title": "The Architecture of Attraction",
+      "subtitle": "Value systems, autonomy, chemistry, and the geometry of mutual enjoyment",
+      "summary": "Attraction is often discussed as a matter of preference: a collection of physical characteristics, aesthetic conventions, behaviors, and circumstances that an individual happens to find appealing. This is a useful description of its surface, but it does little to explain its development, persistence, or intensity.",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "public-discourse"
+      ],
+      "tags": [
+        "attraction",
+        "value",
+        "cinematography",
+        "performance",
+        "recording"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-24",
+      "date": "2026-12-24",
+      "updatedAt": "2026-12-24T05:59:56.913Z",
+      "readingMinutes": 10,
+      "classification": "explainer",
+      "forwardToCongress": false,
+      "hasInteractiveMedia": false,
+      "content": "articles/the-architecture-of-attraction.json",
+      "url": "#/article/the-architecture-of-attraction",
+      "pdf": "",
+      "attachments": [],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/the-architecture-of-attraction/attraction-f4141b31-.png"
+      }
+    },
     {
       "id": "after-2-year-long-assessment-discord-is-finally-fucking-deprecated-and-we-couldn",
       "type": "article",
