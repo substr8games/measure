@@ -1,8 +1,47 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-25T18:52:30.658Z",
+  "updatedAt": "2026-12-25T22:17:23.660Z",
   "items": [
+    {
+      "schema": "phi-labs.media.v1",
+      "id": "best-friend-level-christmas-response-901f47d2",
+      "type": "media",
+      "mediaType": "image",
+      "mediaKind": "funny",
+      "title": "BEST FRIEND LEVEL CHRISTMAS RESPONSE",
+      "summary": "We appreciate it! We'll let you know when further communication somehow becomes necessary or beneficial in any way!",
+      "blurb": "We appreciate it! We'll let you know when further communication somehow becomes necessary or beneficial in any way!",
+      "advertiser": "",
+      "galleryId": "",
+      "viewerImage": "",
+      "viewerCaption": "",
+      "tags": [
+        "absolute",
+        "fucking",
+        "asshole",
+        "moron",
+        "level",
+        "comprehension"
+      ],
+      "section": "curiosities",
+      "sections": [
+        "curiosities"
+      ],
+      "date": "2026-12-25",
+      "published": "2026-12-25",
+      "url": "images/media/best-friend-level-christmas-response-901f47d2-388464530441b42f.png",
+      "image": "images/media/best-friend-level-christmas-response-901f47d2-388464530441b42f.png",
+      "pdf": "",
+      "file": "images/media/best-friend-level-christmas-response-901f47d2-388464530441b42f.png",
+      "originalFilename": "dear-cheve-final.png",
+      "mimeType": "image/png",
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/media/best-friend-level-christmas-response-901f47d2-388464530441b42f.png"
+      },
+      "updatedAt": "2026-12-25T22:17:21.069Z"
+    },
     {
       "id": "loop-closed-hallmark-corporation-is-formally-deprecated",
       "type": "article",
