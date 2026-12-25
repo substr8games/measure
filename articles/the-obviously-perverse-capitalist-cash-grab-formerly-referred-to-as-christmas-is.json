@@ -1,0 +1,284 @@
+{
+  "schema": "phi-labs.article.v1",
+  "id": "the-obviously-perverse-capitalist-cash-grab-formerly-referred-to-as-christmas-is",
+  "type": "article",
+  "title": "The Obviously Perverse, Capitalist Cash Grab Formerly Referred to as Christmas is Absolutely, 100% Deprecated",
+  "profileId": "article",
+  "subtitle": "An official deprecation notice from Phi Labs Research",
+  "doi": "",
+  "summary": "We regret to inform absolutely no one that Christmas has been deprecated. This decision was reached after a lengthy evaluation of whether there exists any actual requirement for a designated day on which to express affection for people we already care about, buy them things they may or may not want, participate in activities they may or may not enjoy, and periodically explain ourselves to anyone who appears to think our participation constitutes a measure of our character.",
+  "author": "Phi Labs Staff",
+  "date": "2026-12-25",
+  "published": "2026-12-25",
+  "section": "humanities",
+  "sections": [
+    "humanities",
+    "public-discourse"
+  ],
+  "tags": [
+    "consumerism",
+    "society",
+    "inequality",
+    "capitalism",
+    "economy"
+  ],
+  "showToc": true,
+  "classification": "explainer",
+  "markdown": "![santa2](images/articles/the-obviously-perverse-capitalist-cash-grab-formerly-referred-to-as-christmas-is/santa2-e9e9545c-.png)\n\nDecember 25, 2026\n\nWe regret to inform absolutely no one that Christmas has been deprecated.\n\nThis decision was reached after a lengthy evaluation of whether there exists any actual requirement for a designated day on which to express affection for people we already care about, buy them things they may or may not want, participate in activities they may or may not enjoy, and periodically explain ourselves to anyone who appears to think our participation constitutes a measure of our character.\n\nThere is no such requirement.\n\nWe have therefore elected to retain the useful functionality and remove the entire abstraction.\n\n## The day\n\nDecember 25 will continue to exist. We have identified no particular reason to alter the calendar on account of the deprecation of Christmas.\n\nYou are entitled to enjoy the day. So are the people you know. If you would like to spend it with them, we have identified no reason for you not to. If you would like to bake something, play video games, get drunk, read a book, do absolutely nothing, or have an economic debate over the real value of corn syrup and modified corn starch, those affordances remain available.\n\nIf you are enjoying a day off work, endeavor to understand that this is itself a perfectly satisfactory explanation of what is happening.\n\n## The gift\n\nA gift is something you give to another person because you have identified an opportunity to produce value for that person and you want to do it.\n\nThis can happen on any day of the year.\n\nThe system becomes remarkably inefficient when the occasion for giving the gift precedes the identification of anything worth giving. It gets worse when a person is expected to recognize that a gift is required without knowing what the intended recipient actually wants. It gets even worse when people whose needs are already being met are encouraged to incur expenses they cannot comfortably afford in order to satisfy the apparent requirements of the occasion.\n\nWe have no objections to buying someone a thing they like. We have no objections to making something for someone. We have no objections to the economic activity required to produce and distribute things that people actually want.\n\nWe object to perceived value being substituted for actual value, and to the manufacturing of a requirement for transactions where no such requirement previously existed.\n\nThere is an important difference between someone who sells you something useful and someone who has figured out how to make you feel like a piece of shit for not buying it.\n\n## The affection\n\nAffection does not require a particular date, vocabulary, expenditure, aesthetic, theological affiliation, or commercially produced folded piece of cardboard.\n\nIf a person thinks of you spontaneously and decides to tell you that they care about you, that communication contains everything necessary for the delivery of the message.\n\nEarlier today, an anonymous contributor communicated the following to their mother:\n\n> happy capitalist cash grab or whatever you call it <3\n\nShe responded:\n\n> Back atcha kid. 💗\n\nNo difficulties were encountered. Neither participant was required to establish agreement regarding the history, theological significance, economic architecture, or proper spelling of the name of the occasion. The intended communication was successfully delivered in both directions.\n\nA separate implementation was tested with the father:\n\n> have an excellent day without regard for what you call it or the fact that neither of us particularly cares about it\n\nThe response:\n\n> It's just a day off work\n\nThe contributor, having identified a minor difference in their respective attitudes toward the occasion, replied:\n\n> I hate it significantly more but not enough to talk about it\n\nThe test was considered complete.\n\nThe results were subsequently relayed to the contributor's mother.\n\n## The replacement\n\n| Function | Replacement implementation |\n|---|---|\n| Wish someone well | Wish them well. |\n| Spend time with someone | Spend time with them. |\n| Give someone a gift | Identify something they would like and give it to them. |\n| Express affection | Express affection. |\n| Enjoy a day off | Enjoy a day off. |\n| Eat something you like | Eat something you like. |\n| Participate in a religious observance | Participate because you choose to. |\n| Buy something useful | Buy something useful when it is useful to do so. |\n| Buy something because the date requires it | Requirement removed. |\n| Determine whether someone cares about you by how much they spend | Function removed. |\n| Determine whether someone cares about you by whether they call a day by its prescribed name | Function removed. |\n| Pretend to enjoy something because everyone else is pretending to enjoy it | Function removed. |\n\nAll valuable functionality has been retained.\n\nNo annual license renewal is necessary.\n\n## Compatibility\n\nIf you enjoy the religious observance, the food, the decorations, the music, the company, the gift giving, or the experience of deliberately making a day different from other days, continue to enjoy them.\n\nWe are not interested in replacing an obligation to enjoy Christmas with an obligation to hate it.\n\nIf a tradition produces value for the people participating in it, it does not require our approval. If it produces no value for someone, its status as a tradition does not confer any obligation on that person to participate.\n\nThe issue is the architecture of the requirement, not the fact that someone can obtain value from the experience.\n\nIncidentally, we have no plans to discontinue affection upon discovering that the affection in question was previously conveyed under an obsolete protocol.\n\n## Final status\n\n**Christmas: deprecated.**\n\n**December 25: operational.**\n\n**Gifts: operational.**\n\n**Affection: operational.**\n\n**Family: interoperability verified.**\n\n**Capitalist cash grabs: still regrettably operational.**\n\nHave an excellent day, without regard for what you call it.\n\n— Phi Labs Research\n\n![elves](images/articles/the-obviously-perverse-capitalist-cash-grab-formerly-referred-to-as-christmas-is/elves-2106edd8-.png)",
+  "blocks": [
+    {
+      "type": "image",
+      "alt": "santa2",
+      "src": "images/articles/the-obviously-perverse-capitalist-cash-grab-formerly-referred-to-as-christmas-is/santa2-e9e9545c-.png"
+    },
+    {
+      "type": "paragraph",
+      "text": "December 25, 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "We regret to inform absolutely no one that Christmas has been deprecated."
+    },
+    {
+      "type": "paragraph",
+      "text": "This decision was reached after a lengthy evaluation of whether there exists any actual requirement for a designated day on which to express affection for people we already care about, buy them things they may or may not want, participate in activities they may or may not enjoy, and periodically explain ourselves to anyone who appears to think our participation constitutes a measure of our character."
+    },
+    {
+      "type": "paragraph",
+      "text": "There is no such requirement."
+    },
+    {
+      "type": "paragraph",
+      "text": "We have therefore elected to retain the useful functionality and remove the entire abstraction."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The day"
+    },
+    {
+      "type": "paragraph",
+      "text": "December 25 will continue to exist. We have identified no particular reason to alter the calendar on account of the deprecation of Christmas."
+    },
+    {
+      "type": "paragraph",
+      "text": "You are entitled to enjoy the day. So are the people you know. If you would like to spend it with them, we have identified no reason for you not to. If you would like to bake something, play video games, get drunk, read a book, do absolutely nothing, or have an economic debate over the real value of corn syrup and modified corn starch, those affordances remain available."
+    },
+    {
+      "type": "paragraph",
+      "text": "If you are enjoying a day off work, endeavor to understand that this is itself a perfectly satisfactory explanation of what is happening."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The gift"
+    },
+    {
+      "type": "paragraph",
+      "text": "A gift is something you give to another person because you have identified an opportunity to produce value for that person and you want to do it."
+    },
+    {
+      "type": "paragraph",
+      "text": "This can happen on any day of the year."
+    },
+    {
+      "type": "paragraph",
+      "text": "The system becomes remarkably inefficient when the occasion for giving the gift precedes the identification of anything worth giving. It gets worse when a person is expected to recognize that a gift is required without knowing what the intended recipient actually wants. It gets even worse when people whose needs are already being met are encouraged to incur expenses they cannot comfortably afford in order to satisfy the apparent requirements of the occasion."
+    },
+    {
+      "type": "paragraph",
+      "text": "We have no objections to buying someone a thing they like. We have no objections to making something for someone. We have no objections to the economic activity required to produce and distribute things that people actually want."
+    },
+    {
+      "type": "paragraph",
+      "text": "We object to perceived value being substituted for actual value, and to the manufacturing of a requirement for transactions where no such requirement previously existed."
+    },
+    {
+      "type": "paragraph",
+      "text": "There is an important difference between someone who sells you something useful and someone who has figured out how to make you feel like a piece of shit for not buying it."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The affection"
+    },
+    {
+      "type": "paragraph",
+      "text": "Affection does not require a particular date, vocabulary, expenditure, aesthetic, theological affiliation, or commercially produced folded piece of cardboard."
+    },
+    {
+      "type": "paragraph",
+      "text": "If a person thinks of you spontaneously and decides to tell you that they care about you, that communication contains everything necessary for the delivery of the message."
+    },
+    {
+      "type": "paragraph",
+      "text": "Earlier today, an anonymous contributor communicated the following to their mother:"
+    },
+    {
+      "type": "quote",
+      "text": "happy capitalist cash grab or whatever you call it <3"
+    },
+    {
+      "type": "paragraph",
+      "text": "She responded:"
+    },
+    {
+      "type": "quote",
+      "text": "Back atcha kid. 💗"
+    },
+    {
+      "type": "paragraph",
+      "text": "No difficulties were encountered. Neither participant was required to establish agreement regarding the history, theological significance, economic architecture, or proper spelling of the name of the occasion. The intended communication was successfully delivered in both directions."
+    },
+    {
+      "type": "paragraph",
+      "text": "A separate implementation was tested with the father:"
+    },
+    {
+      "type": "quote",
+      "text": "have an excellent day without regard for what you call it or the fact that neither of us particularly cares about it"
+    },
+    {
+      "type": "paragraph",
+      "text": "The response:"
+    },
+    {
+      "type": "quote",
+      "text": "It's just a day off work"
+    },
+    {
+      "type": "paragraph",
+      "text": "The contributor, having identified a minor difference in their respective attitudes toward the occasion, replied:"
+    },
+    {
+      "type": "quote",
+      "text": "I hate it significantly more but not enough to talk about it"
+    },
+    {
+      "type": "paragraph",
+      "text": "The test was considered complete."
+    },
+    {
+      "type": "paragraph",
+      "text": "The results were subsequently relayed to the contributor's mother."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The replacement"
+    },
+    {
+      "type": "paragraph",
+      "text": "All valuable functionality has been retained."
+    },
+    {
+      "type": "paragraph",
+      "text": "No annual license renewal is necessary."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Compatibility"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you enjoy the religious observance, the food, the decorations, the music, the company, the gift giving, or the experience of deliberately making a day different from other days, continue to enjoy them."
+    },
+    {
+      "type": "paragraph",
+      "text": "We are not interested in replacing an obligation to enjoy Christmas with an obligation to hate it."
+    },
+    {
+      "type": "paragraph",
+      "text": "If a tradition produces value for the people participating in it, it does not require our approval. If it produces no value for someone, its status as a tradition does not confer any obligation on that person to participate."
+    },
+    {
+      "type": "paragraph",
+      "text": "The issue is the architecture of the requirement, not the fact that someone can obtain value from the experience."
+    },
+    {
+      "type": "paragraph",
+      "text": "Incidentally, we have no plans to discontinue affection upon discovering that the affection in question was previously conveyed under an obsolete protocol."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Final status"
+    },
+    {
+      "type": "paragraph",
+      "text": "Christmas: deprecated."
+    },
+    {
+      "type": "paragraph",
+      "text": "December 25: operational."
+    },
+    {
+      "type": "paragraph",
+      "text": "Gifts: operational."
+    },
+    {
+      "type": "paragraph",
+      "text": "Affection: operational."
+    },
+    {
+      "type": "paragraph",
+      "text": "Family: interoperability verified."
+    },
+    {
+      "type": "paragraph",
+      "text": "Capitalist cash grabs: still regrettably operational."
+    },
+    {
+      "type": "paragraph",
+      "text": "Have an excellent day, without regard for what you call it."
+    },
+    {
+      "type": "paragraph",
+      "text": "— Phi Labs Research"
+    },
+    {
+      "type": "image",
+      "alt": "elves",
+      "src": "images/articles/the-obviously-perverse-capitalist-cash-grab-formerly-referred-to-as-christmas-is/elves-2106edd8-.png"
+    }
+  ],
+  "interactiveMedia": [],
+  "forwardToCongress": false,
+  "readingMinutes": 5,
+  "heroImage": "images/articles/the-obviously-perverse-capitalist-cash-grab-formerly-referred-to-as-christmas-is/santa2-e9e9545c-.png",
+  "images": [
+    {
+      "originalFilename": "elves.png",
+      "filename": "elves-2106edd8-.png",
+      "path": "images/articles/the-obviously-perverse-capitalist-cash-grab-formerly-referred-to-as-christmas-is/elves-2106edd8-.png"
+    },
+    {
+      "originalFilename": "santa2.png",
+      "filename": "santa2-e9e9545c-.png",
+      "path": "images/articles/the-obviously-perverse-capitalist-cash-grab-formerly-referred-to-as-christmas-is/santa2-e9e9545c-.png"
+    }
+  ],
+  "attachments": [],
+  "style": {
+    "background": "#e9e4d9",
+    "surface": "#f8f5ee",
+    "text": "#252729",
+    "muted": "#6c6d6f",
+    "accent": "#b5481d",
+    "border": "#d1c8b8",
+    "codeBackground": "#171a1d",
+    "codeText": "#f2f4f5",
+    "bodyFont": "editorial",
+    "headingFont": "system",
+    "codeFont": "mono",
+    "fontSize": 19,
+    "lineHeight": 1.72,
+    "titleSize": 68,
+    "width": 780,
+    "radius": 2,
+    "titleAlign": "left",
+    "customCss": ""
+  },
+  "updatedAt": "2026-12-25T18:24:25.596Z"
+}

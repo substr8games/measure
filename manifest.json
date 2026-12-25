@@ -1,8 +1,44 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-24T19:26:30.088Z",
+  "updatedAt": "2026-12-25T18:24:29.999Z",
   "items": [
+    {
+      "id": "the-obviously-perverse-capitalist-cash-grab-formerly-referred-to-as-christmas-is",
+      "type": "article",
+      "title": "The Obviously Perverse, Capitalist Cash Grab Formerly Referred to as Christmas is Absolutely, 100% Deprecated",
+      "subtitle": "An official deprecation notice from Phi Labs Research",
+      "summary": "We regret to inform absolutely no one that Christmas has been deprecated. This decision was reached after a lengthy evaluation of whether there exists any actual requirement for a designated day on which to express affection for people we already care about, buy them things they may or may not want, participate in activities they may or may not enjoy, and periodically explain ourselves to anyone who appears to think our participation constitutes a measure of our character.",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "public-discourse"
+      ],
+      "tags": [
+        "consumerism",
+        "society",
+        "inequality",
+        "capitalism",
+        "economy"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-25",
+      "date": "2026-12-25",
+      "updatedAt": "2026-12-25T18:24:25.596Z",
+      "readingMinutes": 5,
+      "classification": "explainer",
+      "forwardToCongress": false,
+      "hasInteractiveMedia": false,
+      "content": "articles/the-obviously-perverse-capitalist-cash-grab-formerly-referred-to-as-christmas-is.json",
+      "url": "#/article/the-obviously-perverse-capitalist-cash-grab-formerly-referred-to-as-christmas-is",
+      "pdf": "",
+      "attachments": [],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/the-obviously-perverse-capitalist-cash-grab-formerly-referred-to-as-christmas-is/santa2-e9e9545c-.png"
+      }
+    },
     {
       "schema": "phi-labs.media.v1",
       "id": "institutional-correspondence-164d5c9a",
