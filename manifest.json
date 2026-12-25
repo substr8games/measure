@@ -1,8 +1,43 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-25T18:24:29.999Z",
+  "updatedAt": "2026-12-25T18:52:30.658Z",
   "items": [
+    {
+      "id": "loop-closed-hallmark-corporation-is-formally-deprecated",
+      "type": "article",
+      "title": "Loop Closed; Hallmark Corporation Is Formally Deprecated",
+      "subtitle": "Despite, as with Twitter/X, not knowing exactly what its true purpose ever was.",
+      "summary": "Hallmark describes its purpose as fostering meaningful relationships and emotional connection. Its observable commercial activities, however, consist of manufacturing and selling standardized expressions of sentiment.",
+      "section": "humanities",
+      "sections": [
+        "humanities"
+      ],
+      "tags": [
+        "consumerism",
+        "society",
+        "economics",
+        "value",
+        "meaning"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-25",
+      "date": "2026-12-25",
+      "updatedAt": "2026-12-25T18:52:27.957Z",
+      "readingMinutes": 1,
+      "classification": "explainer",
+      "forwardToCongress": false,
+      "hasInteractiveMedia": false,
+      "content": "articles/loop-closed-hallmark-corporation-is-formally-deprecated.json",
+      "url": "#/article/loop-closed-hallmark-corporation-is-formally-deprecated",
+      "pdf": "",
+      "attachments": [],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/loop-closed-hallmark-corporation-is-formally-deprecated/hallmark-b61673c8-.png"
+      }
+    },
     {
       "id": "the-obviously-perverse-capitalist-cash-grab-formerly-referred-to-as-christmas-is",
       "type": "article",

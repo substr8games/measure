@@ -1,0 +1,83 @@
+{
+  "schema": "phi-labs.article.v1",
+  "id": "loop-closed-hallmark-corporation-is-formally-deprecated",
+  "type": "article",
+  "title": "Loop Closed; Hallmark Corporation Is Formally Deprecated",
+  "profileId": "article",
+  "subtitle": "Despite, as with Twitter/X, not knowing exactly what its true purpose ever was.",
+  "doi": "",
+  "summary": "Hallmark describes its purpose as fostering meaningful relationships and emotional connection. Its observable commercial activities, however, consist of manufacturing and selling standardized expressions of sentiment.",
+  "author": "Phi Labs Staff",
+  "date": "2026-12-25",
+  "published": "2026-12-25",
+  "section": "humanities",
+  "sections": [
+    "humanities"
+  ],
+  "tags": [
+    "consumerism",
+    "society",
+    "economics",
+    "value",
+    "meaning"
+  ],
+  "showToc": true,
+  "classification": "explainer",
+  "markdown": "Hallmark describes its purpose as fostering meaningful relationships and emotional connection. Its observable commercial activities, however, consist of manufacturing and selling standardized expressions of sentiment.\n\nThe structural question is whether Hallmark facilitates meaningful human interaction or merely commercializes its proxies.\n\nThe purchase of a greeting card is measurable. The sincerity of its sentiment is not. Hallmark receives revenue regardless.\n\nWith both Christmas and Hallmark formally deprecated, the loop associated with the worst part of the best time of the year is closed.\n\n![hallmark](images/articles/loop-closed-hallmark-corporation-is-formally-deprecated/hallmark-b61673c8-.png)",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Hallmark describes its purpose as fostering meaningful relationships and emotional connection. Its observable commercial activities, however, consist of manufacturing and selling standardized expressions of sentiment."
+    },
+    {
+      "type": "paragraph",
+      "text": "The structural question is whether Hallmark facilitates meaningful human interaction or merely commercializes its proxies."
+    },
+    {
+      "type": "paragraph",
+      "text": "The purchase of a greeting card is measurable. The sincerity of its sentiment is not. Hallmark receives revenue regardless."
+    },
+    {
+      "type": "paragraph",
+      "text": "With both Christmas and Hallmark formally deprecated, the loop associated with the worst part of the best time of the year is closed."
+    },
+    {
+      "type": "image",
+      "alt": "hallmark",
+      "src": "images/articles/loop-closed-hallmark-corporation-is-formally-deprecated/hallmark-b61673c8-.png"
+    }
+  ],
+  "interactiveMedia": [],
+  "forwardToCongress": false,
+  "readingMinutes": 1,
+  "heroImage": "images/articles/loop-closed-hallmark-corporation-is-formally-deprecated/hallmark-b61673c8-.png",
+  "images": [
+    {
+      "originalFilename": "hallmark.png",
+      "filename": "hallmark-b61673c8-.png",
+      "path": "images/articles/loop-closed-hallmark-corporation-is-formally-deprecated/hallmark-b61673c8-.png"
+    }
+  ],
+  "attachments": [],
+  "style": {
+    "background": "#e9e4d9",
+    "surface": "#f8f5ee",
+    "text": "#252729",
+    "muted": "#6c6d6f",
+    "accent": "#b5481d",
+    "border": "#d1c8b8",
+    "codeBackground": "#171a1d",
+    "codeText": "#f2f4f5",
+    "bodyFont": "editorial",
+    "headingFont": "system",
+    "codeFont": "mono",
+    "fontSize": 19,
+    "lineHeight": 1.72,
+    "titleSize": 68,
+    "width": 780,
+    "radius": 2,
+    "titleAlign": "left",
+    "customCss": ""
+  },
+  "updatedAt": "2026-12-25T18:52:27.957Z"
+}
