@@ -1,8 +1,43 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-25T22:17:23.660Z",
+  "updatedAt": "2026-12-26T21:43:46.239Z",
   "items": [
+    {
+      "id": "why-merry-christmas-is-the-most-fucked-up-offensive-thing-you-can-say-to-someone",
+      "type": "article",
+      "title": "Why \"Merry Christmas\" is the Most Fucked Up, Offensive Thing You Can Say to Someone Who Doesn't Recognize or Celebrate Christmas",
+      "subtitle": "The real reason not to casually choose a common expression based on social convention to communicate with people you care about.",
+      "summary": "How should people communicate that they care about someone? Who has the right of way, the person that wants to communicate how they feel, or the person who is expected to understand and reply to that message? The answer is, it depends what the goal of sending the message is supposed to communicate, and the response the sender wants to receive from the recipient.",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "public-discourse"
+      ],
+      "tags": [
+        "empathy",
+        "society",
+        "literacy",
+        "competency",
+        "education"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-26",
+      "date": "2026-12-26",
+      "updatedAt": "2026-12-26T21:43:42.712Z",
+      "readingMinutes": 5,
+      "classification": "explainer",
+      "forwardToCongress": false,
+      "hasInteractiveMedia": false,
+      "content": "articles/why-merry-christmas-is-the-most-fucked-up-offensive-thing-you-can-say-to-someone.json",
+      "url": "#/article/why-merry-christmas-is-the-most-fucked-up-offensive-thing-you-can-say-to-someone",
+      "pdf": "",
+      "attachments": [],
+      "directory": {
+        "style": "text"
+      }
+    },
     {
       "schema": "phi-labs.media.v1",
       "id": "best-friend-level-christmas-response-901f47d2",
