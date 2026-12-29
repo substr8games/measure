@@ -1,7 +1,7 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-29T22:10:26.508Z",
+  "updatedAt": "2026-12-29T22:29:04.747Z",
   "items": [
     {
       "id": "how-fucked-is-the-current-government-and-what-should-anyone-even-do-about-it",
@@ -62,7 +62,7 @@
       "author": "Phi Labs Staff",
       "published": "2026-12-26",
       "date": "2026-12-26",
-      "updatedAt": "2026-12-26T21:43:42.712Z",
+      "updatedAt": "2026-12-29T22:29:02.508Z",
       "readingMinutes": 5,
       "classification": "explainer",
       "forwardToCongress": false,
@@ -72,7 +72,8 @@
       "pdf": "",
       "attachments": [],
       "directory": {
-        "style": "text"
+        "style": "thumbnail",
+        "image": "images/articles/why-merry-christmas-is-the-most-fucked-up-offensive-thing-you-can-say-to-someone/christmas-bin-16ad165b-.png"
       }
     },
     {

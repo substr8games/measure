@@ -140,7 +140,7 @@
   "interactiveMedia": [],
   "forwardToCongress": false,
   "readingMinutes": 5,
-  "heroImage": "",
+  "heroImage": "images/articles/why-merry-christmas-is-the-most-fucked-up-offensive-thing-you-can-say-to-someone/christmas-bin-16ad165b-.png",
   "images": [
     {
       "originalFilename": "christmas-bin.png",
@@ -174,5 +174,5 @@
     "titleAlign": "left",
     "customCss": ""
   },
-  "updatedAt": "2026-12-26T21:43:42.712Z"
+  "updatedAt": "2026-12-29T22:29:02.508Z"
 }
