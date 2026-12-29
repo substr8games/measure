@@ -1,8 +1,45 @@
 {
   "schema": "phi-labs.publication-manifest.v1",
   "version": 1,
-  "updatedAt": "2026-12-26T21:43:46.239Z",
+  "updatedAt": "2026-12-29T22:10:26.508Z",
   "items": [
+    {
+      "id": "how-fucked-is-the-current-government-and-what-should-anyone-even-do-about-it",
+      "type": "article",
+      "title": "How Fucked Is the Current Government, and What Should Anyone Even Do About It?",
+      "subtitle": "A buyer's guide to something nobody should have to shop for.",
+      "summary": "Before deciding whether or not we need a better government, it might be worth establishing whether we have ever actually seen the one we have operating correctly. How else would we know what it is that we wanted to replace?",
+      "section": "humanities",
+      "sections": [
+        "humanities",
+        "public-discourse"
+      ],
+      "tags": [
+        "governance",
+        "government",
+        "partisan",
+        "democrat",
+        "republican",
+        "corruption"
+      ],
+      "doi": "",
+      "author": "Phi Labs Staff",
+      "published": "2026-12-29",
+      "date": "2026-12-29",
+      "updatedAt": "2026-12-29T22:10:22.702Z",
+      "readingMinutes": 9,
+      "classification": "explainer",
+      "forwardToCongress": false,
+      "hasInteractiveMedia": false,
+      "content": "articles/how-fucked-is-the-current-government-and-what-should-anyone-even-do-about-it.json",
+      "url": "#/article/how-fucked-is-the-current-government-and-what-should-anyone-even-do-about-it",
+      "pdf": "",
+      "attachments": [],
+      "directory": {
+        "style": "thumbnail",
+        "image": "images/articles/how-fucked-is-the-current-government-and-what-should-anyone-even-do-about-it/the-illusion-of-choice-44694e0e-.png"
+      }
+    },
     {
       "id": "why-merry-christmas-is-the-most-fucked-up-offensive-thing-you-can-say-to-someone",
       "type": "article",
