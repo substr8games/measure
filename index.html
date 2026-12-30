@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="substr8/blog.css">
 <script src="substr8/destination.js"></script>
   <script src="interactive-media.js?v=green-interactive-01"></script>
+  <script src="resources/front-page.js?v=1"></script>
   <link rel="icon" type="image/png" href="images/logo.png">
   <style>
 :root {
@@ -2575,9 +2576,9 @@ function row(a) {
 function sectionTitle(title, count) {
   return `<div class="section-heading"><h2>${escapeHTML(title)}</h2><span class="heading-rule" aria-hidden="true"></span><span class="section-counter">${String(count).padStart(2,'0')}</span></div>`;
 }
-function edition() {
+function edition(dateLabel = 'OCTOBER 2026') {
   const p = content.publication;
-  return `<div class="edition-marker"><span>VOL ${escapeHTML(p.volume)} <strong>/</strong> NO ${escapeHTML(p.issue)}</span><span>${escapeHTML(p.edition)} <strong>·</strong> OCTOBER 2026</span></div>`;
+  return `<div class="edition-marker"><span>VOL ${escapeHTML(p.volume)} <strong>/</strong> NO ${escapeHTML(p.issue)}</span><span>${escapeHTML(p.edition)} <strong>·</strong> ${escapeHTML(dateLabel)}</span></div>`;
 }
 function specialCard(a) {
   const pdf = pdfLink(a);
@@ -2588,26 +2589,29 @@ function specialCard(a) {
     </div><div class="report-links"><a href="${articleUrl(a)}">Report details ${arrow}</a>${pdf ? `<a href="${escapeHTML(pdf)}" target="_blank" rel="noopener">Open PDF ${arrow}</a><a href="${escapeHTML(pdf)}" download>Download PDF ↓</a>` : ''}</div></div>`;
 }
 function frontPage() {
-  // Curiosities and Breaking never supply homepage hero
-  // or latest-article slots, including explicitly pinned items and cross-listed entries.
+  // The existing eligibility rule still governs the provisional recent pool.
+  // Explicit editorial selections are resolved independently of section and recency.
   const homeEligible = a => !articleSections(a).some(id => id === 'curiosities' || id === 'breaking' || id === 'play') && a.source !== 'oracle-wire';
   const eligible = allArticles().filter(homeEligible);
   const homeSpecialReports = eligible.filter(isSpecial);
-  const featured = eligible.find(a => a.id === content.publication.hero.articleId)
+  const selection = window.MeasureFrontPage?.select(allArticles(), eligible.filter(a => !isSpecial(a)));
+  const dateLabel = window.MeasureFrontPage?.editionDate();
+  const featured = selection?.featured || eligible.find(a => a.id === content.publication.hero.articleId)
     || eligible.find(a => a.type === 'article') || eligible.find(a => a.title);
-  if (!featured) return `${edition()}
+  if (!featured) return `${edition(dateLabel)}
     <section class="hero" aria-labelledby="hero-title"><span class="eyebrow">THE MEASURE / PHI LABS</span>
     <h1 id="hero-title">An independent<br>measure of things<span class="accent-word">.</span></h1>
     <p class="hero-summary">Humanities. Technology. Public Discourse. The Wire. Special Editions.<br>Independent inquiry, collected in the public record.</p>
     <div class="hero-footer"><a class="inline-link" href="#/about">About the publication ${arrow}</a></div></section>
     ${sectionTitle('Latest articles', 0)}<p class="empty-state">The record is ready for its first publication.</p>${seriesPreview()}`;
-  const latest = eligible.filter(a => !isSpecial(a) && a.id !== featured.id).slice(0,5);
+  const latest = selection?.articles || eligible.filter(a => !isSpecial(a) && a.id !== featured.id).slice(0,5);
+  const selectedTitle = selection ? 'Selected articles' : 'Latest articles';
   const headlineCover=safeResource(featured.heroImage||featured.directory?.image);
-  return `${edition()}<section class="hero hero-featured"${cardAttributes(featured)} aria-labelledby="hero-title">${headlineCover?`<img class="headline-cover" src="${escapeHTML(headlineCover)}" alt="" loading="eager">`:''}<div class="headline-copy"><span class="eyebrow">${escapeHTML(content.publication.hero.label)}</span>
-      <h1 id="hero-title">${escapeHTML(featured.title)}<span class="accent-word">.</span></h1>
+  return `${edition(dateLabel)}<section class="hero hero-featured"${cardAttributes(featured)} aria-labelledby="hero-title">${headlineCover?`<img class="headline-cover" src="${escapeHTML(headlineCover)}" alt="" loading="eager">`:''}<div class="headline-copy"><span class="eyebrow">${escapeHTML(content.publication.hero.label)}</span>
+      <h1 id="hero-title">${escapeHTML(featured.title)}${/[.!?…][”"’\u0027]?$/.test(featured.title) ? '' : '<span class="accent-word">.</span>'}</h1>
       <p class="hero-summary">${escapeHTML(featured.subtitle || featured.summary || featured.blurb || '')}</p>
       <div class="hero-footer"><a class="inline-link" data-classification="${classificationFor(featured)}" href="${articleUrl(featured)}">${depthDot(classificationFor(featured))}Read the feature ${arrow}</a></div></div></section>
-    <section aria-labelledby="latest-title">${sectionTitle('Latest articles', latest.length).replace('<h2>', '<h2 id="latest-title">')}
+    <section aria-labelledby="latest-title">${sectionTitle(selectedTitle, latest.length).replace('<h2>', '<h2 id="latest-title">')}
       <div class="article-list">${latest.map(row).join('')}</div></section>
     ${seriesPreview()}
     ${homeSpecialReports.length ? `<section aria-labelledby="specials-heading">${sectionTitle('Special editions', homeSpecialReports.length).replace('<h2>', '<h2 id="specials-heading">')}${homeSpecialReports.slice(0,1).map(specialCard).join('')}</section>` : ''}`;
